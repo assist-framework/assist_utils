@@ -6,9 +6,15 @@
 #include <QJsonArray>
 #include <QMainWindow>
 #include <QUuid>
-#include <QLibrary>
+//#include <QLibrary>
 #include <QApplication>
 #include <sofaPort/FlowView.h>
+#include <filesystem>
+#include <unistd.h>
+#include <dlfcn.h>
+#include <extlibs/tinyxml/tinyxml.h>
+#include <sofa/type/Mat.h>
+#include <fstream>
 
 namespace sofa::sofaPort {
 
@@ -70,198 +76,300 @@ public:
             return;
         }
 
-        load_plugin_filename(fileName);
+        load_plugin_filename(fileName.toStdString());
     }
 
-    void load_plugin_filename(QString fileName) {
-        QDir binPath(QCoreApplication::applicationDirPath()+"/../");
-        QString searchPath = binPath.absoluteFilePath(fileName);
+    std::string getApplicationDirPath() {
+        /// Get the full path of the current process. The given filename should be the value of argv[0].
+        char path[1024];
+        memset(path,0,sizeof(path));
+        if (readlink("/proc/self/exe",path,sizeof(path)-1) == -1)
+          std::cerr <<"Error: can't read the contents of the link." << std::endl;
+        if (path[0])
+            return std::filesystem::weakly_canonical(std::string(path)+"/../../");
+        else
+            std::cout << "ERROR: can't get current process path..." << std::endl;
+        return "";
+    }
 
-        QLibrary loader;
-        loader.setFileName(searchPath);
-        if (loader.isLibrary(searchPath)) {
-            if (! loader.load()) std::cerr << loader.errorString().toStdString() << std::endl;
-            else {
-                QString relativePath = binPath.relativeFilePath(searchPath);
-
-                m_plugins.push_back(relativePath);
-                QAction * plugin = new QAction(relativePath, m_pluginMenu);
-                m_pluginMenu->addAction(plugin);
-            }
+    bool load_plugin_filename(std::string fileName) {
+        std::string absolute;
+        std::string relative;
+        if (std::filesystem::path(fileName).is_absolute()) {
+            relative = std::filesystem::relative(fileName,getApplicationDirPath());
+            absolute = fileName;
         } else {
-            std::cerr << "FILE IS NOT A LIBRARY" << std::endl;
+            relative = fileName;
+            absolute = getApplicationDirPath() + fileName;
         }
+
+        void * handle = dlopen(absolute.c_str(), RTLD_NOW |RTLD_NOLOAD);
+        if (handle != NULL) return false;//library already loaded
+
+        handle = dlopen(absolute.c_str(), RTLD_GLOBAL|RTLD_NOW);
+        if (handle == NULL) {
+            std::cerr << "ERROR loading " << absolute << std::endl;
+            std::cerr << dlerror() << std::endl;
+            return false;
+        }
+
+        m_plugins.push_back(relative.c_str());
+        QAction * plugin = new QAction(relative.c_str(), m_pluginMenu);
+        m_pluginMenu->addAction(plugin);
+        return true;
+
+//        QLibrary loader;
+//        loader.setFileName(absolute.c_str());
+//        if (loader.isLibrary(absolute.c_str())) {
+//            if (! loader.load()) std::cerr << loader.errorString().toStdString() << std::endl;
+//            else {
+////                QString relativePath = binPath.relativeFilePath(absolute.c_str());
+
+//                m_plugins.push_back(relative.c_str());
+//                QAction * plugin = new QAction(relative.c_str(), m_pluginMenu);
+//                m_pluginMenu->addAction(plugin);
+//            }
+//        } else {
+//            std::cerr << "FILE IS NOT A LIBRARY" << std::endl;
+//        }
     }
 
-    void loadFromMemory(const QByteArray& data) {
-        QJsonObject jsonDocument = QJsonDocument::fromJson(data).object();
-
+    void loadFromMemory(std::string filename) {
         m_view->clearScene();
 
-        std::map<std::string, QDataWidget*> mapUid;
-
-        QJsonArray pluginsJsonArray = jsonDocument["Plugins"].toArray();
-        for (auto it = pluginsJsonArray.begin();it != pluginsJsonArray.end();it++) {
-            load_plugin_filename(it->toString());
+        TiXmlDocument doc;
+        if (!doc.LoadFile(filename)) {
+            std::cout << "can not parse xml " << filename << std::endl;
+            return;
         }
 
-        QJsonArray componentsJsonArray = jsonDocument["Components"].toArray();
-        for (auto it = componentsJsonArray.begin();it != componentsJsonArray.end();it++) {
-            QJsonObject json = it->toObject();
+        TiXmlElement* rootElement =  doc.RootElement ();
 
-            sofa::core::objectmodel::BaseObjectDescription arg;
-            arg.className = json["type"].toString().toStdString();
-            arg.templateName = json["template"].toString().toStdString();
+        type::Mat3x3 M;
+        std::istringstream is_M(rootElement->Attribute("transform"));
+        is_M >> M;
 
-            QJsonObject jsondata = json["data"].toObject();
-            for (auto itdata=jsondata.begin();itdata!=jsondata.end();itdata++) {
-                std::string name = itdata.key().toStdString();
-                std::string value = itdata->toObject()["value"].toString().toStdString();
-                arg.setAttribute(name,value);
+        type::Vec4d N;
+        std::istringstream is_N(rootElement->Attribute("rect"));
+        is_N >> N;
+
+        m_view->setTransform(QTransform(M[0][0],M[0][1],M[0][2],
+                                        M[1][0],M[1][1],M[1][2],
+                                        M[2][0],M[2][1],M[2][2]));
+        m_view->setSceneRect(QRectF(N[0],N[1],N[2],N[3]));
+
+        //load plugins
+        for (TiXmlElement * e = rootElement->FirstChildElement(); e != NULL; e = e->NextSiblingElement() ) {
+            // get the name attribute of student
+            if (std::string(e->Value()) == std::string("Plugin")) {
+                load_plugin_filename(e->Attribute("name"));
             }
+        }
 
-            Component * component = m_view->createObject(arg);
-            if (component == NULL) continue;
+        //load components
+        std::map<std::string,QDataWidget*> mapUid;
+        for (TiXmlElement * e = rootElement->FirstChildElement(); e != NULL; e = e->NextSiblingElement() ) {
+            if (std::string(e->Value()) == std::string("Component")) {
+                sofa::core::objectmodel::BaseObjectDescription arg;
+                arg.className = e->Attribute("type");
+                arg.templateName = e->Attribute("template");
 
-
-            for (auto itdata=jsondata.begin();itdata!=jsondata.end();itdata++) {
-                DataStatus status = (DataStatus ) itdata->toObject()["status"].toInt();
-                std::string uid = itdata->toObject()["id"].toString().toStdString();
-
-                std::string name = itdata.key().toStdString();
-                for (unsigned i=0;i<component->getDataWidgets().size();i++) {
-                    QDataWidget * dw = component->getDataWidgets()[i];
-
-                    if (dw->getData()->getName() == name) {
-                        dw->setStatus(status);
-                        mapUid[uid] = dw;
-                        break;
+                std::map<std::string,std::string> nameToId;
+                for (TiXmlElement * d = e->FirstChildElement(); d != NULL; d = d->NextSiblingElement() ) {
+                    if (std::string(d->Value()) != std::string("Data")) {
+                        std::cerr << "Error I should read a Data as child of component" << std::endl;
+                        continue;
                     }
+
+                    std::string name = d->Attribute("name");
+                    std::string value = d->Attribute("value");
+                    std::string id = d->Attribute("id");
+
+                    arg.setAttribute(name,value);
+                    nameToId[name]=id;
+                }
+
+                Component * component = m_view->createObject(arg);
+                if (component == NULL) continue;
+
+                type::Vector4 rect;
+                std::istringstream is(e->Attribute("rect"));
+                is >> rect;
+
+                component->setPos(rect[0],rect[1]);
+                component->resize(rect[2],rect[3]);
+
+//                    for (unsigned i=0;i<component->getObject()->getDataFields().size();i++) {
+                for (unsigned i=0;i<component->getDataWidgets().size();i++) {
+                    QDataWidget * d = component->getDataWidgets()[i];
+//                        core::objectmodel::BaseData * d = component->getObject()->getDataFields()[i];
+                    std::string id = nameToId[d->getData()->getName()];
+                    mapUid[id] = d;
                 }
             }
-
-            component->setPos(json["x"].toDouble(),json["y"].toDouble());
-            component->resize(json["w"].toDouble(),json["h"].toDouble());
         }
 
 
-        QJsonArray connectionsJsonArray = jsonDocument["Connections"].toArray();
-        for (auto it = connectionsJsonArray.begin();it != connectionsJsonArray.end();it++) {
-            QJsonObject json = it->toObject();
+        //load connections
+        for (TiXmlElement * e = rootElement->FirstChildElement(); e != NULL; e = e->NextSiblingElement() ) {
+            if (std::string(e->Value()) == std::string("Connection")) {
+                if (std::string(e->Attribute("in")).empty()) {
+                    std::cerr << "Connection must specify input id " << std::endl;
+                    continue;
+                }
 
-            auto itIn = mapUid.find(json["input"].toString().toStdString());
-            auto itOut = mapUid.find(json["output"].toString().toStdString());
+                if (std::string(e->Attribute("out")).empty()) {
+                    std::cerr << "Connection must specify input id " << std::endl;
+                    continue;
+                }
 
-            if (itIn == mapUid.end()) {
-                std::cerr << "Cannot find datawidget with input " << json["input"].toString().toStdString() << std::endl;
-                continue;
+                auto itIn = mapUid.find(e->Attribute("in"));
+                auto itOut = mapUid.find(e->Attribute("out"));
+
+                if (itIn == mapUid.end()) {
+                    std::cerr << "Cannot find datawidget with input " << e->Attribute("in") << std::endl;
+                    continue;
+                }
+
+                if (itOut == mapUid.end()) {
+                    std::cerr << "Cannot find datawidget with output " << e->Attribute("out") << std::endl;
+                    continue;
+                }
+
+                DataPortInfo dpin(itIn->second,PORT_IN);
+                DataPortInfo dpout(itOut->second,PORT_OUT);
+
+                m_view->createConnection(dpin,dpout);
             }
-
-            if (itOut == mapUid.end()) {
-                std::cerr << "Cannot find datawidget with output " << json["output"].toString().toStdString() << std::endl;
-                continue;
-            }
-
-            DataPortInfo dpin(itIn->second,PORT_IN);
-            DataPortInfo dpout(itOut->second,PORT_OUT);
-
-            m_view->createConnection(dpin,dpout);
         }
 
-        QJsonObject viewJson = jsonDocument["View"].toObject();
-        QTransform T(viewJson["m11"].toDouble(),viewJson["m12"].toDouble(),viewJson["m13"].toDouble(),
-                     viewJson["m21"].toDouble(),viewJson["m22"].toDouble(),viewJson["m23"].toDouble(),
-                     viewJson["m31"].toDouble(),viewJson["m32"].toDouble(),viewJson["m33"].toDouble());
-        QRectF R(viewJson["rx"].toDouble(),viewJson["ry"].toDouble(),viewJson["rw"].toDouble(),viewJson["rh"].toDouble());
+        //load status
+        for (TiXmlElement * e = rootElement->FirstChildElement(); e != NULL; e = e->NextSiblingElement() ) {
+            if (std::string(e->Value()) == "Hide") {
+                if (std::string(e->Attribute("id")).empty()) {
+                    std::cerr << "You must specify the id of the data to Hide" << std::endl;
+                    continue;
+                }
 
-        m_view->setSceneRect(R);
-        m_view->setTransform(T);
+                auto itDw = mapUid.find(e->Attribute("id"));
+
+                if (itDw == mapUid.end()) {
+                    std::cerr << "Cannot find datawidget with id " << e->Attribute("id") << std::endl;
+                    continue;
+                }
+
+                itDw->second->setStatus(HIDDEN);
+            } else if (std::string(e->Value()) == "Export") {
+                if (std::string(e->Attribute("id")).empty()) {
+                    std::cerr << "You must specify the id of the data to Export" << std::endl;
+                    continue;
+                }
+
+                auto itDw = mapUid.find(e->Attribute("id"));
+
+                if (itDw == mapUid.end()) {
+                    std::cerr << "Cannot find datawidget with id " << e->Attribute("id") << std::endl;
+                    continue;
+                }
+
+                itDw->second->setStatus(VISIBLE);
+            }
+        }
     }
 
+    void saveToMemory(std::string filename) const {
+        TiXmlDocument doc;
+        TiXmlDeclaration * decl = new TiXmlDeclaration( "1.0", "", "" );
+
+        TiXmlElement * root = new TiXmlElement( "Root" );
 
 
-    QByteArray saveToMemory() const {
-        QJsonObject sceneJson;
-
-        QJsonArray componentsJsonArray;
-
-
-        std::map<const QDataWidget*,QUuid> dataUids;
+        //plugins
+        for (unsigned i=0;i<m_plugins.size();i++) {
+            TiXmlElement * plugin = new TiXmlElement( "Plugin" );
+            plugin->SetAttribute("name", m_plugins[i].c_str());
+            root->LinkEndChild( plugin );
+        }
 
         //First we export component in order to generate uid for connections
         for (QGraphicsItem * item : m_view->scene()->items()) {
             if (Component * component = dynamic_cast<Component *>(item)) {
-                QJsonObject component_json;
 
-                component_json["type"] = QString(component->getObject()->getClassName().c_str());
-                component_json["template"] = QString(component->getObject()->getTemplateName().c_str());
+//                TiXmlElement * components = new TiXmlElement( "Components" );
+                TiXmlElement * c_xml = new TiXmlElement( "Component");
+                c_xml->SetAttribute("type", component->getObject()->getClassName().c_str());
+                c_xml->SetAttribute("template", component->getObject()->getTemplateName().c_str());
 
-                component_json["x"] = component->pos().x();
-                component_json["y"] = component->pos().y();
+                type::Vec4d T(component->pos().x(),component->pos().y(),component->getWidth(),component->getHeight());
+                std::stringstream ss_T;
+                ss_T << T;
+                c_xml->SetAttribute("rect", ss_T.str());
 
-                component_json["w"] = component->getWidth();
-                component_json["h"] = component->getHeight();
-
-                QJsonObject datasJson;
                 for (unsigned i=0;i<component->getDataWidgets().size();i++) {
                     const QDataWidget * dw = component->getDataWidgets()[i];
-                    QUuid id = QUuid::createUuid();
-                    dataUids[dw] = id;//store uid in local map for connection save
 
-                    QJsonObject dataJson;
-                    dataJson["value"] = QString(dw->getData()->getValueString().c_str());
-                    dataJson["status"] = (int) dw->getStatus();
-                    dataJson["id"] = id.toString();
+                    TiXmlElement * d_xml = new TiXmlElement( "Data" );
+                    d_xml->SetAttribute("name", dw->getData()->getName().c_str());
+                    d_xml->SetAttribute("value", dw->getData()->getValueString().c_str());
+                    d_xml->SetAttribute("id", std::to_string((long)dw->getData()).c_str());
 
-                    datasJson[dw->getData()->getName().c_str()] = dataJson;
+                    c_xml->LinkEndChild(d_xml);
                 }
-                component_json["data"] = datasJson;
 
-                componentsJsonArray.append(component_json);
+                root->LinkEndChild(c_xml);
             }
         }
 
-        QJsonArray connectionsJsonArray;
         for (QGraphicsItem * item : m_view->scene()->items()) {
             if (Connection * connection = dynamic_cast<Connection *>(item)) {
-                QJsonObject connection_json;
-
-                connection_json["input"] = dataUids[connection->getInput()].toString();
-                connection_json["output"] = dataUids[connection->getOutput()].toString();
-
-                connectionsJsonArray.append(connection_json);
+                TiXmlElement * l_xml = new TiXmlElement( "Connection" );
+                l_xml->SetAttribute("in",std::to_string((long)connection->getInput()->getData()));
+                l_xml->SetAttribute("out",std::to_string((long)connection->getOutput()->getData()));
+                root->LinkEndChild( l_xml );
             }
         }
 
-        sceneJson["Components"] = componentsJsonArray;
-        sceneJson["Connections"] = connectionsJsonArray;
+
+        //Save Status of data in the gui
+        for (QGraphicsItem * item : m_view->scene()->items()) {
+            if (Component * component = dynamic_cast<Component *>(item)) {
+                for (unsigned i=0;i<component->getDataWidgets().size();i++) {
+                    const QDataWidget * dw = component->getDataWidgets()[i];
+
+                    if (dw->getStatus()==HIDDEN) {
+                        TiXmlElement * h_xml = new TiXmlElement( "Hide" );
+                        h_xml->SetAttribute("id",std::to_string((long)dw->getData()));
+                        root->LinkEndChild(h_xml);
+                    } else if (dw->getStatus()==VISIBLE) {
+                        TiXmlElement * h_xml = new TiXmlElement( "Export" );
+                        h_xml->SetAttribute("id",std::to_string((long)dw->getData()));
+                        root->LinkEndChild(h_xml);
+                    }
+
+                }
+            }
+        }
 
         QTransform T = m_view->transform();
         QRectF R = m_view->sceneRect();
 
-        QJsonObject view_json;
-        view_json["m11"] = T.m11();view_json["m12"] = T.m12();view_json["m13"] = T.m13();
-        view_json["m21"] = T.m21();view_json["m22"] = T.m22();view_json["m23"] = T.m23();
-        view_json["m31"] = T.m31();view_json["m32"] = T.m32();view_json["m33"] = T.m33();
+        type::Mat3x3 M(type::Mat3x3::Line(T.m11(),T.m12(),T.m13()),
+                       type::Mat3x3::Line(T.m21(),T.m22(),T.m23()),
+                       type::Mat3x3::Line(T.m31(),T.m32(),T.m33()));
 
-        view_json["rx"] = R.x();
-        view_json["ry"] = R.y();
-        view_json["rw"] = R.width();
-        view_json["rh"] = R.height();
+        std::stringstream ss_M;
+        ss_M << M;
+        root->SetAttribute("transform",ss_M.str());
 
-        sceneJson["View"] = view_json;
+        type::Vec4d N(R.x(),R.y(),R.width(),R.height());
+        std::stringstream ss_N;
+        ss_N << N;
+        root->SetAttribute("rect",ss_N.str());
 
-
-
-        QJsonArray pluginsJsonArray;
-        for (unsigned i=0;i<m_plugins.size();i++) {
-            pluginsJsonArray.append(m_plugins[i]);
-        }
-        sceneJson["Plugins"] = pluginsJsonArray;
-
-        QJsonDocument document(sceneJson);
-        return document.toJson();
-    }
+        doc.LinkEndChild( decl );
+        doc.LinkEndChild( root );
+        doc.SaveFile( filename.c_str() );
+   }
 
     void load() {
         QString fileName = QFileDialog::getOpenFileName(nullptr,
@@ -270,13 +378,13 @@ public:
                                          "Flow Files (*.flow)");
 
 
-        QFile file(fileName);
-        if (!file.open(QIODevice::ReadOnly)) {
-            std::cerr << "Cannot open file " << fileName.toStdString() << std::endl;
-            return;
-        }
+//        QFile file(fileName);
+//        if (!file.open(QIODevice::ReadOnly)) {
+//            std::cerr << "Cannot open file " << fileName.toStdString() << std::endl;
+//            return;
+//        }
 
-        loadFromMemory(file.readAll());
+        loadFromMemory(fileName.toStdString());
     }
 
     void save() {
@@ -286,18 +394,18 @@ public:
                                          "Flow Files (*.flow)");
 
 
-        QFile file(fileName);
-        if (! file.open(QIODevice::WriteOnly)) {
-            std::cerr << "Cannot open file " << fileName.toStdString() << std::endl;
-            return;
-        }
+//        QFile file(fileName);
+//        if (! file.open(QIODevice::WriteOnly)) {
+//            std::cerr << "Cannot open file " << fileName.toStdString() << std::endl;
+//            return;
+//        }
 
-        file.write(saveToMemory());
+        saveToMemory(fileName.toStdString());
     }
 
 private:
     QMenu * m_pluginMenu;
-    std::vector<QString> m_plugins;
+    std::vector<std::string> m_plugins;
     FlowView * m_view;
 };
 
