@@ -8,6 +8,7 @@
     <license>TODO: License declaration</license>
 
     <depend>rclcpp</depend>
+    <depend>ros2_lib</depend>
 
     <export>
         <build_type>ament_cmake</build_type>

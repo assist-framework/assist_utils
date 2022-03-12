@@ -18,6 +18,7 @@ include_directories(src/)
 
 set(required_dependencies
         "rclcpp"
+        "ros2_lib"
 )
 ament_auto_find_build_dependencies(REQUIRED ${required_dependencies})
 

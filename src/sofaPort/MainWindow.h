@@ -1,11 +1,7 @@
 #pragma once
 
 #include <QMenuBar>
-#include <QJsonObject>
-#include <QJsonDocument>
-#include <QJsonArray>
 #include <QMainWindow>
-#include <QUuid>
 //#include <QLibrary>
 #include <QApplication>
 #include <sofaPort/FlowView.h>
