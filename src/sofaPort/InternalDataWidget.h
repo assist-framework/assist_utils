@@ -71,7 +71,7 @@ public :
             setVisible(true);
             if (m_widget == NULL) {
                 sofa::gui::qt::DataWidget::CreatorArgument arg;
-                arg.name = m_data->getWidget();
+                arg.name = m_data->getName();
                 arg.data = m_data;
                 arg.parent = this;
                 arg.readOnly = false;
@@ -84,7 +84,6 @@ public :
 //                    });
 
                     layout()->addWidget(m_widget);
-
                     setMinimumHeight(ComponentStyle::ConnectionPointDiameter*2.0+m_widget->height()*1.5);
                 }
             }

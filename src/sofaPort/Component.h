@@ -176,17 +176,18 @@ public:
         QPen p(color, ComponentStyle::PenWidth);
         painter->setPen(p);
 
-        if (m_object->isComponentStateValid()) {
-            QLinearGradient gradient(QPointF(0.0, 0.0),
-                                     QPointF(2.0, m_height));
+//        if (m_object->isComponentStateValid()) {
+        QLinearGradient gradient(QPointF(0.0, 0.0),
+                                 QPointF(2.0, m_height));
 
-            gradient.setColorAt(0.0, ComponentStyle::GradientColor0);
-            gradient.setColorAt(0.03, ComponentStyle::GradientColor1);
-            gradient.setColorAt(0.97, ComponentStyle::GradientColor2);
-            gradient.setColorAt(1.0, ComponentStyle::GradientColor3);
+        gradient.setColorAt(0.0, ComponentStyle::GradientColor0);
+        gradient.setColorAt(0.03, ComponentStyle::GradientColor1);
+        gradient.setColorAt(0.97, ComponentStyle::GradientColor2);
+        gradient.setColorAt(1.0, ComponentStyle::GradientColor3);
 
-            painter->setBrush(gradient);
-        } else painter->setBrush(ComponentStyle::ErrorColor);
+        painter->setBrush(gradient);
+//        } else
+//            painter->setBrush(ComponentStyle::ErrorColor);
 
         double diam = ComponentStyle::ConnectionPointDiameter;
         QRectF boundary( -diam*0.5 , 0, m_width+diam*0.5, m_height);

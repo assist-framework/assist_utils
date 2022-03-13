@@ -11,6 +11,7 @@
 #include <extlibs/tinyxml/tinyxml.h>
 #include <sofa/type/Mat.h>
 #include <fstream>
+#include <sofa/helper/system/FileRepository.h>
 
 namespace sofa::sofaPort {
 
@@ -45,18 +46,8 @@ public:
         menuBar()->addMenu(m_pluginMenu);
 
         setCentralWidget(m_view);
-    }
 
-    static int createWindow(int argc,char ** argv) {
-        QApplication app(argc, argv);
-        QCoreApplication::setApplicationName("ros2_cv");
-
-        sofa::sofaPort::MainWindow mainWin;
-        mainWin.showNormal();
-
-        std::cout << QCoreApplication::applicationDirPath().toStdString() << std::endl;
-
-        return app.exec();
+//        setAttribute( Qt::WA_DeleteOnClose );
     }
 
     void load_plugin() {
@@ -66,68 +57,7 @@ public:
                                          "Plugin Files (*.so)");
 
 
-        QFile file(fileName);
-        if (!file.open(QIODevice::ReadOnly)) {
-            std::cerr << "Cannot open file " << fileName.toStdString() << std::endl;
-            return;
-        }
-
-        load_plugin_filename(fileName.toStdString());
-    }
-
-    std::string getApplicationDirPath() {
-        /// Get the full path of the current process. The given filename should be the value of argv[0].
-        char path[1024];
-        memset(path,0,sizeof(path));
-        if (readlink("/proc/self/exe",path,sizeof(path)-1) == -1)
-          std::cerr <<"Error: can't read the contents of the link." << std::endl;
-        if (path[0])
-            return std::filesystem::weakly_canonical(std::string(path)+"/../../");
-        else
-            std::cout << "ERROR: can't get current process path..." << std::endl;
-        return "";
-    }
-
-    bool load_plugin_filename(std::string fileName) {
-        std::string absolute;
-        std::string relative;
-        if (std::filesystem::path(fileName).is_absolute()) {
-            relative = std::filesystem::relative(fileName,getApplicationDirPath());
-            absolute = fileName;
-        } else {
-            relative = fileName;
-            absolute = getApplicationDirPath() + fileName;
-        }
-
-        void * handle = dlopen(absolute.c_str(), RTLD_NOW |RTLD_NOLOAD);
-        if (handle != NULL) return false;//library already loaded
-
-        handle = dlopen(absolute.c_str(), RTLD_GLOBAL|RTLD_NOW);
-        if (handle == NULL) {
-            std::cerr << "ERROR loading " << absolute << std::endl;
-            std::cerr << dlerror() << std::endl;
-            return false;
-        }
-
-        m_plugins.push_back(relative.c_str());
-        QAction * plugin = new QAction(relative.c_str(), m_pluginMenu);
-        m_pluginMenu->addAction(plugin);
-        return true;
-
-//        QLibrary loader;
-//        loader.setFileName(absolute.c_str());
-//        if (loader.isLibrary(absolute.c_str())) {
-//            if (! loader.load()) std::cerr << loader.errorString().toStdString() << std::endl;
-//            else {
-////                QString relativePath = binPath.relativeFilePath(absolute.c_str());
-
-//                m_plugins.push_back(relative.c_str());
-//                QAction * plugin = new QAction(relative.c_str(), m_pluginMenu);
-//                m_pluginMenu->addAction(plugin);
-//            }
-//        } else {
-//            std::cerr << "FILE IS NOT A LIBRARY" << std::endl;
-//        }
+        sofa::helper::system::DataRepository.load_plugin_filename(fileName.toStdString());
     }
 
     void loadFromMemory(std::string filename) {
@@ -141,24 +71,11 @@ public:
 
         TiXmlElement* rootElement =  doc.RootElement ();
 
-        type::Mat3x3 M;
-        std::istringstream is_M(rootElement->Attribute("transform"));
-        is_M >> M;
-
-        type::Vec4d N;
-        std::istringstream is_N(rootElement->Attribute("rect"));
-        is_N >> N;
-
-        m_view->setTransform(QTransform(M[0][0],M[0][1],M[0][2],
-                                        M[1][0],M[1][1],M[1][2],
-                                        M[2][0],M[2][1],M[2][2]));
-        m_view->setSceneRect(QRectF(N[0],N[1],N[2],N[3]));
-
         //load plugins
         for (TiXmlElement * e = rootElement->FirstChildElement(); e != NULL; e = e->NextSiblingElement() ) {
             // get the name attribute of student
             if (std::string(e->Value()) == std::string("Plugin")) {
-                load_plugin_filename(e->Attribute("name"));
+                sofa::helper::system::DataRepository.load_plugin_filename(e->Attribute("name"));
             }
         }
 
@@ -269,6 +186,19 @@ public:
                 }
 
                 itDw->second->setStatus(VISIBLE);
+            } else if (std::string(e->Value()) == "Scene") {
+                type::Mat3x3 M;
+                std::istringstream is_M(e->Attribute("transform"));
+                is_M >> M;
+
+                type::Vec4d N;
+                std::istringstream is_N(e->Attribute("rect"));
+                is_N >> N;
+
+                m_view->setTransform(QTransform(M[0][0],M[0][1],M[0][2],
+                                                M[1][0],M[1][1],M[1][2],
+                                                M[2][0],M[2][1],M[2][2]));
+                m_view->setSceneRect(QRectF(N[0],N[1],N[2],N[3]));
             }
         }
     }
@@ -279,11 +209,10 @@ public:
 
         TiXmlElement * root = new TiXmlElement( "Root" );
 
-
         //plugins
-        for (unsigned i=0;i<m_plugins.size();i++) {
+        for (unsigned i=0;i<sofa::helper::system::DataRepository.getLoadedPlugins().size();i++) {
             TiXmlElement * plugin = new TiXmlElement( "Plugin" );
-            plugin->SetAttribute("name", m_plugins[i].c_str());
+            plugin->SetAttribute("name", sofa::helper::system::DataRepository.getLoadedPlugins()[i].c_str());
             root->LinkEndChild( plugin );
         }
 
@@ -346,6 +275,7 @@ public:
             }
         }
 
+        TiXmlElement * s_xml = new TiXmlElement( "Scene" );
         QTransform T = m_view->transform();
         QRectF R = m_view->sceneRect();
 
@@ -355,12 +285,14 @@ public:
 
         std::stringstream ss_M;
         ss_M << M;
-        root->SetAttribute("transform",ss_M.str());
+        s_xml->SetAttribute("transform",ss_M.str());
 
         type::Vec4d N(R.x(),R.y(),R.width(),R.height());
         std::stringstream ss_N;
         ss_N << N;
-        root->SetAttribute("rect",ss_N.str());
+        s_xml->SetAttribute("rect",ss_N.str());
+        root->LinkEndChild(s_xml);
+
 
         doc.LinkEndChild( decl );
         doc.LinkEndChild( root );
@@ -401,7 +333,6 @@ public:
 
 private:
     QMenu * m_pluginMenu;
-    std::vector<std::string> m_plugins;
     FlowView * m_view;
 };
 
