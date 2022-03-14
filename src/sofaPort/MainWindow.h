@@ -8,7 +8,7 @@
 #include <filesystem>
 #include <unistd.h>
 #include <dlfcn.h>
-#include <extlibs/tinyxml/tinyxml.h>
+#include <tinyxml/tinyxml.h>
 #include <sofa/type/Mat.h>
 #include <fstream>
 #include <sofa/helper/system/FileRepository.h>
