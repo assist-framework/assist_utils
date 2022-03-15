@@ -71,10 +71,17 @@ public:
 //        for (auto it=out.graphData->getData()->getInputs().begin();it!=out.graphData->getData()->getInputs().end();it++)
 //            if (*it == in.graphData->getData()) return;
 
-        if (out.graphData->getData()->isLinked()) return;
+        if (out.graphData->getData()->isLinked()) {
+            std::cerr << "the data is already linked " << std::endl;
+            return;
+        }
 
-        for (auto it=in.graphData->getData()->getOutputs().begin();it!=in.graphData->getData()->getOutputs().end();it++)
-            if (*it == out.graphData->getData()) return;
+        for (auto it=in.graphData->getData()->getOutputs().begin();it!=in.graphData->getData()->getOutputs().end();it++) {
+            if (*it == out.graphData->getData()) {
+                std::cerr << "the output already exists" << std::endl;
+                return;
+            }
+        }
 
         if (! in.graphData->getData()->validParent(out.graphData->getData())) {
             std::cerr << "Cannot set link between " << in.graphData->getData()->getName() << " and " << out.graphData->getData()->getName() << std::endl;
