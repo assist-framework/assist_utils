@@ -83,7 +83,7 @@ public:
             }
         }
 
-        if (! in.graphData->getData()->validParent(out.graphData->getData())) {
+        if (! out.graphData->getData()->isChildValid(in.graphData->getData())) {
             std::cerr << "Cannot set link between " << in.graphData->getData()->getName() << " and " << out.graphData->getData()->getName() << std::endl;
             return;
         }
