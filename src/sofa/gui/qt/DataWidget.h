@@ -83,7 +83,7 @@ protected:
     bool m_dirty;
 
 public slots:
-    void updateDataValue() {
+    void setWidgetDirty() {
         if (! m_dirty) writeToData();
     }
 
