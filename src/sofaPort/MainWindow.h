@@ -12,6 +12,8 @@
 #include <sofa/type/Mat.h>
 #include <fstream>
 #include <sofa/helper/system/FileRepository.h>
+#include <QDockWidget>
+#include <sofaPort/QGLRendering.h>
 
 namespace sofa::sofaPort {
 
@@ -40,14 +42,46 @@ public:
         connect(loadPlugin, &QAction::triggered, this, &MainWindow::load_plugin);
         m_pluginMenu->addAction(loadPlugin);
 
+        QAction * openglAction = new QAction(QStringLiteral("OpenGL"), this);
+        connect(openglAction, &QAction::triggered, this, &MainWindow::showDockWidget);
+        addAction(openglAction);
+
 
         menuBar()->addAction(saveAction);
         menuBar()->addAction(loadAction);
         menuBar()->addMenu(m_pluginMenu);
+        menuBar()->addAction(openglAction);
 
         setCentralWidget(m_view);
 
+        m_dock = new QDockWidget(this);
+//        m_dock->setFeatures(QDockWidget::NoDockWidgetFeatures);
+
+        QGLFormat glFormat(QGL::SampleBuffers);
+        glFormat.setSwapInterval(0); // vsync
+
+        m_dock->setWidget(new QGLRendering(glFormat,m_view,this));
+        m_dock->setSizePolicy(QSizePolicy::Expanding,QSizePolicy::Maximum);
+        m_dock->setFeatures(QDockWidget::DockWidgetFloatable | QDockWidget::DockWidgetMovable | QDockWidget::DockWidgetClosable);
+        addDockWidget(Qt::BottomDockWidgetArea,m_dock);
+
+        m_dock->resize(800,600);
+        m_dock->setFloating(true);
+
+        this->resize(800,600);
+
+
+
+//        m_dock->close();
 //        setAttribute( Qt::WA_DeleteOnClose );
+    }
+
+    void showDockWidget() {
+//        if (m_dock!=NULL) {
+        m_dock->show();
+//            return;
+//        }
+//        m_dock->setAttribute( Qt::WA_DeleteOnClose );
     }
 
     void load_plugin() {
@@ -334,6 +368,8 @@ public:
 private:
     QMenu * m_pluginMenu;
     FlowView * m_view;
+
+    QDockWidget *m_dock;
 };
 
 }

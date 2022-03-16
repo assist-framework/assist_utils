@@ -32,10 +32,13 @@ file(GLOB_RECURSE SOURCE_FILES
 )
 
 set(CMAKE_AUTOMOC ON)
-find_package(Qt5 COMPONENTS Core Widgets Network REQUIRED)
+find_package(Qt5 COMPONENTS Core Widgets Gui OpenGL REQUIRED)
+
+find_package(GLEW REQUIRED )
+include_directories(${GLEW_INCLUDE_DIRS})
 
 add_library(${PROJECT_NAME} SHARED ${SOURCE_FILES} ${HEADER_FILES})
-target_link_libraries(${PROJECT_NAME} Qt5::Core Qt5::Widgets Qt5::Network
+target_link_libraries(${PROJECT_NAME} Qt5::Core Qt5::Widgets Qt5::Gui Qt5::OpenGL
                       glut GL GLU GLEW
                       stdc++fs)
 
