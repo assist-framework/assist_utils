@@ -18,18 +18,15 @@ public :
     QGLRendering(QGLFormat &f, FlowView *view, QMainWindow * mw)
     : QGLWidget(f, mw)
     , m_view(view) {
-        m_background_color = TColor(0.0f, 0.0f, 0.0f, 0.0f);
-
         setAutoBufferSwap(true);
 
         setMinimumHeight(100);
 
         initializeGL();
 
-        m_timer_draw = new QTimer(this);
-        connect(m_timer_draw,&QTimer::timeout,[=] () { paintGL(); });
-
-        m_timer_draw->start(20);
+//        m_timer_draw = new QTimer(this);
+//        connect(m_timer_draw,&QTimer::timeout,[=] () { paintGL(); });
+//        m_timer_draw->start(100);
     }
 
     void initializeGL() {
@@ -40,16 +37,17 @@ public :
         glMatrixMode   ( GL_MODELVIEW );  // Select The Model View Matrix
         glLoadIdentity ( );    // Reset The Model View Matrix
 
-        glClearColor ( m_background_color[0], m_background_color[1], m_background_color[2], m_background_color[3] );
+        glClearColor (0,0,0,0);
 
         m_mouse_x = 0;
         m_mouse_y = 0;
         m_camera_mode = 0;
-        m_norm = 0.0;
 
         light_ambient = TColor(0.2, 0.2, 0.2, 1.0);
         light0_color = TColor(0.75, 0.75, 0.9, 1.0);
         light1_color = TColor(0.4, 0.4 ,0.4 ,1.0);
+
+        m_distance = 0;
 
         computeBBox();
 
@@ -129,7 +127,7 @@ public :
         glMatrixMode   ( GL_MODELVIEW );  // Select The Model View Matrix
     }
 
-    void paintGL() {
+    void paintGL() override {
         glClear ( GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT );
 
         GLfloat    light0_position_ptr[4] = {(GLfloat) light0_position[0],(GLfloat)  light0_position[1],(GLfloat)  light0_position[2],(GLfloat) 1.0};
@@ -140,7 +138,6 @@ public :
 
         computeBBox();
 
-        std::cout << m_bbox.norm() << std::endl;
 
         type::Vector3 Y=m_orientation.rotate(type::Vector3(0,1,0));
         type::Vector3 Z=m_orientation.rotate(type::Vector3(0,0,-1));
@@ -160,135 +157,86 @@ public :
             }
         }
 
+//        glDisable(GL_LIGHTING);
+//        glColor3d(1,0,0);
+//        glBegin(GL_TRIANGLES);
+//            glVertex3d(0,0,0);
+//            glVertex3d(10,10,10);
+//            glVertex3d(0,10,0);
 
-    }
+//        glEnd();
 
-    void keyPressEvent(QKeyEvent *e) {
-    //    if (m_root == NULL) return;
-
-    //    if (e->modifiers() & Qt::KeyboardModifier::ControlModifier) {
-    //        core::objectmodel::KeypressedEvent ev(e->key());
-    //        m_root->execute(ev);
-    //    } else {
-    //        if (m_tool == NULL) return;
-
-    //        int modifier = 0;
-    //        if (e->modifiers() & Qt::KeyboardModifier::ShiftModifier) modifier |= SHIFT;
-    //        if (e->modifiers() & Qt::KeyboardModifier::AltModifier) modifier |= ALT;
-
-    //        m_tool->keyPressEvent(m_root.get(),modifier, e->key());
-    //    }
-
-    //    e->accept();
-    }
-
-    void keyReleaseEvent(QKeyEvent *e) {
-    //    if (m_root == NULL) return;
-
-    //    if (e->modifiers() & Qt::KeyboardModifier::ControlModifier) {
-    //        core::objectmodel::KeyreleasedEvent ev(e->key());
-    //        m_root->execute(ev);
-    //    } else {
-    //        if (m_tool == NULL) return;
-
-    //        int modifier = 0;
-    //        if (e->modifiers() & Qt::KeyboardModifier::ShiftModifier) modifier |= SHIFT;
-    //        if (e->modifiers() & Qt::KeyboardModifier::AltModifier) modifier |= ALT;
-
-    //        m_tool->keyReleaseEvent(m_root.get(),modifier, e->key());
-    //    }
-
-    //    e->accept();
+        update();
     }
 
     void mousePressEvent(QMouseEvent *e) {
-    //    if (m_root == NULL) return;
+        if (e->button() == Qt::LeftButton) {
+            m_mouse_x = e->x();
+            m_mouse_y = e->y();
+            m_camera_mode = 1;
+        } else if (e->button() == Qt::RightButton) {
+            m_mouse_x = e->x();
+            m_mouse_y = e->y();
+            m_camera_mode = 2;
+        }
+        e->accept();
+    }
 
-    //    sofa::core::objectmodel::MouseEvent::MouseState state = core::objectmodel::MouseEvent::Undef;
-    //    if (e->button() == Qt::LeftButton) state = core::objectmodel::MouseEvent::LeftPressed;
-    //    else if (e->button() == Qt::RightButton) state = core::objectmodel::MouseEvent::RightPressed;
-
-    //    if (e->modifiers() & Qt::KeyboardModifier::ControlModifier) {
-    //        core::objectmodel::MouseEvent mouse(state,e->x(),e->y());
-    //        m_root->execute(mouse);
-    //    } else {
-    //        if (m_tool == NULL) return;
-
-    //        int modifier = 0;
-    //        if (e->modifiers() & Qt::KeyboardModifier::ShiftModifier) modifier |= SHIFT;
-    //        if (e->modifiers() & Qt::KeyboardModifier::AltModifier) modifier |= ALT;
-
-    //        m_tool->mouseEvent(m_root.get(),modifier, state, e->x(),e->y());
-    //    }
-
-    //    e->accept();
+    void mouseDoubleClickEvent( QMouseEvent * e ) {
+        if (this->parentWidget()->isMaximized()) {
+            this->parentWidget()->showNormal();
+        } else {
+            this->parentWidget()->showMaximized();
+        }
+        e->accept();
     }
 
 
     void mouseReleaseEvent(QMouseEvent *e) {
-    //    if (m_root == NULL) return;
-
-    //    sofa::core::objectmodel::MouseEvent::MouseState state = core::objectmodel::MouseEvent::Undef;
-    //    if (e->button() == Qt::LeftButton) state = core::objectmodel::MouseEvent::LeftReleased;
-    //    else if (e->button() == Qt::RightButton) state = core::objectmodel::MouseEvent::RightReleased;
-
-    //    if (e->modifiers() & Qt::KeyboardModifier::ControlModifier) {
-    //        core::objectmodel::MouseEvent mouse(state,e->x(),e->y());
-    //        m_root->execute(mouse);
-    //    } else {
-    //        if (m_tool == NULL) return;
-
-    //        int modifier = 0;
-    //        if (e->modifiers() & Qt::KeyboardModifier::ShiftModifier) modifier |= SHIFT;
-    //        if (e->modifiers() & Qt::KeyboardModifier::AltModifier) modifier |= ALT;
-
-    //        m_tool->mouseEvent(m_root.get(),modifier, state, e->x(),e->y());
-    //    }
-
-    //    e->accept();
+        m_camera_mode = 0;
+        e->accept();
     }
 
     void wheelEvent ( QWheelEvent * e ) {
-    //    if (m_root == NULL) return;
-
-    //    sofa::core::objectmodel::MouseEvent::MouseState state = core::objectmodel::MouseEvent::WheelMove;
-
-    //    if (e->modifiers() & Qt::KeyboardModifier::ControlModifier) {
-    //        core::objectmodel::MouseEvent mouse(state,e->delta(),e->delta());
-    //        m_root->execute(mouse);
-    //    } else {
-    //        if (m_tool == NULL) return;
-
-    //        int modifier = 0;
-    //        if (e->modifiers() & Qt::KeyboardModifier::ShiftModifier) modifier |= SHIFT;
-    //        if (e->modifiers() & Qt::KeyboardModifier::AltModifier) modifier |= ALT;
-
-    //        m_tool->mouseEvent(m_root.get(),modifier, state, e->delta(),e->delta());
-    //    }
-
-    //    e->accept();
+        m_camera_mode = 0;
+        zoomCamera(e->delta());
+        e->accept();
     }
 
     void mouseMoveEvent(QMouseEvent *e) {
-    //    if (m_root == NULL) return;
+        int dx = e->x() - m_mouse_x;
+        int dy = e->y() - m_mouse_y;
 
-    //    sofa::core::objectmodel::MouseEvent::MouseState state = core::objectmodel::MouseEvent::Move;
+        m_mouse_x = e->x();
+        m_mouse_y = e->y();
 
-    //    if (e->modifiers() & Qt::KeyboardModifier::ControlModifier) {
-    //        core::objectmodel::MouseEvent mouse(state,e->x(),e->y());
-    //        m_root->execute(mouse);
-    //    } else {
-    //        if (m_tool == NULL) return;
+        if (m_camera_mode == 1) rotateCamera(dx,dy);
+        else if (m_camera_mode == 2) translateCamera(dx,dy);
+        else if (m_camera_mode == 3) zoomCamera(dy);
 
-    //        int modifier = 0;
-    //        if (e->modifiers() & Qt::KeyboardModifier::ShiftModifier) modifier |= SHIFT;
-    //        if (e->modifiers() & Qt::KeyboardModifier::AltModifier) modifier |= ALT;
-
-    //        m_tool->mouseEvent(m_root.get(),modifier, state, e->x(),e->y());
-    //    }
-
-    //    e->accept();
+        e->accept();
     }
+
+    void rotateCamera(int dx,int dy) {
+        type::Quat qx = type::Quat(type::Vector3(0,1,0),dx*-0.005);
+        type::Quat qy = type::Quat(type::Vector3(1,0,0),dy*0.005);
+
+        m_orientation *= qx*qy;
+    }
+
+    void translateCamera(int dx,int dy) {
+        double simulation_size = m_bbox.norm();
+
+        type::Vector3 X=m_orientation.rotate(type::Vector3(1,0,0))*0.001*simulation_size;
+        type::Vector3 Y=m_orientation.rotate(type::Vector3(0,1,0))*0.001*simulation_size;
+
+        m_lookAt += X*dx + Y*dy;
+    }
+
+    void zoomCamera(int dy) {
+        m_distance *= pow(0.99,dy*0.1);
+    }
+
 
     void computeBBox() {
         type::BoundingBox bbox;
@@ -300,13 +248,22 @@ public :
         }
 
         m_bbox = bbox;
+        if (m_distance == 0) {
+            m_lookAt = type::Vector3(m_bbox.minBBoxPtr()[0] + m_bbox.maxBBoxPtr()[0],
+                                     m_bbox.minBBoxPtr()[1] + m_bbox.maxBBoxPtr()[1],
+                                     m_bbox.minBBoxPtr()[2] + m_bbox.maxBBoxPtr()[2]) * 0.5f;
+            m_distance = bbox.norm()*1.2f;
+            m_orientation = type::Quat::identity();
+        }
+
+        m_bbox = type::BoundingBox(type::Vec3d(0,0,0),type::Vec3d(10,10,10));
     }
 
 private:
 //    core::visual::DrawToolGL m_drawTool;
     core::visual::VisualParams m_visualParam;
-    TColor m_background_color;
-    QTimer * m_timer_draw;
+//    TColor m_background_color;
+//    QTimer * m_timer_draw;
     FlowView * m_view;
 
     type::Vector3 light0_position;
@@ -318,9 +275,7 @@ private:
 
     int m_mouse_x;
     int m_mouse_y;
-
     int m_camera_mode;
-    double m_norm;
 
     type::Vector3 m_lookAt;
     type::Quat m_orientation;

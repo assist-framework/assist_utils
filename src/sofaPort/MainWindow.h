@@ -43,7 +43,7 @@ public:
         m_pluginMenu->addAction(loadPlugin);
 
         QAction * openglAction = new QAction(QStringLiteral("OpenGL"), this);
-        connect(openglAction, &QAction::triggered, this, &MainWindow::showDockWidget);
+        connect(openglAction, &QAction::triggered, [=]() {m_dock->show();});
         addAction(openglAction);
 
 
@@ -70,18 +70,8 @@ public:
 
         this->resize(800,600);
 
-
-
-//        m_dock->close();
+        m_dock->close();
 //        setAttribute( Qt::WA_DeleteOnClose );
-    }
-
-    void showDockWidget() {
-//        if (m_dock!=NULL) {
-        m_dock->show();
-//            return;
-//        }
-//        m_dock->setAttribute( Qt::WA_DeleteOnClose );
     }
 
     void load_plugin() {
