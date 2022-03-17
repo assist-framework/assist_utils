@@ -3,12 +3,13 @@
 #include <sofa/type/Vec.h>
 #include <sofa/type/Quat.h>
 #include <sofaPort/FlowView.h>
-#include <GL/glew.h>
-#include <GL/glu.h>
 #include <QtOpenGL>
+#include <GL/glu.h>
 #include <sofa/type/BoundingBox.h>
 
 namespace sofa::sofaPort {
+
+extern void initGlew();
 
 class QGLRendering : public QGLWidget {
     Q_OBJECT
@@ -30,7 +31,7 @@ public :
     }
 
     void initializeGL() {
-        glewInit();
+        initGlew();
 
         glEnableClientState(GL_VERTEX_ARRAY);
 
@@ -113,9 +114,9 @@ public :
         //glDisableClientState(GL_NORMAL_ARRAY);
     }
 
-    void reinit() {
-        resizeGL(width(),height());
-    }
+//    void reinit() {
+//        resizeGL(width(),height());
+//    }
 
     void resizeGL(int w, int h) {
         double simulation_size = m_bbox.norm();
@@ -156,15 +157,6 @@ public :
                 component->getObject()->draw(&m_visualParam);
             }
         }
-
-//        glDisable(GL_LIGHTING);
-//        glColor3d(1,0,0);
-//        glBegin(GL_TRIANGLES);
-//            glVertex3d(0,0,0);
-//            glVertex3d(10,10,10);
-//            glVertex3d(0,10,0);
-
-//        glEnd();
 
         update();
     }
@@ -247,16 +239,22 @@ public :
             }
         }
 
-        m_bbox = bbox;
-        if (m_distance == 0) {
-            m_lookAt = type::Vector3(m_bbox.minBBoxPtr()[0] + m_bbox.maxBBoxPtr()[0],
-                                     m_bbox.minBBoxPtr()[1] + m_bbox.maxBBoxPtr()[1],
-                                     m_bbox.minBBoxPtr()[2] + m_bbox.maxBBoxPtr()[2]) * 0.5f;
-            m_distance = bbox.norm()*1.2f;
-            m_orientation = type::Quat::identity();
-        }
+        if (bbox.isValid()) {
+            if (! m_bbox.isValid()) {
+                m_lookAt = type::Vector3(m_bbox.minBBoxPtr()[0] + m_bbox.maxBBoxPtr()[0],
+                                         m_bbox.minBBoxPtr()[1] + m_bbox.maxBBoxPtr()[1],
+                                         m_bbox.minBBoxPtr()[2] + m_bbox.maxBBoxPtr()[2]) * 0.5f;
 
-        m_bbox = type::BoundingBox(type::Vec3d(0,0,0),type::Vec3d(10,10,10));
+                m_distance = bbox.norm()*1.2f;
+                m_orientation = type::Quat::identity();
+
+                m_bbox = bbox;
+
+                resizeGL(width(),height());
+            }
+        } else {
+            m_bbox = bbox;
+        }
     }
 
 private:
