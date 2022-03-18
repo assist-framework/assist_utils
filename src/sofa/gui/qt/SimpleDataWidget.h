@@ -27,7 +27,7 @@ public:
         layout()->addWidget(m_widget);
         m_widget->setVisible(true);
 //        connect(m_widget, &QLineEdit::textChanged, this, &sofa::gui::qt::DataWidget::setWidgetDirty);
-        connect(m_widget, &QLineEdit::textEdited, this, &sofa::gui::qt::DataWidget::setWidgetDirty);
+        connect(m_widget, &QLineEdit::editingFinished, this, &sofa::gui::qt::DataWidget::setWidgetDirty);
         readFromData();
     }
 
