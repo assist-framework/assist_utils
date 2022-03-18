@@ -25,6 +25,7 @@
 #include <QStandardItemModel>
 #include <sofa/core/objectmodel/DataFileName.h>
 #include <sofa/type/vector.h>
+#include <sofa/type/RigidTypes.h>
 
 namespace sofa {
 
@@ -125,6 +126,13 @@ public:
                     m_model->setItem(i,j,new QStandardItem());
 
             setModel(m_model);
+
+            int sizeX = 0;
+//            int sizeY = 0;
+            for (int i = 0; i < 4; ++i) sizeX += columnWidth(i);
+//            for (int i = 0; i < 2; ++i) sizeY += rowHeight(i);
+            setFixedWidth(sizeX+50);
+//            setFixedHeight(sizeY);
         }
 
         for (unsigned i = 0; i < vec.size(); ++i) {
@@ -138,6 +146,119 @@ public:
 
 private:
     QStandardItemModel * m_model;
+};
+
+
+template<int C,class T>
+class QDataVec : public QTableView {
+//    Q_OBJECT
+public:
+    QDataVec(sofa::gui::qt::DataWidget* parent,const Data<type::Vec<C,T > > & data) : QTableView(parent) {
+        m_model = new QStandardItemModel(1,C,this);
+        for (unsigned i=0;i<C;i++)
+            m_model->setItem(0,i,new QStandardItem());
+
+        setModel(m_model);
+
+        readFromData(data);
+
+        connect(m_model,&QStandardItemModel::itemChanged,parent,&sofa::gui::qt::DataWidget::setWidgetDirty);
+
+        int sizeX = 0;
+        for (int i = 0; i < C; ++i) sizeX += columnWidth(i);
+        parent->setMinimumWidth(sizeX+40);
+        parent->setMinimumHeight(60);
+    }
+
+    void readFromData(const Data<type::Vec<C,T > > & data) {
+        const type::Vec<C,T> & val = data.getValue();
+
+        for (int j = 0; j < C; ++j)
+            m_model->item(0,j)->setText(QString::number(val[j]));
+    }
+
+    void writeToData(Data<type::Vec<C,T> > & data) {
+        type::Vec<C,T> & val = *data.beginEdit();
+
+        for (int j = 0; j < C; ++j)
+            m_model->item(0,j)->setText(QString::number(val[j]));
+
+        data.endEdit();
+    }
+
+private:
+    QStandardItemModel * m_model;
+};
+
+
+class QDataRigid : public QTableView {
+//    Q_OBJECT
+public:
+    QDataRigid(sofa::gui::qt::DataWidget* parent,const Data<sofa::type::Rigid3dTypes > & data) : QTableView(parent) {
+//        m_tabview = new QTableView(this);
+        m_model = new QStandardItemModel(2,4,this);
+        m_model->setItem(0,0,new QStandardItem());
+        m_model->setItem(0,1,new QStandardItem());
+        m_model->setItem(0,2,new QStandardItem());
+
+        m_model->setItem(1,0,new QStandardItem());
+        m_model->setItem(1,1,new QStandardItem());
+        m_model->setItem(1,2,new QStandardItem());
+        m_model->setItem(1,3,new QStandardItem());
+//        m_quatLabel = new QLabel(this);
+
+        setModel(m_model);
+
+        readFromData(data);
+
+        connect(m_model,&QStandardItemModel::itemChanged,parent,&sofa::gui::qt::DataWidget::setWidgetDirty);
+
+        int sizeX = 0;
+        int sizeY = 0;
+        for (int i = 0; i < 4; ++i) sizeX += columnWidth(i);
+        for (int i = 0; i < 2; ++i) sizeY += rowHeight(i);
+        parent->setMinimumWidth(sizeX+40);
+        parent->setMinimumHeight(sizeY+20);
+    }
+
+    void readFromData(const Data<sofa::type::Rigid3dTypes > & data) {
+        m_model->item(0,0)->setText(QString::number(data.getValue().getCenter()[0]));
+        m_model->item(0,1)->setText(QString::number(data.getValue().getCenter()[1]));
+        m_model->item(0,2)->setText(QString::number(data.getValue().getCenter()[2]));
+
+
+        m_model->item(1,0)->setText(QString::number(data.getValue().getOrientation()[0]));
+        m_model->item(1,1)->setText(QString::number(data.getValue().getOrientation()[1]));
+        m_model->item(1,2)->setText(QString::number(data.getValue().getOrientation()[2]));
+        m_model->item(1,3)->setText(QString::number(data.getValue().getOrientation()[3]));
+
+//        std::ostringstream ss;
+//        ss << data.getValue().getOrientation();
+//        m_quatLabel->setText(QString(ss.str().c_str()));
+    }
+
+    void writeToData(Data<sofa::type::Rigid3dTypes > & data) {
+        sofa::type::Vector3 pos(m_model->item(0,0)->text().toDouble(),
+                                m_model->item(0,1)->text().toDouble(),
+                                m_model->item(0,2)->text().toDouble());
+
+        sofa::type::Quat ori(m_model->item(1,0)->text().toDouble(),
+                             m_model->item(1,1)->text().toDouble(),
+                             m_model->item(1,2)->text().toDouble(),
+                             m_model->item(1,3)->text().toDouble());
+        ori.normalize();
+
+        sofa::type::Rigid3dTypes & rigid = *data.beginEdit();
+        rigid.getCenter() = pos;
+        rigid.getOrientation() = ori;
+        data.endEdit();
+    }
+
+public:
+//    QTableView * m_tabview;
+    QStandardItemModel * m_model;
+//    QLabel * m_quatLabel;
+
 };
 
 }
