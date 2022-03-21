@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.5)
-project(ros2_qt)
+project(ros2_utils_qt)
 
 set(CMAKE_CXX_STANDARD 17)
 add_compile_options(-Wall -Wextra -Wpedantic)
@@ -12,7 +12,8 @@ include_directories(src/)
 
 set(required_dependencies
         "rclcpp"
-        "ros2_lib"
+        "ros2_lib_qt"
+        "ros2_utils"
 )
 ament_auto_find_build_dependencies(REQUIRED ${required_dependencies})
 
@@ -26,15 +27,10 @@ file(GLOB_RECURSE SOURCE_FILES
 )
 
 set(CMAKE_AUTOMOC ON)
-find_package(Qt5 COMPONENTS Core Widgets Gui OpenGL REQUIRED)
-
-find_package(GLEW REQUIRED )
-include_directories(${GLEW_INCLUDE_DIRS})
-
-find_package(ros2_lib REQUIRED )
+find_package(Qt5 COMPONENTS Core Widgets OpenGL REQUIRED)
 
 add_library(${PROJECT_NAME} SHARED ${SOURCE_FILES} ${HEADER_FILES})
-target_link_libraries(${PROJECT_NAME} Qt5::Core Qt5::Widgets Qt5::Gui Qt5::OpenGL glut GL GLU GLEW)
+target_link_libraries(${PROJECT_NAME} Qt5::Core Qt5::Widgets Qt5::OpenGL)
 
 target_include_directories(${PROJECT_NAME} PUBLIC
     "$<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/src>"
@@ -45,8 +41,6 @@ ament_target_dependencies(${PROJECT_NAME} ${required_dependencies})
 ament_export_targets(${PROJECT_NAME}Targets HAS_LIBRARY_TARGET)
 ament_export_dependencies(${required_dependencies})
 
-message("ROS2QT:${ros2_lib_DIR}")
-
 install(
   DIRECTORY src/
   DESTINATION src
@@ -55,9 +49,9 @@ install(
 install(
   TARGETS ${PROJECT_NAME}
   EXPORT ${PROJECT_NAME}Targets
-  LIBRARY DESTINATION ${ros2_lib_DIR}/../../../lib
-  ARCHIVE DESTINATION ${ros2_lib_DIR}/../../../lib
-  RUNTIME DESTINATION ${ros2_lib_DIR}/../../../bin
+  LIBRARY DESTINATION .
+  ARCHIVE DESTINATION .
+  RUNTIME DESTINATION .
   INCLUDES DESTINATION src
 )
 
