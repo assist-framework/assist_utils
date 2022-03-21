@@ -11,8 +11,10 @@ class TRange {
 public:
     typedef sofa::type::fixed_array<double, C> Value;
 
-    TRange(const Value & val = Value(), double max = 255, double min = 0, int interval = 1)
-    : m_max(max), m_min(min), m_val(val), m_interval(interval) {}
+    TRange(const Value & val = Value(), double max = 255, double min = 0, double interval = 1)
+    : m_max(max), m_min(min), m_val(val), m_interval(interval) {
+        for (unsigned i=0;i<C;i++) setVal(i,val[i]);
+    }
 
     friend std::istream& operator>>(std::istream& in, TRange& t) {
         in >> t.m_val;
@@ -25,14 +27,13 @@ public:
         return out;
     }
 
-    double operator[](int i) const { return m_val[i]; }
+    double operator[](int i) const {
+        return m_val[i];
+    }
 
     void setVal(int i, double v) {
-        if (v < m_min)
-            v = m_min;
-        else if (v > m_max)
-            v = m_max;
-
+        if (v < m_min) v = m_min;
+        else if (v > m_max) v = m_max;
         m_val[i] = v;
     }
 
@@ -40,18 +41,12 @@ public:
 
     double max() const { return m_max; }
 
-    int interval() const { return m_interval; }
-
-    void setInterval(double min, double max, int interval) const {
-        m_min      = min;
-        m_max      = max;
-        m_interval = interval;
-    }
+    double interval() const { return m_interval; }
 
 protected:
     double m_max, m_min;
     Value m_val;
-    int m_interval;
+    double m_interval;
 };
 
 template <>
