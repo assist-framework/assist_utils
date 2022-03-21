@@ -17,13 +17,13 @@ public:
     }
 
     friend std::istream& operator>>(std::istream& in, TRange& t) {
-        in >> t.m_val;
+        for (unsigned i=0;i<C;i++) in >> t.m_val[i];
         return in;
     }
 
     /// Write to an output stream
     friend std::ostream& operator<<(std::ostream& out, const TRange& t) {
-        out << t.m_val;
+        for (unsigned i=0;i<C;i++) out << t.m_val[i] << " ";
         return out;
     }
 

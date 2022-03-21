@@ -30,8 +30,9 @@ public:
             QSlider * slider = new QSlider( Qt::Horizontal, this);
             slider->setTickInterval(1);
             slider->setRange(data.getValue().min() * m_scale,data.getValue().max() * m_scale);
+            slider ->setSliderPosition(data.getValue()[i] * m_scale);
 
-            slider->setSizePolicy(QSizePolicy::Expanding,QSizePolicy::Expanding);
+//            slider->setSizePolicy(QSizePolicy::Expanding,QSizePolicy::Expanding);
             QObject::connect(slider , &QSlider::valueChanged, parent, &sofa::gui::qt::DataWidget::setWidgetDirty);
             QObject::connect(slider , &QSlider::sliderReleased, parent, &sofa::gui::qt::DataWidget::setWidgetDirty);
 

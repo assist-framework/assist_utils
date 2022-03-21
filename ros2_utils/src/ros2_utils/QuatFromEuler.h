@@ -24,7 +24,9 @@ public:
         c_euler.addCallback([=]() {
             sofa::type::Quat & q = *d_quat.beginEdit();
 
-            q = sofa::type::Quat::fromEuler(d_euler.getValue()[0],d_euler.getValue()[1],d_euler.getValue()[2]);
+            q = sofa::type::Quat::fromEuler(d_euler.getValue()[0] * M_PI / 180.0,
+                                            d_euler.getValue()[1] * M_PI / 180.0,
+                                            d_euler.getValue()[2] * M_PI / 180.0);
 
             d_quat.endEdit();
         });
