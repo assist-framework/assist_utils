@@ -19,7 +19,7 @@ public:
 
     QuatFromEuler()
     : d_euler(initData(&d_euler, Range3(Range3::Value(0,0,0),180,-180,0.1), "euler", "Euler angles"))
-    , d_quat(initData(&d_quat, sofa::type::Quat(), "quat", "Output quat")) {
+    , d_quat(initData(&d_quat, sofa::type::Quat(), "quat", "Output quat",sofa::core::objectmodel::OUT)) {
         c_euler.addInput(&d_euler);
         c_euler.addCallback([=]() {
             sofa::type::Quat & q = *d_quat.beginEdit();

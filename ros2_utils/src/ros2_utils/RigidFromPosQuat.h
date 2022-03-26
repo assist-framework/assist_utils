@@ -23,7 +23,7 @@ public:
     RigidFromPosQuat()
     : d_position(initData(&d_position, sofa::type::Vector3(0,0,0), "position", "Input positions"))
     , d_quat(initData(&d_quat, sofa::type::Quat(), "quat", "Input quat"))
-    , d_rigid(initData(&d_rigid, sofa::type::Rigid3dTypes(), "rigid", "Output quat")) {
+    , d_rigid(initData(&d_rigid, sofa::type::Rigid3dTypes(), "rigid", "Output quat",sofa::core::objectmodel::OUT)) {
         c_rigid.addInputs({&d_position,&d_quat});
         c_rigid.addCallback([=]() {
             sofa::type::Rigid3dTypes & r = *d_rigid.beginEdit();
