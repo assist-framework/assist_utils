@@ -1,9 +1,9 @@
 #include <ros2_utils/QuatFromEuler.h>
-#include <sofa/core/ObjectFactory.h>
+#include <ros2/flow/ObjectFactory.h>
 
 namespace ros2::utils {
 
-int QuatFromEulerClass = sofa::core::RegisterObject("QuatFromEuler")
+int QuatFromEulerClass = flow::RegisterObject("QuatFromEuler")
 .add<QuatFromEuler>();
 
 }

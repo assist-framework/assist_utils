@@ -1,32 +1,32 @@
 #pragma once
 
-#include <sofa/core/objectmodel/BaseObject.h>
+#include <ros2/flow/BaseObject.h>
 #include <ros2_utils/RangeData.h>
-#include <sofa/core/objectmodel/DataCallback.h>
-#include <sofa/type/Quat.h>
-#include <sofa/type/RigidTypes.h>
+#include <ros2/flow/DataCallback.h>
+#include <ros2/flow/type/Quat.h>
+#include <ros2/flow/type/RigidTypes.h>
 
 namespace ros2::utils {
 
-class RigidFromPosQuat : public sofa::core::objectmodel::BaseObject {
+class RigidFromPosQuat : public flow::BaseObject {
 public:
 
-    SOFA_CLASS(RigidFromPosQuat,sofa::core::objectmodel::BaseObject);
+    Data<Vector3> d_position;
+    Data<Quat> d_quat;
 
-    sofa::Data<sofa::type::Vector3> d_position;
-    sofa::Data<sofa::type::Quat> d_quat;
+    Data<Rigid3dTypes> d_rigid;
 
-    sofa::Data<sofa::type::Rigid3dTypes> d_rigid;
-
-    sofa::core::objectmodel::DataCallback c_rigid;
+    DataCallback c_rigid;
 
     RigidFromPosQuat()
-    : d_position(initData(&d_position, sofa::type::Vector3(0,0,0), "position", "Input positions"))
-    , d_quat(initData(&d_quat, sofa::type::Quat(), "quat", "Input quat"))
-    , d_rigid(initData(&d_rigid, sofa::type::Rigid3dTypes(), "rigid", "Output quat",sofa::core::objectmodel::OUT)) {
+    : d_position(initData(&d_position, "position", "Input positions"))
+    , d_quat(initData(&d_quat, "quat", "Input quat"))
+    , d_rigid(initData(&d_rigid, "rigid", "Output quat")) {
+        d_rigid.setOption(flow::DataOption::OUT);
+
         c_rigid.addInputs({&d_position,&d_quat});
         c_rigid.addCallback([=]() {
-            sofa::type::Rigid3dTypes & r = *d_rigid.beginEdit();
+            Rigid3dTypes & r = *d_rigid.beginEdit();
 
             r.getCenter() = d_position.getValue();
             r.getOrientation() = d_quat.getValue();

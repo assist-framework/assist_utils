@@ -16,9 +16,9 @@ file(GLOB_RECURSE SOURCE_FILES
 )
 
 find_package(ros2_utils REQUIRED)
-find_package(SofaFramework_qt REQUIRED)
+find_package(ros2_flow_qt REQUIRED)
 
 add_library(${PROJECT_NAME} SHARED ${SOURCE_FILES} ${HEADER_FILES})
-target_link_libraries(${PROJECT_NAME} ros2_utils SofaFramework_qt)
+target_link_libraries(${PROJECT_NAME} ros2_utils ros2_flow_qt)
 
 create_package()

@@ -1,15 +1,15 @@
 #pragma once
 
-#include <sofa/core/objectmodel/BaseObject.h>
-#include <sofa/core/objectmodel/DataCallback.h>
-#include <sofa/type/fixed_array.h>
+#include <ros2/flow/BaseObject.h>
+#include <ros2/flow/DataCallback.h>
+#include <ros2/flow/type/fixed_array.h>
 
 namespace ros2::utils {
 
 template <int C>
 class TRange {
 public:
-    typedef sofa::type::fixed_array<double, C> Value;
+    typedef fixed_array<double, C> Value;
 
     TRange(const Value & val = Value(), double max = 255, double min = 0, double interval = 1)
     : m_max(max), m_min(min), m_val(val), m_interval(interval) {

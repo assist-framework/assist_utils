@@ -1,7 +1,7 @@
 #pragma once
 
 #include <ros2_utils/RangeData.h>
-#include <sofa/gui/qt/DataWidget.h>
+#include <ros2/flow/qt/DataWidget.h>
 #include <QLabel>
 #include <QSlider>
 
@@ -11,9 +11,9 @@ template<int C>
 class QTrackBarWidget : public QWidget {
 //    Q_OBJECT //Cannot declare a Q_OBJECT as the object is template
 public:
-    typedef sofa::Data<TRange<C> > MyData;
+    typedef Data<TRange<C> > MyData;
 
-    QTrackBarWidget(sofa::gui::qt::DataWidget * parent,const MyData & data) : QWidget(parent) {
+    QTrackBarWidget(flow::qt::DataWidget * parent,const MyData & data) : QWidget(parent) {
         m_scale = 1.0 / data.getValue().interval();
 
         setLayout(new QHBoxLayout(this));
@@ -33,8 +33,8 @@ public:
             slider ->setSliderPosition(data.getValue()[i] * m_scale);
 
 //            slider->setSizePolicy(QSizePolicy::Expanding,QSizePolicy::Expanding);
-            QObject::connect(slider , &QSlider::valueChanged, parent, &sofa::gui::qt::DataWidget::setWidgetDirty);
-            QObject::connect(slider , &QSlider::sliderReleased, parent, &sofa::gui::qt::DataWidget::setWidgetDirty);
+            QObject::connect(slider , &QSlider::valueChanged, parent, &flow::qt::DataWidget::setWidgetDirty);
+            QObject::connect(slider , &QSlider::sliderReleased, parent, &flow::qt::DataWidget::setWidgetDirty);
 
             m_slider.push_back(slider);
             slidersNamed->layout()->addWidget(slider);
