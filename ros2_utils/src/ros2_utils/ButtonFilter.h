@@ -11,7 +11,7 @@ template<int SIZE>
 class ButtonFilter : public flow::BaseObject {
 public:
 
-    typedef flow::Vec<SIZE,double> Joint;
+    typedef Vec<SIZE,double> Joint;
 
     Data<bool> d_button;
     Data<Joint> d_jointIn;
