@@ -1,11 +1,12 @@
 #pragma once
 
-#include <ros2_utils/RangeData.h>
+#include <ros2/utils/RangeData.h>
 #include <ros2/flow/qt/DataWidget.h>
 #include <QLabel>
 #include <QSlider>
+#include <QLineEdit>
 
-namespace ros2::utils {
+namespace ros2::utils::qt {
 
 template<int C>
 class QTrackBarWidget : public QWidget {
@@ -22,7 +23,7 @@ public:
             slidersNamed->setLayout(new QVBoxLayout());
 
 
-            QLabel * label = new QLabel(QString::number(data.getValue()[i]), slidersNamed);
+            QLineEdit * label = new QLineEdit(QString::number(data.getValue()[i]), slidersNamed);
             label->setAlignment(Qt::AlignHCenter);
             slidersNamed->layout()->addWidget(label);
             m_labels.push_back(label);
@@ -33,6 +34,11 @@ public:
             slider ->setSliderPosition(data.getValue()[i] * m_scale);
 
 //            slider->setSizePolicy(QSizePolicy::Expanding,QSizePolicy::Expanding);
+            QObject::connect(label , &QLineEdit::editingFinished, [=]{
+                double value = label->text().toDouble();
+                slider->setSliderPosition(value * m_scale);
+            });
+
             QObject::connect(slider , &QSlider::valueChanged, parent, &flow::qt::DataWidget::setWidgetDirty);
             QObject::connect(slider , &QSlider::sliderReleased, parent, &flow::qt::DataWidget::setWidgetDirty);
 
@@ -65,7 +71,7 @@ public:
     }
 
 private:
-    std::vector<QLabel * > m_labels;
+    std::vector<QLineEdit * > m_labels;
     std::vector<QSlider * > m_slider;
     double m_scale;
 };

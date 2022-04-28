@@ -1,4 +1,4 @@
-#include <ros2_utils/RigidFromPosQuat.h>
+#include <ros2/utils/RigidFromPosQuat.h>
 #include <ros2/flow/ObjectFactory.h>
 
 namespace ros2::utils {
