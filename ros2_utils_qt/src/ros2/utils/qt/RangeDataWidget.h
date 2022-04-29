@@ -39,8 +39,8 @@ public:
                 slider->setSliderPosition(value * m_scale);
             });
 
-            QObject::connect(slider , &QSlider::valueChanged, parent, &flow::qt::DataWidget::setWidgetDirty);
-            QObject::connect(slider , &QSlider::sliderReleased, parent, &flow::qt::DataWidget::setWidgetDirty);
+            QObject::connect(slider, &QSlider::valueChanged,   parent, &flow::qt::DataWidget::setWidgetDirty);
+            QObject::connect(slider, &QSlider::sliderReleased, parent, &flow::qt::DataWidget::setWidgetDirty);
 
             m_slider.push_back(slider);
             slidersNamed->layout()->addWidget(slider);
