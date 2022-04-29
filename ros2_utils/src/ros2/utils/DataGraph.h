@@ -10,7 +10,7 @@ class DataGraph {
 public:
 
     DataGraph() {
-        m_pair.resize(2);
+        m_pair.resize(7);
     }
 
     friend std::istream& operator >> ( std::istream& in, DataGraph & /*d*/) { return in; }
@@ -19,7 +19,7 @@ public:
     friend std::ostream& operator << ( std::ostream& out, const DataGraph & /*d*/) { return out; }
 
     void addValue(double x,double y, int iGraph) {
-        std::cout << "m_pair.size:" << m_pair.size() << std::endl;
+//        std::cout << "m_pair.size:" << m_pair.size() << std::endl;
         if (iGraph < m_pair.size())
         {
             m_pair.at(iGraph).push_back(std::pair<double,double>(x,y));
