@@ -20,31 +20,28 @@ public:
             addGraph()->setPen(QPen(color_list[i]));
         setSizePolicy(QSizePolicy::Expanding,QSizePolicy::Expanding);
 
-        max_size = 500;
-//        QSharedPointer<QCPAxisTicker> ticker(new QCPAxisTicker);
-//        ticker->setTickStep(1.0);
+        max_size = 300;
+//        QSharedPointer<QCPAxisTickerFixed> ticker(new QCPAxisTickerFixed);
 //        this->xAxis->setTicker(ticker);
+//        ticker->setTickStep(1.0);
+//        ticker->setScaleStrategy(QCPAxisTickerFixed::ssNone);
+//        this->setInteractions(QCP::iRangeDrag | QCP::iRangeZoom);
     }
 
     void readFromData(const MyData & data) {
         m_x.clear();
         m_y.clear();
-        m_x.resize(9000);
-        m_y.resize(9000);
+        m_x.resize(max_size);
+        m_y.resize(max_size);
         for (unsigned j = 0; j < data.getValue().getData().size(); j++)
         {
-//            m_x.clear();
-//            m_y.clear();
-//            m_x.resize((int) data.getValue().getDataLength());
-//            m_y.resize((int) data.getValue().getDataLength());
-
             for (unsigned i=0; i<data.getValue().getData().at(j).size();i++) {
                 m_x[i] = data.getValue().getData().at(j)[i].first;
                 m_y[i] = data.getValue().getData().at(j)[i].second;
             }
             graph(j)->setData(m_x,m_y);
             graph(j)->rescaleAxes(true);
-            xAxis->setRange(1, 500, Qt::AlignLeft);
+            xAxis->setRange(1, max_size, Qt::AlignLeft);
             replot(QCustomPlot::RefreshPriority::rpQueuedRefresh);
         }
     }
