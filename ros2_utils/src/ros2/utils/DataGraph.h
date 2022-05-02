@@ -19,7 +19,7 @@ public:
     /// Write to an output stream
     friend std::ostream& operator << ( std::ostream& out, const DataGraph & /*d*/) { return out; }
 
-    void addValue(double x,double y, int iGraph) {
+    void addValue(double x,double y, unsigned iGraph) {
 //        std::cout << "m_pair.size:" << m_pair.size() << std::endl;
         if (iGraph < m_pair.size()){
             if (m_pair.at(iGraph).size() == m_max_length){
@@ -38,7 +38,7 @@ public:
         return m_pair;
     }
 
-    const unsigned getDataLength() const {
+    unsigned getDataLength() const {
         return m_data_length;
     }
 

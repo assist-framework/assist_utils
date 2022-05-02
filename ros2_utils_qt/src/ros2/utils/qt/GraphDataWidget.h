@@ -16,7 +16,7 @@ public:
 
     QDataGraph(ros2::flow::qt::DataWidget* parent,const MyData & data) : QCustomPlot(parent) {
 
-        for (int i = 0; i < data.getValue().getData().size(); i++)
+        for (unsigned i = 0; i < data.getValue().getData().size(); i++)
             addGraph()->setPen(QPen(color_list[i]));
         setSizePolicy(QSizePolicy::Expanding,QSizePolicy::Expanding);
 
