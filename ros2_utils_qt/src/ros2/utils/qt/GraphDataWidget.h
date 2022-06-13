@@ -5,7 +5,7 @@
 #include <QLabel>
 #include <QSlider>
 #include <ros2/utils/qt/qcustomplot.h>
-#include <ros2/flow/Data.h>
+#include <ros2/flow/data/Data.h>
 
 namespace ros2::utils::qt {
 
