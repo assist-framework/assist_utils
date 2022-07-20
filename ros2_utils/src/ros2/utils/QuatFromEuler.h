@@ -1,7 +1,7 @@
 #pragma once
 
 #include <ros2/flow/BaseObject.h>
-#include <ros2/utils/RangeData.h>
+#include <ros2/flow/data/RangeData.h>
 #include <ros2/flow/data/DataCallback.h>
 #include <ros2/flow/type/Quat.h>
 
@@ -10,13 +10,13 @@ namespace ros2::utils {
 class QuatFromEuler : public flow::BaseObject {
 public:
 
-    Data<Range3> d_euler;
+    Data<flow::Range3> d_euler;
     Data<Quat> d_quat;
 
     DataCallback c_euler;
 
     QuatFromEuler()
-    : d_euler(initData(&d_euler, Range3(Range3::Value(0,0,0),180,-180,0.1), "euler", "Euler angles"))
+    : d_euler(initData(&d_euler, flow::Range3(flow::Range3::Value(0,0,0),180,-180,0.1), "euler", "Euler angles"))
     , d_quat(initData(&d_quat, "quat", "Output quat")) {
         d_quat.setOption(flow::DataOption::OUT);
 
