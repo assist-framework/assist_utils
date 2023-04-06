@@ -4,6 +4,7 @@
 #include <assist/core/model/TaskNode.h>
 #include <assist/core/model/Links.h>
 #include <assist/core/type/Quat.h>
+#include <assist/core/model/TaskPolicy.h>
 
 namespace assist::utils {
 
@@ -17,12 +18,12 @@ public:
     : d_euler(initLink(&d_euler,  "euler", "Euler angles"))
     , d_quat(initLink(&d_quat, "quat", "Output quat"))
 	{
-        d_quat.addOption(core::LinkOption::REQUIRED);
-		d_euler.addOption(core::LinkOption::REQUIRED);
+        installTask({ &d_euler}, std::bind(&QuatFromEuler::execute,this))
+                .setPolicy<core::TaskPolicy_Required>(std::list<core::BaseDataLink*>{&d_quat});
 
     }
 
-	virtual void execute() override
+	virtual void execute()
 	{
 		Quat & q = d_quat->beginEdit();
 

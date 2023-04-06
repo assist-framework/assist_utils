@@ -1,6 +1,7 @@
 
 #include <assist/core/model/Base.h>
 #include <assist/core/model/TaskNode.h>
+#include <assist/core/model/TaskPolicy.h>
 #include <assist/core/type/RigidTypes.h>
 #include <assist/core/type/Mat.h>
 #include <assist/core/type/vector.h>
@@ -28,11 +29,11 @@ class Add2DGaussianNoise : public core::TaskNode
         , d_bias(initParams(&d_bias, Vec2f(0,0) , "bias", "Distance "))
         , d_std(initParams(&d_std, Vec2f(1,1), "std", "Range"))
         {
-			d_input.addOption(core::LinkOption::REQUIRED);
-			d_output.addOption(core::LinkOption::REQUIRED);
+            installTask({ &d_input }, std::bind(&Add2DGaussianNoise::execute,this))
+                    .setPolicy<core::TaskPolicy_Required>(std::list<core::BaseDataLink*>{&d_output});
         }
 
-        virtual void execute() override
+        virtual void execute()
         {
             m_distribution_x = std::normal_distribution<double>(d_bias.getValue()[0],d_std.getValue()[0]);
             m_distribution_y = std::normal_distribution<double>(d_bias.getValue()[1],d_std.getValue()[1]);

@@ -4,6 +4,7 @@
 #include <assist/core/model/TaskNode.h>
 #include <assist/core/type/Quat.h>
 #include <assist/core/type/RigidTypes.h>
+#include <assist/core/model/TaskPolicy.h>
 
 namespace assist::utils {
 
@@ -20,12 +21,11 @@ public:
     , d_quat(initLink(&d_quat, "quat", "Input quat"))
     , d_rigid(initLink(&d_rigid, "rigid", "Output quat"))
 	{
-		d_position.addOption(core::LinkOption::REQUIRED);
-		d_quat.addOption(core::LinkOption::REQUIRED);
-        d_rigid.addOption(core::LinkOption::REQUIRED);
+        installTask({ &d_position, &d_quat}, std::bind(&RigidFromPosQuat::execute,this))
+                .setPolicy<core::TaskPolicy_Required>(std::list<core::BaseDataLink*>{&d_rigid});
     }
 
-	virtual void execute() override
+	virtual void execute()
 	{
 		Rigid3dTypes & r = d_rigid->beginEdit();
 
