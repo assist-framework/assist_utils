@@ -19,7 +19,7 @@ public:
     , d_quat(initLink(&d_quat, "quat", "Output quat"))
 	{
         installTask({ &d_euler}, std::bind(&QuatFromEuler::execute,this))
-                .setPolicy<core::TaskPolicy_Required>(std::list<core::BaseDataLink*>{&d_quat});
+                .setPolicy<core::TaskPolicy_Required>(std::list<core::BaseLink*>{&d_quat});
 
     }
 

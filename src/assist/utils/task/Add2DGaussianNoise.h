@@ -30,7 +30,7 @@ class Add2DGaussianNoise : public core::TaskNode
         , d_std(initParams(&d_std, Vec2f(1,1), "std", "Range"))
         {
             installTask({ &d_input }, std::bind(&Add2DGaussianNoise::execute,this))
-                    .setPolicy<core::TaskPolicy_Required>(std::list<core::BaseDataLink*>{&d_output});
+                    .setPolicy<core::TaskPolicy_Required>(std::list<core::BaseLink*>{&d_output});
         }
 
         virtual void execute()
