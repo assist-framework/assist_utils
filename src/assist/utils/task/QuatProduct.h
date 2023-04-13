@@ -20,7 +20,7 @@ public:
     , d_quat_out(initLink(&d_quat_out, "quat_out", "Output quat"))
 	{
         installTask({ &d_quat_in_A, &d_quat_in_B}, std::bind(&QuatProduct::execute,this))
-                .setPolicy<core::TaskPolicy_Required>(std::list<core::BaseLink*>{&d_quat_out});
+                .addPolicy<core::TaskPolicy_Required>(std::list<core::BaseLink*>{&d_quat_out});
     }
 
 	virtual void execute()

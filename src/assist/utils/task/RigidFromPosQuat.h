@@ -22,7 +22,7 @@ public:
     , d_rigid(initLink(&d_rigid, "rigid", "Output quat"))
 	{
         installTask({ &d_position, &d_quat}, std::bind(&RigidFromPosQuat::execute,this))
-                .setPolicy<core::TaskPolicy_Required>(std::list<core::BaseLink*>{&d_rigid});
+                .addPolicy<core::TaskPolicy_Required>(std::list<core::BaseLink*>{&d_rigid});
     }
 
 	virtual void execute()
