@@ -4,7 +4,7 @@
 namespace assist::utils {
 
 int RigidFromPosQuatClass = core::RegisterObject("RigidFromPosQuat")
-.add<RigidFromPosQuat>();
+.add_task<RigidFromPosQuat>();
 
 }
 

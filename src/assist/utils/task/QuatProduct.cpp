@@ -4,7 +4,7 @@
 namespace assist::utils {
 
 int QuatProductClass = core::RegisterObject("QuatProduct")
-.add<QuatProduct>();
+.add_task<QuatProduct>();
 
 }
 

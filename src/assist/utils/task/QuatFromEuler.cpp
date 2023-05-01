@@ -4,7 +4,7 @@
 namespace assist::utils {
 
 int QuatFromEulerClass = core::RegisterObject("QuatFromEuler")
-.add<QuatFromEuler>();
+.add_task<QuatFromEuler>();
 
 }
 
