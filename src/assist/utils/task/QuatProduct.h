@@ -25,11 +25,11 @@ public:
 
 	virtual void execute()
 	{
-		Quat & q = d_quat_out->beginEdit();
+        Quat & q = d_quat_out.beginEdit();
 
-		q = d_quat_in_A->getValue() * d_quat_in_B.getValue();
+        q = d_quat_in_A.getValue() * d_quat_in_B.getValue();
 
-		d_quat_out->endEdit();
+        d_quat_out.endEdit();
 	}
 };
 

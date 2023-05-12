@@ -38,21 +38,21 @@ class Add2DGaussianNoise : public core::TaskNode
             m_distribution_x = std::normal_distribution<double>(d_bias.getValue()[0],d_std.getValue()[0]);
             m_distribution_y = std::normal_distribution<double>(d_bias.getValue()[1],d_std.getValue()[1]);
 
-            if(d_updateNoise.getValue() || (d_input->getValue().size() != m_noise.size()))
+            if(d_updateNoise.getValue() || (d_input.getValue().size() != m_noise.size()))
             {
-                m_noise.resize(d_input->getValue().size());
+                m_noise.resize(d_input.getValue().size());
                 for(unsigned i = 0; i<m_noise.size(); ++i)
                 {
                     m_noise[i] = Vec2i(std::round(m_distribution_x(m_generator)),std::round(m_distribution_y(m_generator)));
                 }
             }
-			auto & output = d_output->beginEdit();
-            output.resize(d_input->getValue().size());
+            auto & output = d_output.beginEdit();
+            output.resize(d_input.getValue().size());
             for(unsigned i = 0; i<output.size(); ++i)
             {
-                output[i] = m_noise[i] + d_input->getValue()[i];
+                output[i] = m_noise[i] + d_input.getValue()[i];
             }
-            d_output->endEdit();
+            d_output.endEdit();
 
         }
 

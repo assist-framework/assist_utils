@@ -27,12 +27,12 @@ public:
 
 	virtual void execute()
 	{
-		Rigid3dTypes & r = d_rigid->beginEdit();
+        Rigid3dTypes & r = d_rigid.beginEdit();
 
-		r.getCenter() = d_position->getValue();
-		r.getOrientation() = d_quat->getValue();
+        r.getCenter() = d_position.getValue();
+        r.getOrientation() = d_quat.getValue();
 
-		d_rigid->endEdit();
+        d_rigid.endEdit();
 	}
 };
 

@@ -25,13 +25,13 @@ public:
 
 	virtual void execute()
 	{
-		Quat & q = d_quat->beginEdit();
+        Quat & q = d_quat.beginEdit();
 
 		q = Quat::fromEuler(d_euler.getValue()[0] * M_PI / 180.0,
 							d_euler.getValue()[1] * M_PI / 180.0,
 							d_euler.getValue()[2] * M_PI / 180.0);
 
-		d_quat->endEdit();
+        d_quat.endEdit();
 	}
 };
 
