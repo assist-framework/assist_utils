@@ -18,9 +18,10 @@ public:
     : d_euler(initLink(&d_euler,  "euler", "Euler angles"))
     , d_quat(initLink(&d_quat, "quat", "Output quat"))
 	{
-        installTask({ &d_euler}, std::bind(&QuatFromEuler::execute,this))
-                .addPolicy<core::TaskPolicy_Required>(std::list<core::BaseLink*>{&d_quat});
-
+        installTask( std::bind(&QuatFromEuler::execute,this))
+				.addRequirements<core::TaskRequirement_Connected>({&d_euler,&d_quat})
+				.addInputs<core::TaskInput_OnEvent<core::TaskEvent_Modification> >({&d_euler})
+				.addInputs<core::TaskInput_OnValidation >();
     }
 
 	virtual void execute()

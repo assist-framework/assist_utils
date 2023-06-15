@@ -29,9 +29,11 @@ class Add2DGaussianNoise : public core::TaskNode
         , d_bias(initParams(&d_bias, Vec2f(0,0) , "bias", "Distance "))
         , d_std(initParams(&d_std, Vec2f(1,1), "std", "Range"))
         {
-            installTask({ &d_input }, std::bind(&Add2DGaussianNoise::execute,this))
-                    .addPolicy<core::TaskPolicy_Required>(std::list<core::BaseLink*>{&d_output});
-        }
+            installTask( std::bind(&Add2DGaussianNoise::execute,this))
+					.addRequirements<core::TaskRequirement_Connected>({&d_output,&d_input})
+					.addInputs<core::TaskInput_OnEvent<core::TaskEvent_Modification> >({&d_input})
+					.addInputs<core::TaskInput_OnValidation >();
+		}
 
         virtual void execute()
         {

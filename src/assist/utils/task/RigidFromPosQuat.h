@@ -21,9 +21,10 @@ public:
     , d_quat(initLink(&d_quat, "quat", "Input quat"))
     , d_rigid(initLink(&d_rigid, "rigid", "Output quat"))
 	{
-        installTask({ &d_position, &d_quat}, std::bind(&RigidFromPosQuat::execute,this))
-                .addPolicy<core::TaskPolicy_Required>(std::list<core::BaseLink*>{&d_rigid});
-    }
+        installTask(std::bind(&RigidFromPosQuat::execute,this))
+				.addRequirements<core::TaskRequirement_Connected>({&d_rigid,&d_position,&d_quat})
+				.addInputs<core::TaskInput_OnEvent<core::TaskEvent_Modification, core::TaskEvent_Connection> >({&d_position,&d_quat});
+	}
 
 	virtual void execute()
 	{

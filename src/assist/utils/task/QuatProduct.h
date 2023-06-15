@@ -19,8 +19,10 @@ public:
     , d_quat_in_B(initLink(&d_quat_in_B, "in_B", "Euler angles"))
     , d_quat_out(initLink(&d_quat_out, "quat_out", "Output quat"))
 	{
-        installTask({ &d_quat_in_A, &d_quat_in_B}, std::bind(&QuatProduct::execute,this))
-                .addPolicy<core::TaskPolicy_Required>(std::list<core::BaseLink*>{&d_quat_out});
+        installTask( std::bind(&QuatProduct::execute,this))
+				.addRequirements<core::TaskRequirement_Connected>({&d_quat_in_A,&d_quat_in_B,&d_quat_out})
+				.addInputs<core::TaskInput_OnEvent<core::TaskEvent_Modification> >({&d_quat_in_A,&d_quat_in_B})
+				.addInputs<core::TaskInput_OnValidation >();
     }
 
 	virtual void execute()
