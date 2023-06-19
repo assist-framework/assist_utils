@@ -32,7 +32,7 @@ class Add2DGaussianNoise : public core::TaskNode
             installTask( std::bind(&Add2DGaussianNoise::execute,this))
 					.addRequirements<core::TaskRequirement_Connected>({&d_output,&d_input})
 					.addInputs<core::TaskInput_OnEvent<core::TaskEvent_Modification> >({&d_input})
-					.addInputs<core::TaskInput_OnValidation >();
+					.addInputs<core::TaskInput_OnTaskValidation >();
 		}
 
         virtual void execute()

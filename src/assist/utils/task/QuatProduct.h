@@ -22,7 +22,7 @@ public:
         installTask( std::bind(&QuatProduct::execute,this))
 				.addRequirements<core::TaskRequirement_Connected>({&d_quat_in_A,&d_quat_in_B,&d_quat_out})
 				.addInputs<core::TaskInput_OnEvent<core::TaskEvent_Modification> >({&d_quat_in_A,&d_quat_in_B})
-				.addInputs<core::TaskInput_OnValidation >();
+				.addInputs<core::TaskInput_OnTaskValidation >();
     }
 
 	virtual void execute()

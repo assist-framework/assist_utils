@@ -21,7 +21,7 @@ public:
         installTask( std::bind(&QuatFromEuler::execute,this))
 				.addRequirements<core::TaskRequirement_Connected>({&d_euler,&d_quat})
 				.addInputs<core::TaskInput_OnEvent<core::TaskEvent_Modification> >({&d_euler})
-				.addInputs<core::TaskInput_OnValidation >();
+				.addInputs<core::TaskInput_OnTaskValidation >();
     }
 
 	virtual void execute()
