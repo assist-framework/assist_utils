@@ -23,7 +23,9 @@ public:
 	{
         installTask(std::bind(&RigidFromPosQuat::execute,this))
 				.addRequirements<core::TaskRequirement_Connected>({&d_rigid,&d_position,&d_quat})
-				.addInputs<core::TaskInput_OnEvent<core::TaskEvent_Modification, core::TaskEvent_Connection> >({&d_position,&d_quat});
+				.addInputs<core::TaskInput_OnEvent<core::TaskEvent_Modification> >({&d_position,&d_quat})
+				.addInputs<core::TaskInput_OnTaskValidation>();
+;
 	}
 
 	virtual void execute()
