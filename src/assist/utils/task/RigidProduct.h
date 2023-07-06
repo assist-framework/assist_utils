@@ -12,11 +12,15 @@ public:
 
     core::DataLinkIn <Rigid3d> d_rigid_in_A;
 	core::DataLinkIn <Rigid3d> d_rigid_in_B;
+	core::Params<bool> 		   p_inverse_A;
+	core::Params<bool> 		   p_inverse_B;
 	core::DataLinkOut<Rigid3d> d_rigid_out;
 
     RigidProduct()
     : d_rigid_in_A(initLink(&d_rigid_in_A, "in_A", "Input quat"))
     , d_rigid_in_B(initLink(&d_rigid_in_B, "in_B", "Euler angles"))
+    , p_inverse_A(initParams(&p_inverse_A, false, "inverseA", "Inverse in_A before multiplication"))
+    , p_inverse_B(initParams(&p_inverse_B, false, "inverseB", "Inverse in_B before multiplication"))
     , d_rigid_out(initLink(&d_rigid_out, "rigid_out", "Output quat"))
 	{
         installTask( std::bind(&RigidProduct::execute,this))
@@ -29,8 +33,23 @@ public:
 	{
         Rigid3d & q = d_rigid_out.beginEdit();
 
-        q = d_rigid_in_A.getValue() * d_rigid_in_B.getValue();
 
+        Mat4x4 matQ = (  (p_inverse_A.getValue() ? d_rigid_in_A.getValue().transform().inverted() : d_rigid_in_A.getValue().transform())
+			 * (p_inverse_A.getValue() ? d_rigid_in_A.getValue().transform().inverted() : d_rigid_in_A.getValue().transform()));
+
+		Mat3x3d M;
+		Vector3 p;
+		for (unsigned j=0;j<3;j++) {
+			p[j]=matQ[j][3];
+			for (unsigned i=0;i<3;i++)
+				M[j][i] = matQ[j][i];
+		}
+
+		Quat tempq;
+		tempq.fromMatrix(M);
+		tempq.normalize();
+
+		q = Rigid3d(p,tempq);
         d_rigid_out.endEdit();
 	}
 };
