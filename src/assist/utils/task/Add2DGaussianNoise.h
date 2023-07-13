@@ -29,14 +29,13 @@ class Add2DGaussianNoise : public core::TaskNode
         , d_bias(initParams(&d_bias, Vec2f(0,0) , "bias", "Distance "))
         , d_std(initParams(&d_std, Vec2f(1,1), "std", "Range"))
         {
-            installTask( std::bind(&Add2DGaussianNoise::execute,this))
-					.addRequirements<core::TaskRequirement_Connected>({&d_output,&d_input})
-					.addInputs<core::TaskInput_OnEvent<core::TaskEvent_Modification> >({&d_input})
-					.addInputs<core::TaskInput_OnTaskValidation >();
+            installTask("Compute", std::bind(&Add2DGaussianNoise::execute,this,std::placeholders::_1))
+            .addRequirements<core::TaskRequirement_Connected>({&d_output,&d_input})
+            .addInputs<core::TaskInput_OnModification >({&d_input})
+            .addInputs<core::TaskInput_OnTaskValidation >();
 		}
 
-        virtual void execute()
-        {
+        virtual void execute(core::TaskEvent* ) {
             m_distribution_x = std::normal_distribution<double>(d_bias.getValue()[0],d_std.getValue()[0]);
             m_distribution_y = std::normal_distribution<double>(d_bias.getValue()[1],d_std.getValue()[1]);
 

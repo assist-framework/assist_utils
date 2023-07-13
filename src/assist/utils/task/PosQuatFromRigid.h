@@ -21,14 +21,13 @@ public:
     , d_quat(initLink(&d_quat, "quat", "Input quat"))
     , d_rigid(initLink(&d_rigid, "rigid", "Output quat"))
 	{
-        installTask(std::bind(&PosQuatFromRigid::execute,this))
-				.addRequirements<core::TaskRequirement_Connected>({&d_rigid,&d_position,&d_quat})
-				.addInputs<core::TaskInput_OnEvent<core::TaskEvent_Modification> >({&d_rigid})
-				.addInputs<core::TaskInput_OnTaskValidation>();
+        installTask("Compute", std::bind(&PosQuatFromRigid::execute,this,std::placeholders::_1))
+        .addRequirements<core::TaskRequirement_Connected>({&d_rigid,&d_position,&d_quat})
+        .addInputs<core::TaskInput_OnModification >({&d_rigid})
+        .addInputs<core::TaskInput_OnTaskValidation>();
 	}
 
-	virtual void execute()
-	{
+    virtual void execute(core::TaskEvent* ) {
 		d_position.setValue(d_rigid.getValue().getCenter());
 		d_quat.setValue(d_rigid.getValue().getOrientation());
 	}
