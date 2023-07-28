@@ -35,23 +35,14 @@ public:
 
          Vec3d p1 = d_inPoints.getValue().at(0);
          Vec3d p2 = d_inPoints.getValue().at(1);
-         std::cout << p1 << ", " << p2 << std::endl;
          Vec3d X = p2 - p1;
-         std::cout << "X non normé: " << X << std::endl;
          X/=X.norm();
-         std::cout << "X normé: " << X << std::endl;
-
 
          Vec3d Y{X.y(),-X.x(),0};
-         std::cout << "Y non normé: " << Y << std::endl;
          Y/=Y.norm();
-         std::cout << "Y normé: " << Y << std::endl;
-
 
          Vec3d Z{-X.z()*Y.y(), X.z()*Y.x(),X.x()*Y.y()-X.y()*Y.x()};
-         std::cout << "Z non normé: " << Z << std::endl;
          Z/=Z.norm();
-         std::cout << "Z normé: " << Z << std::endl;
 
          Mat3x3 Rotation;
          for (unsigned i=0 ; i<3; i++){
@@ -59,6 +50,7 @@ public:
              Rotation[i][1] = Y[i];
              Rotation[i][2] = Z[i];
          }
+
          std::cout << "Rotation Matrix: " << Rotation << std::endl;
 
          Quat q;

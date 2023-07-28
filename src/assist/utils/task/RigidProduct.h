@@ -35,7 +35,8 @@ public:
 
 
         Mat4x4 matQ = (  (p_inverse_A.getValue() ? d_rigid_in_A.getValue().transform().inverted() : d_rigid_in_A.getValue().transform())
-			 * (p_inverse_A.getValue() ? d_rigid_in_A.getValue().transform().inverted() : d_rigid_in_A.getValue().transform()));
+                         * (p_inverse_B.getValue() ? d_rigid_in_B.getValue().transform().inverted() : d_rigid_in_B.getValue().transform()));
+
 
 		Mat3x3d M;
 		Vector3 p;
