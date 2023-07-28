@@ -38,6 +38,7 @@ public:
                          * (p_inverse_B.getValue() ? d_rigid_in_B.getValue().transform().inverted() : d_rigid_in_B.getValue().transform()));
 
 
+
 		Mat3x3d M;
 		Vector3 p;
 		for (unsigned j=0;j<3;j++) {
