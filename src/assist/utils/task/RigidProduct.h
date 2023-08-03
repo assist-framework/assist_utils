@@ -23,16 +23,14 @@ public:
     , p_inverse_B(initParams(&p_inverse_B, false, "inverseB", "Inverse in_B before multiplication"))
     , d_rigid_out(initLink(&d_rigid_out, "rigid_out", "Output quat"))
 	{
-        installTask( std::bind(&RigidProduct::execute,this))
-				.addRequirements<core::TaskRequirement_Connected>({&d_rigid_in_A,&d_rigid_in_B,&d_rigid_out})
-				.addInputs<core::TaskInput_OnEvent<core::TaskEvent_Modification> >({&d_rigid_in_A,&d_rigid_in_B})
-				.addInputs<core::TaskInput_OnTaskValidation >();
+        installTask("Compute", std::bind(&RigidProduct::execute,this,std::placeholders::_1))
+        .addRequirements<core::TaskRequirement_Connected>({&d_rigid_in_A,&d_rigid_in_B,&d_rigid_out})
+        .addInputs<core::TaskInput_OnModification >({&d_rigid_in_A,&d_rigid_in_B})
+        .addInputs<core::TaskInput_OnTaskValidation >();
     }
 
-	virtual void execute()
-	{
+    virtual void execute(core::TaskEvent* ) {
         Rigid3d & q = d_rigid_out.beginEdit();
-
 
         Mat4x4 matQ = (  (p_inverse_A.getValue() ? d_rigid_in_A.getValue().transform().inverted() : d_rigid_in_A.getValue().transform())
                          * (p_inverse_B.getValue() ? d_rigid_in_B.getValue().transform().inverted() : d_rigid_in_B.getValue().transform()));
