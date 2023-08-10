@@ -36,35 +36,35 @@ public:
     {
         installTask("Not engine", std::bind(&NotEngine::execute,this,std::placeholders::_1))
         .addRequirements(core::TaskRequirement_Connected::create({&d_output,&d_input}))
-//        .addRequirements<TaskRequirement_DataValid>({&d_input})
+//        .addRequirements(TaskRequirement_DataValid::create({&d_input})
         .addInputs(core::TaskInput_OnTaskValidation::create())
-//        .addInputs<TaskInput_OnDataValidation>({&d_output,&d_input})
+//        .addInputs(TaskInput_OnDataValidation::create({&d_output,&d_input})
         .addInputs(core::TaskInput_OnModification::create({&d_input,&d_trigger}))
         ;
 
 
         installTask("Not engine", std::bind(&NotEngine::execute2,this,std::placeholders::_1))
         .addRequirements(core::TaskRequirement_Connected::create({&d_output2,&d_input2}))
-//        .addRequirements<TaskRequirement_DataValid>({&d_input})
+//        .addRequirements(TaskRequirement_DataValid::create({&d_input})
         .addInputs(core::TaskInput_OnTaskValidation::create())
-//        .addInputs<TaskInput_OnDataValidation>({&d_output,&d_input})
+//        .addInputs(TaskInput_OnDataValidation::create({&d_output,&d_input})
         .addInputs(core::TaskInput_OnModification::create({&d_input2,&d_trigger}))
         ;
 
 //        installTask("inout", [this](TaskEvent::SPtr){serr <<"INOUT"<< sendl;})
-//        .addInputs< TaskInput_OnDataValidation >({&d_inout});
+//        .addInputs( TaskInput_OnDataValidation::create({&d_inout});
 
 //        installTask("input", [this](TaskEvent::SPtr){sout <<"INPUT"<< sendl;})
-//        .addInputs< TaskInput_OnDataValidation >({&d_input});
+//        .addInputs( TaskInput_OnDataValidation::create({&d_input});
 
 //        installTask("output", [this](TaskEvent::SPtr){std::cout <<"OUTPUT"<<std::endl;})
-//        .addInputs< TaskInput_OnDataValidation >({&d_input});
+//        .addInputs( TaskInput_OnDataValidation::create({&d_input});
 
 //        installTask("input valid", [this](TaskEvent::SPtr){std::cout <<"INPUT"<<std::endl;})
-//        .addInputs< TaskInput_OnDataValidation >({&d_input})
+//        .addInputs( TaskInput_OnDataValidation::create({&d_input})
 
-//		.addRequirements<TaskRequirement_DataValid>(std::list<BaseLink*>{&d_input})
-//		.addInputs< TaskInput_OnTaskValidation >();
+//		.addRequirements(TaskRequirement_DataValid>(std::list<BaseLink*>{&d_input})
+//		.addInputs( TaskInput_OnTaskValidation >();
 	}
 
 	virtual ~NotEngine() = default;

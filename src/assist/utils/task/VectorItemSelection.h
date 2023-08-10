@@ -29,9 +29,9 @@ public:
 	, d_outElem(initLink(&d_outElem, "outElem","dataType"))
 	{
 //        m_task = installTask("select", std::bind(&VectorItemSelection::execute,this,std::placeholders::_1))
-//                .template addInputs<TaskInput_OnModification >({&d_inVec})
+//                .template addInputs<TaskInput_OnModification::create({&d_inVec})
 //				.template addInputs<TaskInput_OnTaskValidation >()
-//				.template addRequirements<TaskRequirement_Connected >({&d_inVec,&d_outElem});
+//				.template addRequirements<TaskRequirement_Connected ::create({&d_inVec,&d_outElem});
 
 //        p_id.addCallback([this](){
 //            m_task.execute(ev);
