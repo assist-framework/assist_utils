@@ -16,8 +16,12 @@ public:
 
     DataLinkIn<bool> d_input;
     DataLinkOut<bool> d_output;
-//	DataLinkInOut<bool> d_inout;
+
+    DataLinkIn<bool> d_input2;
+    DataLinkOut<bool> d_output2;
+
     Params<bool> d_trigger;
+
 
 /*!
 * \fn OpenCVScheduler()
@@ -26,16 +30,26 @@ public:
 	NotEngine()
     : d_input(initLink(&d_input, "input", "link to scheduling data"))
     , d_output(initLink(&d_output, "output", "Number of ms ellapsed between updates"))
+    , d_input2(initLink(&d_input2, "input2", "link to scheduling data"))
+    , d_output2(initLink(&d_output2, "output2", "Number of ms ellapsed between updates"))
     , d_trigger(initParams(&d_trigger, "trigger", "Number of ms ellapsed between updates"))
     {
         installTask("Not engine", std::bind(&NotEngine::execute,this,std::placeholders::_1))
-        .addRequirements<core::TaskRequirement_Connected>({&d_output,&d_input})
+        .addRequirements(core::TaskRequirement_Connected::create({&d_output,&d_input}))
 //        .addRequirements<TaskRequirement_DataValid>({&d_input})
-        .addInputs<core::TaskInput_OnTaskValidation>()
+        .addInputs(core::TaskInput_OnTaskValidation::create())
 //        .addInputs<TaskInput_OnDataValidation>({&d_output,&d_input})
-        .addInputs<core::TaskInput_OnModification>({&d_input,&d_trigger})
+        .addInputs(core::TaskInput_OnModification::create({&d_input,&d_trigger}))
         ;
 
+
+        installTask("Not engine", std::bind(&NotEngine::execute2,this,std::placeholders::_1))
+        .addRequirements(core::TaskRequirement_Connected::create({&d_output2,&d_input2}))
+//        .addRequirements<TaskRequirement_DataValid>({&d_input})
+        .addInputs(core::TaskInput_OnTaskValidation::create())
+//        .addInputs<TaskInput_OnDataValidation>({&d_output,&d_input})
+        .addInputs(core::TaskInput_OnModification::create({&d_input2,&d_trigger}))
+        ;
 
 //        installTask("inout", [this](TaskEvent::SPtr){serr <<"INOUT"<< sendl;})
 //        .addInputs< TaskInput_OnDataValidation >({&d_inout});
@@ -66,6 +80,16 @@ public:
         std::cout << "END in:" << d_input.getValue() << " out:" << d_output.getValue() << std::endl;
 	}
 
+    void execute2(core::TaskEvent *) {
+        std::cout << "TASK NOT ENGINE 2 EXECUTED in:" << d_input2.getValue() << " out:" << d_output2.getValue() << std::endl;
+
+        std::cout << "NMODIFS in:" << d_input2.getNumberOfModification() << " out:" << d_output2.getNumberOfModification() << std::endl;
+//        d_output.beginEdit().p_validity.setValue(!d_input.getValue().p_validity.getValue());
+//        d_output.endEdit();
+        d_output2.setValue(! d_input2.getValue());
+
+        std::cout << "END in:" << d_input2.getValue() << " out:" << d_output2.getValue() << std::endl;
+    }
 
 };
 }

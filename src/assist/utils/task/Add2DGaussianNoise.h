@@ -30,9 +30,10 @@ class Add2DGaussianNoise : public core::TaskNode
         , d_std(initParams(&d_std, Vec2f(1,1), "std", "Range"))
         {
             installTask("Compute", std::bind(&Add2DGaussianNoise::execute,this,std::placeholders::_1))
-            .addRequirements<core::TaskRequirement_Connected>({&d_output,&d_input})
-            .addInputs<core::TaskInput_OnModification >({&d_input})
-            .addInputs<core::TaskInput_OnTaskValidation >();
+            .addRequirements(core::TaskRequirement_Connected::create({&d_output,&d_input}))
+            .addInputs(core::TaskInput_OnModification::create({&d_input}))
+            .addInputs(core::TaskInput_OnTaskValidation::create())
+            ;
 		}
 
         virtual void execute(core::TaskEvent* ) {

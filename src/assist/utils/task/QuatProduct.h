@@ -20,9 +20,10 @@ public:
     , d_quat_out(initLink(&d_quat_out, "quat_out", "Output quat"))
 	{
         installTask("Compute", std::bind(&QuatProduct::execute,this,std::placeholders::_1))
-        .addRequirements<core::TaskRequirement_Connected>({&d_quat_in_A,&d_quat_in_B,&d_quat_out})
-        .addInputs<core::TaskInput_OnModification >({&d_quat_in_A,&d_quat_in_B})
-        .addInputs<core::TaskInput_OnTaskValidation >();
+        .addRequirements(core::TaskRequirement_Connected::create({&d_quat_in_A,&d_quat_in_B,&d_quat_out}))
+        .addInputs(core::TaskInput_OnModification::create({&d_quat_in_A,&d_quat_in_B}))
+        .addInputs(core::TaskInput_OnTaskValidation::create())
+        ;
     }
 
     virtual void execute(core::TaskEvent *)

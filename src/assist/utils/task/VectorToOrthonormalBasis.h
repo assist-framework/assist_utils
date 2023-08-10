@@ -21,9 +21,10 @@ public:
      , d_debugPoints(initLink(&d_debugPoints,"debugPoints","debugPoints for openGL rendering"))
      {
          installTask("ComputeBase", std::bind(&VectorToOrthonormalBasis::ComputeBase,this,std::placeholders::_1))
-                 .addRequirements<core::TaskRequirement_Connected>({&d_inPoints,&d_outRigid})
-                 .addInputs<core::TaskInput_OnEvent<core::TaskEvent_Modification> >({&d_inPoints})
-                 .addInputs<core::TaskInput_OnTaskValidation >();
+         .addRequirements(core::TaskRequirement_Connected::create({&d_inPoints,&d_outRigid}))
+         .addInputs(core::TaskInput_OnModification::create({&d_inPoints}))
+         .addInputs(core::TaskInput_OnTaskValidation::create())
+         ;
      }
 
      void ComputeBase(core::TaskEvent*){

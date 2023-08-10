@@ -22,10 +22,10 @@ public:
     , d_rigid(initLink(&d_rigid, "rigid", "Output quat"))
 	{
         installTask("Compute", std::bind(&RigidFromPosQuat::execute,this,std::placeholders::_1))
-        .addRequirements<core::TaskRequirement_Connected>({&d_rigid,&d_position,&d_quat})
-        .addInputs<core::TaskInput_OnModification>({&d_position,&d_quat})
-        .addInputs<core::TaskInput_OnTaskValidation>();
-;
+        .addRequirements(core::TaskRequirement_Connected::create({&d_rigid,&d_position,&d_quat}))
+        .addInputs(core::TaskInput_OnModification::create({&d_position,&d_quat}))
+        .addInputs(core::TaskInput_OnTaskValidation::create())
+        ;
 	}
 
     virtual void execute(core::TaskEvent *) {

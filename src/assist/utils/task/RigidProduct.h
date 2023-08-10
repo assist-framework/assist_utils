@@ -24,9 +24,10 @@ public:
     , d_rigid_out(initLink(&d_rigid_out, "rigid_out", "Output quat"))
 	{
         installTask("Compute", std::bind(&RigidProduct::execute,this,std::placeholders::_1))
-        .addRequirements<core::TaskRequirement_Connected>({&d_rigid_in_A,&d_rigid_in_B,&d_rigid_out})
-        .addInputs<core::TaskInput_OnModification >({&d_rigid_in_A,&d_rigid_in_B})
-        .addInputs<core::TaskInput_OnTaskValidation >();
+        .addRequirements(core::TaskRequirement_Connected::create({&d_rigid_in_A,&d_rigid_in_B,&d_rigid_out}))
+        .addInputs(core::TaskInput_OnModification::create({&d_rigid_in_A,&d_rigid_in_B}))
+        .addInputs(core::TaskInput_OnTaskValidation::create())
+        ;
     }
 
     virtual void execute(core::TaskEvent* ) {

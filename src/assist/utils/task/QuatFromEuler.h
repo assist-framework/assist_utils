@@ -19,9 +19,9 @@ public:
     , d_quat(initLink(&d_quat, "quat", "Output quat"))
 	{
         installTask("Compute", std::bind(&QuatFromEuler::execute,this,std::placeholders::_1))
-        .addRequirements<core::TaskRequirement_Connected>({&d_euler,&d_quat})
-        .addInputs<core::TaskInput_OnModification >({&d_euler})
-        .addInputs<core::TaskInput_OnTaskValidation >();
+        .addRequirements(core::TaskRequirement_Connected::create({&d_euler,&d_quat}))
+        .addInputs(core::TaskInput_OnModification::create({&d_euler}))
+        .addInputs(core::TaskInput_OnTaskValidation::create());
     }
 
     virtual void execute(core::TaskEvent *) {
