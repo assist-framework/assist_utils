@@ -72,7 +72,7 @@ public:
     void execute(core::TaskEvent *) {
         std::cout << "TASK NOT ENGINE EXECUTED in:" << d_input.getValue() << " out:" << d_output.getValue() << std::endl;
 
-        std::cout << "NMODIFS in:" << d_input.getNumberOfModification() << " out:" << d_output.getNumberOfModification() << std::endl;
+        std::cout << "NMODIFS in:" << d_input.getLinked()->getNumberOfModification() << " out:" << d_output.getLinked()->getNumberOfModification() << std::endl;
 //        d_output.beginEdit().p_validity.setValue(!d_input.getValue().p_validity.getValue());
 //        d_output.endEdit();
         d_output.setValue(! d_input.getValue());
@@ -83,7 +83,7 @@ public:
     void execute2(core::TaskEvent *) {
         std::cout << "TASK NOT ENGINE 2 EXECUTED in:" << d_input2.getValue() << " out:" << d_output2.getValue() << std::endl;
 
-        std::cout << "NMODIFS in:" << d_input2.getNumberOfModification() << " out:" << d_output2.getNumberOfModification() << std::endl;
+        std::cout << "NMODIFS in:" << d_input2.getLinked()->getNumberOfModification() << " out:" << d_output2.getLinked()->getNumberOfModification() << std::endl;
 //        d_output.beginEdit().p_validity.setValue(!d_input.getValue().p_validity.getValue());
 //        d_output.endEdit();
         d_output2.setValue(! d_input2.getValue());
