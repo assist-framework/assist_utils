@@ -65,9 +65,9 @@ public:
 
 //		.addRequirements(TaskRequirement_DataValid>(std::list<BaseLink*>{&d_input})
 //		.addInputs( TaskInput_OnTaskValidation >();
-	}
+    }
 
-	virtual ~NotEngine() = default;
+    virtual ~NotEngine() {}
 
     void execute(core::TaskEvent *) {
         std::cout << "TASK NOT ENGINE EXECUTED in:" << d_input.getValue() << " out:" << d_output.getValue() << std::endl;
