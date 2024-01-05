@@ -96,7 +96,7 @@ public:
 class PrintSignal : public core::TaskNode {
 public:
 
-    Signal d_signal;
+    SignalIn d_signal;
 
     PrintSignal()
     : d_signal(initLink(&d_signal, "signal", "link to scheduling data"))
