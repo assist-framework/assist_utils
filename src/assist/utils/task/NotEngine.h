@@ -22,7 +22,6 @@ public:
 
     Params<bool> d_trigger;
 
-
 /*!
 * \fn OpenCVScheduler()
 * \brief Scheduler constructor
@@ -36,16 +35,16 @@ public:
     {
         installTask("Not engine", std::bind(&NotEngine::execute,this,std::placeholders::_1))
         .addRequirements(core::TaskRequirement_Connected::create({&d_output,&d_input}))
-//        .addRequirements(TaskRequirement_DataValid::create({&d_input})
+//        .addRequirements(core::TaskRequirement_DataValid::create({&d_input}))
         .addInputs(core::TaskInput_OnTaskValidation::create())
-//        .addInputs(TaskInput_OnDataValidation::create({&d_output,&d_input})
+        .addInputs(core::TaskInput_OnDataValidation::create({&d_output,&d_input}))
         .addInputs(core::TaskInput_OnModification::create({&d_input,&d_trigger}))
         ;
 
 
-        installTask("Not engine", std::bind(&NotEngine::execute2,this,std::placeholders::_1))
+        installTask("Not engine 2", std::bind(&NotEngine::execute2,this,std::placeholders::_1))
         .addRequirements(core::TaskRequirement_Connected::create({&d_output2,&d_input2}))
-//        .addRequirements(TaskRequirement_DataValid::create({&d_input})
+        .addRequirements(core::TaskRequirement_DataValid::create({&d_input2}))
         .addInputs(core::TaskInput_OnTaskValidation::create())
 //        .addInputs(TaskInput_OnDataValidation::create({&d_output,&d_input})
         .addInputs(core::TaskInput_OnModification::create({&d_input2,&d_trigger}))
@@ -69,8 +68,8 @@ public:
 
     virtual ~NotEngine() {}
 
-    void execute(core::TaskEvent *) {
-        std::cout << "TASK NOT ENGINE EXECUTED in:" << d_input.getValue() << " out:" << d_output.getValue() << std::endl;
+    void execute(core::TaskEvent * ev) {
+        std::cout << "TASK NOT ENGINE EXECUTED in:" << core::helper::NameDecoder::decodeClassName(*ev->getTypeInfo()) << " : " << d_input.getValue() << " out:" << d_output.getValue() << std::endl;
 
         std::cout << "NMODIFS in:" << d_input.getLinked()->getNumberOfModification() << " out:" << d_output.getLinked()->getNumberOfModification() << std::endl;
 //        d_output.beginEdit().p_validity.setValue(!d_input.getValue().p_validity.getValue());
@@ -80,8 +79,8 @@ public:
         std::cout << "END in:" << d_input.getValue() << " out:" << d_output.getValue() << std::endl;
 	}
 
-    void execute2(core::TaskEvent *) {
-        std::cout << "TASK NOT ENGINE 2 EXECUTED in:" << d_input2.getValue() << " out:" << d_output2.getValue() << std::endl;
+    void execute2(core::TaskEvent * ev) {
+        std::cout << "TASK NOT ENGINE 2 EXECUTED in:" << core::helper::NameDecoder::decodeClassName(*ev->getTypeInfo()) << " : " << d_input2.getValue() << " out:" << d_output2.getValue() << std::endl;
 
         std::cout << "NMODIFS in:" << d_input2.getLinked()->getNumberOfModification() << " out:" << d_output2.getLinked()->getNumberOfModification() << std::endl;
 //        d_output.beginEdit().p_validity.setValue(!d_input.getValue().p_validity.getValue());
@@ -92,4 +91,25 @@ public:
     }
 
 };
+
+
+class PrintSignal : public core::TaskNode {
+public:
+
+    Signal d_signal;
+
+    PrintSignal()
+    : d_signal(initLink(&d_signal, "signal", "link to scheduling data"))
+    {
+        installTask("PRINT SIGNAL", std::bind(&PrintSignal::execute,this,std::placeholders::_1))
+//        .addRequirements(core::TaskRequirement_Connected::create({&d_signal}))
+        .addInputs(core::TaskInput_OnModification::create({&d_signal}))
+        ;
+    }
+
+    void execute(core::TaskEvent * /*ev*/) {
+//        std::cout << "PRINT SIGNAL:" << core::helper::NameDecoder::decodeClassName(*ev->getTypeInfo()) << std::endl;
+    }
+};
+
 }
