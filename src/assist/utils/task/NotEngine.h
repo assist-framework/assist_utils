@@ -37,7 +37,7 @@ public:
         .addRequirements(core::TaskRequirement_Connected::create({&d_output,&d_input}))
 //        .addRequirements(core::TaskRequirement_DataValid::create({&d_input}))
         .addInputs(core::TaskInput_OnTaskValidation::create())
-        .addInputs(core::TaskInput_OnDataValidation::create({&d_output,&d_input}))
+        .addInputs(core::TaskInput_OnDataValidation::create({&d_input}))
         .addInputs(core::TaskInput_OnModification::create({&d_input,&d_trigger}))
         ;
 
