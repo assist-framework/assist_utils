@@ -10,9 +10,9 @@ template<class T>
 class FreezeData : public core::TaskNode {
 public:
 
-    core::DataLinkIn<core::DataRTScheduler> d_scheduler;
-    core::DataLinkIn<T> d_inputDataToFreeze;
-    core::DataLinkOut<T> d_freezeData;
+    SignalIn d_scheduler;
+    DataLinkIn<T> d_inputDataToFreeze;
+    DataLinkOut<T> d_freezeData;
 
     FreezeData()
     : d_scheduler(initLink(&d_scheduler,"scheduler","scheduler"))

@@ -103,12 +103,12 @@ public:
     {
         installTask("PRINT SIGNAL", std::bind(&PrintSignal::execute,this,std::placeholders::_1))
 //        .addRequirements(core::TaskRequirement_Connected::create({&d_signal}))
-        .addInputs(core::TaskInput_OnModification::create({&d_signal}))
+        .addInputs(core::TaskInput_OnEvent<core::TaskEvent_Modification>::create({&d_signal}))
         ;
     }
 
-    void execute(core::TaskEvent * /*ev*/) {
-//        std::cout << "PRINT SIGNAL:" << core::helper::NameDecoder::decodeClassName(*ev->getTypeInfo()) << std::endl;
+    void execute(core::TaskEvent * ev) {
+        std::cout << "PRINT SIGNAL:" << core::helper::NameDecoder::decodeClassName(*ev->getTypeInfo()) << std::endl;
     }
 };
 
