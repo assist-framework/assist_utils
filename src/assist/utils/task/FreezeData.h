@@ -21,7 +21,7 @@ public:
     {
         installTask("FreezeData", std::bind(&FreezeData::execute,this,std::placeholders::_1))
         .addRequirements(core::TaskRequirement_Connected::create({&d_inputDataToFreeze,&d_freezeData}))
-        .addInputs(core::TaskInput_OnModification::create({&d_scheduler}))
+        .addInputs(core::TaskInput_OnAnyEvent::create({&d_scheduler}))
         ;
     }
 
