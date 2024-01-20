@@ -33,13 +33,13 @@ public:
     , d_output2(initLink(&d_output2, "output2", "Number of ms ellapsed between updates"))
     , d_trigger(initParams(&d_trigger, "trigger", "Number of ms ellapsed between updates"))
     {
-//        installTask("Not engine", std::bind(&NotEngine::execute,this,std::placeholders::_1))
-//        .addRequirements(core::TaskRequirement_Connected::create({&d_output,&d_input}))
-////        .addRequirements(core::TaskRequirement_DataValid::create({&d_input}))
-////        .addInputs(core::TaskInput_OnTaskValidation::create())
-//        .addInputs(core::TaskInput_OnDataValidation::create({&d_input}))
-//        .addInputs(core::TaskInput_OnModification::create({&d_input,&d_trigger}))
-//        ;
+        installTask("Not engine", std::bind(&NotEngine::execute,this,std::placeholders::_1))
+        .addRequirements(core::TaskRequirement_Connected::create({&d_output,&d_input}))
+//        .addRequirements(core::TaskRequirement_DataValid::create({&d_input}))
+//        .addInputs(core::TaskInput_OnTaskValidation::create())
+        .addInputs(core::TaskInput_OnDataValidation::create({&d_input}))
+        .addInputs(core::TaskInput_OnModification::create({&d_input,&d_trigger}))
+        ;
 
 
         installTask("Not engine 2", std::bind(&NotEngine::execute2,this,std::placeholders::_1))
