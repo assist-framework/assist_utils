@@ -32,13 +32,18 @@ public:
 //                .template addInputs<TaskInput_OnModification::create({&d_inVec})
 //				.template addInputs<TaskInput_OnTaskValidation >()
 //				.template addRequirements<TaskRequirement_Connected ::create({&d_inVec,&d_outElem});
+        installTask("select", std::bind(&VectorItemSelection::execute,this,std::placeholders::_1))
+        .addInputs(core::TaskInput_OnModification::create({&d_inVec}))
+        .addInputs(core::TaskInput_OnTaskValidation::create())
+        .addRequirements(core::TaskRequirement_Connected::create({&d_inVec,&d_outElem}))
+        ;
 
 //        p_id.addCallback([this](){
 //            m_task.execute(ev);
 //        });
 	}
 
-    void execute(core::TaskEvent::SPtr) {
+    void execute(core::TaskEvent *) {
 		if(d_inVec.getValue().size()>p_id.getValue())
 		{
 			d_outElem.setValue(d_inVec.getValue()[p_id.getValue()]);
