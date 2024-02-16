@@ -24,30 +24,46 @@ namespace assist::utils {
 class DataExporter : public core::TaskNode {
 public:
     Params<assist::core::Filename> d_FilePath;
+    Params<assist::core::Filename> d_FilePathAngular;
     core::DataLinkIn<std::vector<Vec3d>> d_dataBlock1;
     core::DataLinkIn<Vec3d>              d_dataBlock2;
+    core::DataLinkIn<Vec3d>              d_tangeant;
+    core::DataLinkIn<bool>               d_startSaveValue;
+    core::DataLinkIn<bool>               d_endReached;
+    core::DataLinkIn<std::vector<Rigid3d>> d_needle;
+    core::DataLinkIn<std::vector<double>> d_dQ;
     std::ofstream* outfile;
+    std::ofstream* outfileAngular;
 
     DataExporter()
-        :d_FilePath(initParams( &d_FilePath, assist::core::Filename("../Data/InverseData.bin"), "filePath", "File Path"))
-        , d_dataBlock1(initLink(&d_dataBlock1, "dataBlock1", "Block Data To Save"))
-        , d_dataBlock2(initLink(&d_dataBlock2, "dataBlock2", "Block Data To Save"))
+        : d_FilePath(initParams( &d_FilePath, assist::core::Filename("../Data/InverseData.bin"), "filePath", "File Path"))
+        , d_FilePathAngular(initParams( &d_FilePathAngular, assist::core::Filename("../Data/Angle.bin"), "filePathAngle", "File Path"))
+        , d_dataBlock1(initLink(&d_dataBlock1, "tipPos", "Block Data To Save"))
+        , d_dataBlock2(initLink(&d_dataBlock2, "ciblePos", "Block Data To Save"))
+        , d_startSaveValue(initLink(&d_startSaveValue, "saveValue", "Block Data To Save"))
+        , d_endReached(initLink(&d_endReached, "endReached", "endReached"))
+        , d_tangeant(initLink(&d_tangeant, "tangeant", "tangeant"))
+        , d_needle(initLink(&d_needle, "needle", "needle"))
+        , d_dQ(initLink(&d_dQ, "dQ", "dq"))
     {
         installTask("save",std::bind(&DataExporter::saveDataToFile,this,std::placeholders::_1))
-                .addRequirements(core::TaskRequirement_Connected::create({&d_dataBlock1,&d_dataBlock2}))
-                .addInputs(core::TaskInput_OnModification::create({&d_dataBlock1,&d_dataBlock2}))
+                .addRequirements(core::TaskRequirement_Connected::create({&d_dataBlock1,&d_dataBlock2,
+                                                                          &d_tangeant,&d_needle, &d_dQ}))
+                .addInputs(core::TaskInput_OnModification::create({&d_dataBlock1,&d_dataBlock2,
+                                                                   &d_tangeant,&d_needle, &d_dQ}))
                 .addInputs(core::TaskInput_OnTaskValidation::create());
 
 
     }
 
     virtual void init() override {
+        angle = 0;
         m_fileName = d_FilePath.getValue();
         const std::string& filename = m_fileName.getFullPath();
-        std::cout<< "file "<< filename << std::endl;
+//        std::cout<< "file "<< filename << std::endl;
         if (!filename.empty())
         {
-            outfile = new std::ofstream(filename.c_str(), std::ios_base::app | std::ios_base::ate);
+            outfile = new std::ofstream(filename.c_str(),  std::ios_base::out | std::ios_base::app | std::ios_base::ate);
 
             if( !outfile->is_open() )
             {
@@ -60,38 +76,83 @@ public:
             }
         }
 
+        m_fileNameAngular= d_FilePathAngular.getValue();
+        const std::string& filenameAngular = m_fileNameAngular.getFullPath();
+//        std::cout<< "file Angular"<< filenameAngular << std::endl;
+        if (!filenameAngular.empty())
+        {
+            outfileAngular = new std::ofstream(filenameAngular.c_str(), std::ios_base::app | std::ios_base::ate);
+
+            if( !outfileAngular->is_open() )
+            {
+                std::cout<< "Error creating file "<< m_fileNameAngular.getPath();
+                delete outfileAngular;
+                outfileAngular = NULL;
+            }
+            else{
+                m_initialized = true;
+            }
+        }
+
     }
 
     virtual void saveDataToFile(core::TaskEvent*){
 
         m_dataBlock1 = d_dataBlock1.getValue();
         m_dataBlock2 = d_dataBlock2.getValue();
+        m_needle     = d_needle.getValue();
 
-        if(m_initialized){
-            if(!outfile->is_open()){
-                m_fileName = d_FilePath.getValue();
-                const std::string& filename = m_fileName.getFullPath();
-                outfile->open(filename.c_str(), std::ios_base::app | std::ios_base::ate);
-            }
+        if(m_initialized && d_startSaveValue.getValue() && !d_endReached.getValue()){
+
             double error = (m_dataBlock1[0]-m_dataBlock2).norm();
-            (*outfile) << error << " ";
-            outfile->close();
+            tipError.push_back(error);
+            Vec3d needleOri = (m_needle.at(1).getCenter() - m_needle.at(0).getCenter()).normalized();
+            double angle = acos(dot(needleOri,d_tangeant.getValue()));
+            angleError.push_back(angle);
+
         }
         else{
-            return ;
+            if (m_initialized && d_startSaveValue.getValue() && d_endReached.getValue()){
+                std::vector<double> d = d_dQ.getValue();
+                dQ = Vec6d(d[0],d[1],d[2],d[3],d[4],d[5]);
+                if (dQ.norm()<0.01){
+                    std::cout <<"Flush vectors to file" << std::endl;
+                    if(!outfile->is_open()){
+                        m_fileName = d_FilePath.getValue();
+                        const std::string& filename = m_fileName.getFullPath();
+                        outfile->open(filename.c_str(), std::ios_base::app | std::ios_base::ate);
+                    }
+
+                    if(!outfileAngular->is_open()){
+                        m_fileNameAngular = d_FilePathAngular.getValue();
+                        const std::string& filenameAngular = m_fileNameAngular.getFullPath();
+                        outfileAngular->open(filenameAngular.c_str(), std::ios_base::app | std::ios_base::ate);
+                    }
+
+                    (*outfile) << tipError << "\n";
+                    (*outfileAngular) << angleError << "\n";
+
+                    outfile->close();
+                    outfileAngular->close();
+                }
+            }
+            else
+                return ;
         }
-    }
-
-    void open(){
-
     }
 
 private:
 
-    std::vector<Vec3d> m_dataBlock1;
-    Vec3d              m_dataBlock2;
-    core::Filename     m_fileName;
-    bool               m_initialized = false;
+    std::vector<Vec3d>   m_dataBlock1;
+    Vec3d                m_dataBlock2;
+    std::vector<Rigid3d> m_needle;
+    double               angle;
+    core::Filename       m_fileName;
+    core::Filename       m_fileNameAngular;
+    bool                 m_initialized = false;
+    std::vector<double>  tipError;
+    std::vector<double>  angleError;
+    Vec6d                dQ;
 };
 
 }

@@ -1,0 +1,67 @@
+#pragma once
+
+#include <assist/core/model/Base.h>
+#include <assist/core/model/TaskNode.h>
+#include <assist/core/type/Quat.h>
+#include <assist/core/type/RigidTypes.h>
+#include <assist/core/model/TaskPolicy.h>
+#include <cmath>
+
+namespace assist::utils {
+
+class RespiratorySimulator : public core::TaskNode {
+public:
+    SignalIn d_scheduler;
+    core::DataLinkIn<std::vector<Vec3d>> d_markers;
+    core::DataLinkOut<std::vector<Vec3d>> d_markersOut;
+    core::DataLinkIn<double> d_amplitude;
+    core::DataLinkIn<double> d_dx;
+
+    RespiratorySimulator()
+    : d_scheduler(initLink(&d_scheduler, "scheduler", "Scheduler"))
+    , d_markers(initLink(&d_markers, "markers", "Mesh 1"))
+    , d_markersOut(initLink(&d_markersOut, "markersOut", "Mesh 1"))
+    , d_amplitude(initLink(&d_amplitude, "displacement", "mesh 2"))
+    , d_dx(initLink(&d_dx, "d_dx", "small displacement"))
+	{
+        installTask("Compute", std::bind(&RespiratorySimulator::execute,this,std::placeholders::_1))
+        .addRequirements(core::TaskRequirement_Connected::create({&d_markers,&d_amplitude,&d_markersOut,&d_dx}))
+        .addInputs(core::TaskInput_OnAnyEvent::create({&d_scheduler}))
+        .addInputs(core::TaskInput_OnTaskValidation::create());
+    }
+
+    virtual void init() override{
+        direction = 1;
+        displacementDist = 0;
+        if (d_dx.isConnected())
+            dx = d_dx.getValue();
+        else
+            dx = 5.0;
+    }
+
+    virtual void execute(core::TaskEvent* ) {
+        std::vector<Vec3d> & markersOut = d_markersOut.beginEdit();
+        std::vector<Vec3d> markersIn =  d_markers.getValue();
+        markersOut.resize(d_markers.getValue().size());
+        for (std::size_t i = 0; i < d_markers.getValue().size(); ++i)
+        {
+                   markersOut[i][0] = markersIn[i][0];
+                   markersOut[i][1] = markersIn[i][1] + dx * direction;
+                   markersOut[i][2] = markersIn[i][2];
+
+        }
+        displacementDist += dx * direction;
+        std::cout << "displacementDist:  " << displacementDist << std::endl;
+        //change direction
+        if (std::abs(displacementDist) >= d_amplitude.getValue())
+            direction*=-1;
+        d_markersOut.endEdit();
+
+	}
+private:
+    int    direction;
+    double displacementDist;
+    double dx;
+};
+
+}
