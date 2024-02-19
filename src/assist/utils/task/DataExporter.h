@@ -58,6 +58,7 @@ public:
 
     virtual void init() override {
         angle = 0;
+        m_flushed = false;
         m_fileName = d_FilePath.getValue();
         const std::string& filename = m_fileName.getFullPath();
 //        std::cout<< "file "<< filename << std::endl;
@@ -115,25 +116,28 @@ public:
             if (m_initialized && d_startSaveValue.getValue() && d_endReached.getValue()){
                 std::vector<double> d = d_dQ.getValue();
                 dQ = Vec6d(d[0],d[1],d[2],d[3],d[4],d[5]);
-                if (dQ.norm()<0.01){
+                if (dQ.norm()<0.01 && !m_flushed){
                     std::cout <<"Flush vectors to file" << std::endl;
                     if(!outfile->is_open()){
                         m_fileName = d_FilePath.getValue();
                         const std::string& filename = m_fileName.getFullPath();
                         outfile->open(filename.c_str(), std::ios_base::app | std::ios_base::ate);
+
                     }
 
                     if(!outfileAngular->is_open()){
                         m_fileNameAngular = d_FilePathAngular.getValue();
                         const std::string& filenameAngular = m_fileNameAngular.getFullPath();
                         outfileAngular->open(filenameAngular.c_str(), std::ios_base::app | std::ios_base::ate);
+
                     }
 
                     (*outfile) << tipError << "\n";
                     (*outfileAngular) << angleError << "\n";
-
+                    m_flushed = true;
                     outfile->close();
                     outfileAngular->close();
+
                 }
             }
             else
@@ -153,6 +157,7 @@ private:
     std::vector<double>  tipError;
     std::vector<double>  angleError;
     Vec6d                dQ;
+    bool                 m_flushed = false;
 };
 
 }

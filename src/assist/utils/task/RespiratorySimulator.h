@@ -36,26 +36,37 @@ public:
         if (d_dx.isConnected())
             dx = d_dx.getValue();
         else
-            dx = 5.0;
+            dx = 0.0;
     }
 
     virtual void execute(core::TaskEvent* ) {
+        std::cout << "EXECUTE" << std::endl;
         std::vector<Vec3d> & markersOut = d_markersOut.beginEdit();
         std::vector<Vec3d> markersIn =  d_markers.getValue();
         markersOut.resize(d_markers.getValue().size());
+
+        displacementDist += dx * direction;
+
         for (std::size_t i = 0; i < d_markers.getValue().size(); ++i)
         {
                    markersOut[i][0] = markersIn[i][0];
-                   markersOut[i][1] = markersIn[i][1] + dx * direction;
+                   markersOut[i][1] = markersIn[i][1] + displacementDist;
                    markersOut[i][2] = markersIn[i][2];
 
         }
-        displacementDist += dx * direction;
+
         std::cout << "displacementDist:  " << displacementDist << std::endl;
+        std::cout << "direction       :  " << direction << std::endl;
         //change direction
+
         if (std::abs(displacementDist) >= d_amplitude.getValue())
+        {
             direction*=-1;
+//            displacementDist = 0;
+        }
+
         d_markersOut.endEdit();
+
 
 	}
 private:
