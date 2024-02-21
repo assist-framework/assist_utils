@@ -15,9 +15,10 @@ public:
     core::DataLinkIn<double> d_in;
 
     TextToFile()
-    : d_textfile(initLink(&d_textfile,"texfile","Signal To trigger"))
+    : d_signal(initLink(&d_signal, "signal","Simulation data"))
+    , d_textfile(initLink(&d_textfile,"texfile","Signal To trigger"))
     , d_in(initLink(&d_in,"script","Script data"))
-    , d_signal(initLink(&d_signal, "signal","Simulation data")){
+    {
         installTask("TextToFile", std::bind(&TextToFile::execute,this,std::placeholders::_1))
         .addRequirements(core::TaskRequirement_Connected::create({&d_textfile,&d_in}))
         .addInputs(core::TaskInput_OnAnyEvent::create({&d_signal}))
