@@ -27,9 +27,9 @@ public:
     Params<assist::core::Filename> d_FilePathAngular;
     core::DataLinkIn<std::vector<Vec3d>> d_dataBlock1;
     core::DataLinkIn<Vec3d>              d_dataBlock2;
-    core::DataLinkIn<Vec3d>              d_tangeant;
     core::DataLinkIn<bool>               d_startSaveValue;
     core::DataLinkIn<bool>               d_endReached;
+    core::DataLinkIn<Vec3d>              d_tangeant;
     core::DataLinkIn<std::vector<Rigid3d>> d_needle;
     core::DataLinkIn<std::vector<double>> d_dQ;
     std::ofstream* outfile;
