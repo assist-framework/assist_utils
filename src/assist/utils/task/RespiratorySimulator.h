@@ -40,7 +40,7 @@ public:
     }
 
     virtual void execute(core::TaskEvent* ) {
-        std::cout << "EXECUTE" << std::endl;
+        // std::cout << "EXECUTE" << std::endl;
         std::vector<Vec3d> & markersOut = d_markersOut.beginEdit();
         std::vector<Vec3d> markersIn =  d_markers.getValue();
         markersOut.resize(d_markers.getValue().size());
@@ -55,8 +55,8 @@ public:
 
         }
 
-        std::cout << "displacementDist:  " << displacementDist << std::endl;
-        std::cout << "direction       :  " << direction << std::endl;
+        // std::cout << "displacementDist:  " << displacementDist << std::endl;
+        // std::cout << "direction       :  " << direction << std::endl;
         //change direction
 
         if (std::abs(displacementDist) >= d_amplitude.getValue())

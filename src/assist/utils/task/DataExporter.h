@@ -23,8 +23,11 @@ namespace assist::utils {
 
 class DataExporter : public core::TaskNode {
 public:
-    Params<assist::core::Filename> d_FilePath;
-    Params<assist::core::Filename> d_FilePathAngular;
+//    Params<assist::core::Filename> d_FilePath;
+//    Params<assist::core::Filename> d_FilePathAngular;
+
+    core::DataLinkIn<std::string> d_FilePath;
+    core::DataLinkIn<std::string> d_FilePathAngular;
     core::DataLinkIn<std::vector<Vec3d>> d_dataBlock1;
     core::DataLinkIn<Vec3d>              d_dataBlock2;
     core::DataLinkIn<bool>               d_startSaveValue;
@@ -36,8 +39,8 @@ public:
     std::ofstream* outfileAngular;
 
     DataExporter()
-        : d_FilePath(initParams( &d_FilePath, assist::core::Filename("../Data/InverseData.bin"), "filePath", "File Path"))
-        , d_FilePathAngular(initParams( &d_FilePathAngular, assist::core::Filename("../Data/Angle.bin"), "filePathAngle", "File Path"))
+        : d_FilePath(initLink( &d_FilePath, "filePath", "File Path"))
+        , d_FilePathAngular(initLink( &d_FilePathAngular, "filePathAngle", "File Path"))
         , d_dataBlock1(initLink(&d_dataBlock1, "tipPos", "Block Data To Save"))
         , d_dataBlock2(initLink(&d_dataBlock2, "ciblePos", "Block Data To Save"))
         , d_startSaveValue(initLink(&d_startSaveValue, "saveValue", "Block Data To Save"))
@@ -47,7 +50,8 @@ public:
         , d_dQ(initLink(&d_dQ, "dQ", "dq"))
     {
         installTask("save",std::bind(&DataExporter::saveDataToFile,this,std::placeholders::_1))
-                .addRequirements(core::TaskRequirement_Connected::create({&d_dataBlock1,&d_dataBlock2,
+                .addRequirements(core::TaskRequirement_Connected::create({&d_FilePath, &d_FilePathAngular,
+                                                                          &d_dataBlock1,&d_dataBlock2,
                                                                           &d_tangeant,&d_needle, &d_dQ}))
                 .addInputs(core::TaskInput_OnModification::create({&d_dataBlock1,&d_dataBlock2,
                                                                    &d_tangeant,&d_needle, &d_dQ}))
@@ -59,7 +63,7 @@ public:
     virtual void init() override {
         angle = 0;
         m_flushed = false;
-        m_fileName = d_FilePath.getValue();
+        m_fileName.setPath(d_FilePath.getValue());
         const std::string& filename = m_fileName.getFullPath();
 //        std::cout<< "file "<< filename << std::endl;
         if (!filename.empty())
@@ -76,8 +80,7 @@ public:
                 m_initialized = true;
             }
         }
-
-        m_fileNameAngular= d_FilePathAngular.getValue();
+        m_fileNameAngular.setPath(d_FilePathAngular.getValue());
         const std::string& filenameAngular = m_fileNameAngular.getFullPath();
 //        std::cout<< "file Angular"<< filenameAngular << std::endl;
         if (!filenameAngular.empty())
