@@ -16,6 +16,7 @@
 #include <fstream>
 #include <ctime>
 #include <chrono>
+#include <numeric>
 
 using std::begin, std::end;
 
@@ -28,6 +29,7 @@ public:
 
     core::DataLinkIn<std::string> d_FilePath;
     core::DataLinkIn<std::string> d_FilePathAngular;
+    core::DataLinkIn<std::string> d_FilePathStress;
     core::DataLinkIn<std::vector<Vec3d>> d_dataBlock1;
     core::DataLinkIn<Vec3d>              d_dataBlock2;
     core::DataLinkIn<bool>               d_startSaveValue;
@@ -35,25 +37,29 @@ public:
     core::DataLinkIn<Vec3d>              d_tangeant;
     core::DataLinkIn<std::vector<Rigid3d>> d_needle;
     core::DataLinkIn<std::vector<double>> d_dQ;
+    core::DataLinkIn<std::vector<double>> d_stress;
     std::ofstream* outfile;
     std::ofstream* outfileAngular;
+    std::ofstream* outfileStress;
 
     DataExporter()
         : d_FilePath(initLink( &d_FilePath, "filePath", "File Path"))
         , d_FilePathAngular(initLink( &d_FilePathAngular, "filePathAngle", "File Path"))
+        , d_FilePathStress(initLink( &d_FilePathStress, "filePathStress", "File Path"))
         , d_dataBlock1(initLink(&d_dataBlock1, "tipPos", "Block Data To Save"))
         , d_dataBlock2(initLink(&d_dataBlock2, "ciblePos", "Block Data To Save"))
         , d_startSaveValue(initLink(&d_startSaveValue, "saveValue", "Block Data To Save"))
         , d_endReached(initLink(&d_endReached, "endReached", "endReached"))
         , d_tangeant(initLink(&d_tangeant, "tangeant", "tangeant"))
-        , d_needle(initLink(&d_needle, "needle", "needle"))
+        , d_needle(initLink(&d_needle, "needle", "needle"))       
         , d_dQ(initLink(&d_dQ, "dQ", "dq"))
+        , d_stress(initLink(&d_stress, "stress", "stress"))
     {
         installTask("save",std::bind(&DataExporter::saveDataToFile,this,std::placeholders::_1))
-                .addRequirements(core::TaskRequirement_Connected::create({&d_FilePath, &d_FilePathAngular,
-                                                                          &d_dataBlock1,&d_dataBlock2,
+                .addRequirements(core::TaskRequirement_Connected::create({&d_FilePath, &d_FilePathAngular, &d_FilePathStress,
+                                                                          &d_dataBlock1,&d_dataBlock2, &d_stress,
                                                                           &d_tangeant,&d_needle, &d_dQ}))
-                .addInputs(core::TaskInput_OnModification::create({&d_dataBlock1,&d_dataBlock2,
+                .addInputs(core::TaskInput_OnModification::create({&d_dataBlock1,&d_dataBlock2, &d_stress,
                                                                    &d_tangeant,&d_needle, &d_dQ}))
                 .addInputs(core::TaskInput_OnTaskValidation::create());
 
@@ -63,9 +69,11 @@ public:
     virtual void init() override {
         angle = 0;
         m_flushed = false;
+        m_stressAvg.clear();
         m_fileName.setPath(d_FilePath.getValue());
+
         const std::string& filename = m_fileName.getFullPath();
-//        std::cout<< "file "<< filename << std::endl;
+
         if (!filename.empty())
         {
             outfile = new std::ofstream(filename.c_str(),  std::ios_base::out | std::ios_base::app | std::ios_base::ate);
@@ -98,6 +106,25 @@ public:
             }
         }
 
+
+        m_fileNameStress.setPath(d_FilePathStress.getValue());
+        const std::string& fileNameStress = m_fileNameStress.getFullPath();
+//        std::cout<< "file Angular"<< filenameAngular << std::endl;
+        if (!fileNameStress.empty())
+        {
+            outfileStress = new std::ofstream(fileNameStress.c_str(), std::ios_base::app | std::ios_base::ate);
+
+            if( !outfileStress->is_open() )
+            {
+                std::cout<< "Error creating file "<< m_fileNameStress.getPath();
+                delete outfileStress;
+                outfileStress = NULL;
+            }
+            else{
+                m_initialized = true;
+            }
+        }
+
     }
 
     virtual void saveDataToFile(core::TaskEvent*){
@@ -105,6 +132,7 @@ public:
         m_dataBlock1 = d_dataBlock1.getValue();
         m_dataBlock2 = d_dataBlock2.getValue();
         m_needle     = d_needle.getValue();
+        m_stress     = d_stress.getValue();
 
         if(m_initialized && d_startSaveValue.getValue() && !d_endReached.getValue()){
 
@@ -113,13 +141,14 @@ public:
             Vec3d needleOri = (m_needle.at(1).getCenter() - m_needle.at(0).getCenter()).normalized();
             double angle = acos(dot(needleOri,d_tangeant.getValue()));
             angleError.push_back(angle);
+            m_stressAvg.push_back(std::accumulate(m_stress.begin(),m_stress.end(),0.0) / m_stress.size());
 
         }
         else{
             if (m_initialized && d_startSaveValue.getValue() && d_endReached.getValue()){
                 std::vector<double> d = d_dQ.getValue();
-                dQ = Vec6d(d[0],d[1],d[2],d[3],d[4],d[5]);
-                if (dQ.norm()<0.01 && !m_flushed){
+//                dQ = Vec6d(d[0],d[1],d[2],d[3],d[4],d[5]);
+                if (!m_flushed){
                     std::cout <<"Flush vectors to file" << std::endl;
                     if(!outfile->is_open()){
                         m_fileName = d_FilePath.getValue();
@@ -135,11 +164,21 @@ public:
 
                     }
 
+                    if(!outfileStress->is_open()){
+                        m_fileNameStress = d_FilePathStress.getValue();
+                        const std::string& fileNameStress = m_fileNameStress.getFullPath();
+                        outfileStress->open(fileNameStress.c_str(), std::ios_base::app | std::ios_base::ate);
+
+                    }
+
                     (*outfile) << tipError << "\n";
                     (*outfileAngular) << angleError << "\n";
+                    (*outfileStress) << m_stressAvg << "\n";
+
                     m_flushed = true;
                     outfile->close();
                     outfileAngular->close();
+                    outfileStress->close();
 
                 }
             }
@@ -156,11 +195,14 @@ private:
     double               angle;
     core::Filename       m_fileName;
     core::Filename       m_fileNameAngular;
+    core::Filename       m_fileNameStress;
     bool                 m_initialized = false;
     std::vector<double>  tipError;
     std::vector<double>  angleError;
     Vec6d                dQ;
     bool                 m_flushed = false;
+    std::vector<double>  m_stress;
+    std::vector<double>  m_stressAvg;
 };
 
 }
