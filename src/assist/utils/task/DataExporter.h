@@ -59,8 +59,9 @@ public:
                 .addRequirements(core::TaskRequirement_Connected::create({&d_FilePath, &d_FilePathAngular, &d_FilePathStress,
                                                                           &d_dataBlock1,&d_dataBlock2, &d_stress,
                                                                           &d_tangeant,&d_needle, &d_dQ}))
-                .addInputs(core::TaskInput_OnModification::create({&d_dataBlock1,&d_dataBlock2, &d_stress,
-                                                                   &d_tangeant,&d_needle, &d_dQ}))
+//                .addInputs(core::TaskInput_OnModification::create({&d_dataBlock1,&d_dataBlock2, &d_stress,
+//                                                                   &d_tangeant,&d_needle, &d_dQ}))
+                .addInputs(core::TaskInput_OnModification::create({&d_dataBlock2}))
                 .addInputs(core::TaskInput_OnTaskValidation::create());
 
 
