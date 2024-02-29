@@ -14,7 +14,7 @@ public:
 
     unsigned getMinimumHeight() { return 5; }
 
-    void draw(float width, float height) {
+    void draw(float /*width*/, float /*height*/) {
         const Button * data = getValue<Button>();
         if (!data) return;
 
