@@ -1,0 +1,12 @@
+#include <assist/inverse_simulation/UtilsWidget.h>
+#include <assist/visual/widget/WidgetFactory.h>
+
+namespace assist::utils {
+
+int invsimyCLASS = assist::visual::WidgetFactory::RegisterClass()
+.add_widget<Button,ButtonWidget>()
+
+;
+
+}
+
