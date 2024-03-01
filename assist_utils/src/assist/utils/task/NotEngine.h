@@ -92,6 +92,18 @@ public:
 
 };
 
+class InOutEngine : public core::TaskNode {
+public:
+
+    DataLinkInOut<bool> d_inout;
+
+    InOutEngine()
+    : d_inout(initData(&d_inout, "bool", "link to scheduling data"))
+    {
+
+    }
+};
+
 
 class PrintSignal : public core::TaskNode {
 public:
