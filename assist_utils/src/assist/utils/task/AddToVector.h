@@ -47,10 +47,12 @@ public:
 
     void add(core::TaskEvent *) {
         d_outVec.beginEdit().push_back(d_inElem.getValue());
+        d_outVec.endEdit();
 	}
 
     void clear(core::TaskEvent *) {
         d_outVec.beginEdit().clear();
+        d_outVec.endEdit();
     }
 
 	core::LocalTask::SPtr m_task;
