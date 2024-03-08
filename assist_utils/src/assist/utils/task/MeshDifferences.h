@@ -12,7 +12,7 @@ class MeshDifferences : public core::TaskNode {
 public:
     core::DataLinkIn<std::vector<Vec3d>> d_mesh1;
     core::DataLinkIn<std::vector<Vec3d>> d_mesh2;
-    core::DataLinkOut<std::vector<double>> d_differences;
+    core::DataLinkOut<double> d_differences;
     core::DataLinkOut<unsigned> d_vecSize;
     std::vector<double> m_differences;
 
@@ -39,8 +39,10 @@ public:
         if (size == size2 && size > 0){
             for (int i = 0; i < size; i++)
                 diff += ((d_mesh1.getValue().at(i) - d_mesh2.getValue().at(i)).norm());
+
+
             m_differences.push_back(diff/size);
-            d_differences.setValue(m_differences);
+            d_differences.setValue(diff);
 
         }
         if (d_vecSize.isConnected() && m_differences.size() > 0)

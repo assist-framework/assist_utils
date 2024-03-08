@@ -26,7 +26,7 @@ class DataExporter : public core::TaskNode {
 public:
 //    Params<assist::core::Filename> d_FilePath;
 //    Params<assist::core::Filename> d_FilePathAngular;
-
+    SignalIn d_scheduler;
     core::DataLinkIn<std::string> d_FilePath;
     core::DataLinkIn<std::string> d_FilePathAngular;
     core::DataLinkIn<std::string> d_FilePathStress;
@@ -43,7 +43,8 @@ public:
     std::ofstream* outfileStress;
 
     DataExporter()
-        : d_FilePath(initLink( &d_FilePath, "filePath", "File Path"))
+        : d_scheduler(initLink(&d_scheduler,"scheduler","scheduler"))
+        , d_FilePath(initLink( &d_FilePath, "filePath", "File Path"))
         , d_FilePathAngular(initLink( &d_FilePathAngular, "filePathAngle", "File Path"))
         , d_FilePathStress(initLink( &d_FilePathStress, "filePathStress", "File Path"))
         , d_dataBlock1(initLink(&d_dataBlock1, "tipPos", "Block Data To Save"))
@@ -59,9 +60,11 @@ public:
                 .addRequirements(core::TaskRequirement_Connected::create({&d_FilePath, &d_FilePathAngular, &d_FilePathStress,
                                                                           &d_dataBlock1,&d_dataBlock2, &d_stress,
                                                                           &d_tangeant,&d_needle, &d_dQ}))
+
 //                .addInputs(core::TaskInput_OnModification::create({&d_dataBlock1,&d_dataBlock2, &d_stress,
 //                                                                   &d_tangeant,&d_needle, &d_dQ}))
-                .addInputs(core::TaskInput_OnModification::create({&d_dataBlock2}))
+//                .addInputs(core::TaskInput_OnModification::create({&d_dataBlock2}))
+                .addInputs(core::TaskInput_OnAnyEvent::create({&d_scheduler}))
                 .addInputs(core::TaskInput_OnTaskValidation::create());
 
 
@@ -148,8 +151,8 @@ public:
         else{
             if (m_initialized && d_startSaveValue.getValue() && d_endReached.getValue()){
                 std::vector<double> d = d_dQ.getValue();
-//                dQ = Vec6d(d[0],d[1],d[2],d[3],d[4],d[5]);
-                if (!m_flushed){
+                dQ = Vec6d(d[0],d[1],d[2],d[3],d[4],d[5]);
+                if (!m_flushed) {
                     std::cout <<"Flush vectors to file" << std::endl;
                     if(!outfile->is_open()){
                         m_fileName = d_FilePath.getValue();
