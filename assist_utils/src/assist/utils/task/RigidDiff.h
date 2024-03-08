@@ -29,7 +29,7 @@ public:
     }
 
     virtual void execute(core::TaskEvent* ) {
-        double pos_error = 0;
+//        double pos_error = 0;
         double angle_error = 0;
         Vec3d error_pos;
         Vec3d axis;
