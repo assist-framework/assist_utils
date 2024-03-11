@@ -36,7 +36,7 @@ public:
     core::DataLinkIn<bool>               d_endReached;
     core::DataLinkIn<Vec3d>              d_tangeant;
     core::DataLinkIn<std::vector<Rigid3d>> d_needle;
-    core::DataLinkIn<std::vector<double>> d_dQ;
+//    core::DataLinkIn<std::vector<double>> d_dQ;
     core::DataLinkIn<std::vector<double>> d_stress;
     std::ofstream* outfile;
     std::ofstream* outfileAngular;
@@ -53,13 +53,13 @@ public:
         , d_endReached(initLink(&d_endReached, "endReached", "endReached"))
         , d_tangeant(initLink(&d_tangeant, "tangeant", "tangeant"))
         , d_needle(initLink(&d_needle, "needle", "needle"))       
-        , d_dQ(initLink(&d_dQ, "dQ", "dq"))
+//        , d_dQ(initLink(&d_dQ, "dQ", "dq"))
         , d_stress(initLink(&d_stress, "stress", "stress"))
     {
         installTask("save",std::bind(&DataExporter::saveDataToFile,this,std::placeholders::_1))
                 .addRequirements(core::TaskRequirement_Connected::create({&d_FilePath, &d_FilePathAngular, &d_FilePathStress,
                                                                           &d_dataBlock1,&d_dataBlock2, &d_stress,
-                                                                          &d_tangeant,&d_needle, &d_dQ}))
+                                                                          &d_tangeant,&d_needle}))
 
 //                .addInputs(core::TaskInput_OnModification::create({&d_dataBlock1,&d_dataBlock2, &d_stress,
 //                                                                   &d_tangeant,&d_needle, &d_dQ}))
@@ -139,7 +139,7 @@ public:
         m_stress     = d_stress.getValue();
 
         if(m_initialized && d_startSaveValue.getValue() && !d_endReached.getValue()){
-
+            // std::cout << "Recording data" << std::endl;
             double error = (m_dataBlock1[0]-m_dataBlock2).norm();
             tipError.push_back(error);
             Vec3d needleOri = (m_needle.at(1).getCenter() - m_needle.at(0).getCenter()).normalized();
@@ -150,8 +150,9 @@ public:
         }
         else{
             if (m_initialized && d_startSaveValue.getValue() && d_endReached.getValue()){
-                std::vector<double> d = d_dQ.getValue();
-                dQ = Vec6d(d[0],d[1],d[2],d[3],d[4],d[5]);
+//                std::vector<double> d = d_dQ.getValue();
+//                dQ = Vec6d(d[0],d[1],d[2],d[3],d[4],d[5]);
+                std::cout << "DONE" << std::endl;
                 if (!m_flushed) {
                     std::cout <<"Flush vectors to file" << std::endl;
                     if(!outfile->is_open()){
