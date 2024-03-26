@@ -12,22 +12,32 @@ class MeshDifferences : public core::TaskNode {
 public:
     core::DataLinkIn<std::vector<Vec3d>> d_mesh1;
     core::DataLinkIn<std::vector<Vec3d>> d_mesh2;
-    core::DataLinkOut<double> d_differences;
+    core::DataLinkIn<Vec3d> d_cible;
+    core::DataLinkOut<std::vector<double>> d_differences;
+    core::DataLinkOut<double> d_ErrorTipCible;
     core::DataLinkOut<unsigned> d_vecSize;
     std::vector<double> m_differences;
 
+
     MeshDifferences()
-    : d_mesh1(initLink(&d_mesh1, "mesh1", "Mesh 1"))
-    , d_mesh2(initLink(&d_mesh2, "mesh2", "mesh 2"))    
-    , d_differences(initLink(&d_differences, "diff", "Differences"))
-    , d_vecSize(initLink(&d_vecSize,  "size", "size"))
-	{
+        : d_mesh1(initLink(&d_mesh1, "mesh1", "Mesh 1"))
+        , d_mesh2(initLink(&d_mesh2, "mesh2", "mesh 2"))
+        , d_cible(initLink(&d_cible, "cible", "mesh 2"))
+        , d_differences(initLink(&d_differences, "diff", "Differences"))
+        , d_ErrorTipCible(initLink(&d_ErrorTipCible, "errorTipCible", "Differences"))
+        , d_vecSize(initLink(&d_vecSize,  "size", "size"))
+    {
         installTask("Compute", std::bind(&MeshDifferences::execute,this,std::placeholders::_1))
-        .addRequirements(core::TaskRequirement_Connected::create({&d_mesh1,&d_mesh2,&d_differences}))
-        .addInputs(core::TaskInput_OnModification::create({&d_mesh1,&d_mesh2}))
-        .addInputs(core::TaskInput_OnTaskValidation::create());
-//         d_vecSize.setValue(0);
-         m_differences.clear();
+                .addRequirements(core::TaskRequirement_Connected::create({&d_mesh1,&d_mesh2,&d_differences}))
+                .addInputs(core::TaskInput_OnModification::create({&d_mesh1,&d_mesh2}))
+                .addInputs(core::TaskInput_OnTaskValidation::create());
+
+        installTask("Compute2", std::bind(&MeshDifferences::computeVecAndSingle,this,std::placeholders::_1))
+                .addRequirements(core::TaskRequirement_Connected::create({&d_mesh1,&d_cible,&d_ErrorTipCible}))
+                .addInputs(core::TaskInput_OnModification::create({&d_mesh1,&d_cible}))
+                .addInputs(core::TaskInput_OnTaskValidation::create());
+        //         d_vecSize.setValue(0);
+        m_differences.clear();
     }
 
 
@@ -42,15 +52,23 @@ public:
 
 
             m_differences.push_back(diff/size);
-            d_differences.setValue(diff);
+            d_differences.setValue(m_differences);
 
         }
         if (d_vecSize.isConnected() && m_differences.size() > 0)
             d_vecSize.setValue(m_differences.size());
-//        auto & error = d_differences.beginEdit();
-//        error = diff / size;
-//        d_differences.endEdit();
-	}
+        //        auto & error = d_differences.beginEdit();
+        //        error = diff / size;
+        //        d_differences.endEdit();
+    }
+
+    virtual void computeVecAndSingle(core::TaskEvent* ) {
+        double diff = 0;
+        diff = ((d_mesh1.getValue().at(0) - d_cible .getValue()).norm());
+        d_ErrorTipCible.setValue(diff);
+
+    }
+
 
 };
 
