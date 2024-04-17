@@ -5,6 +5,7 @@
 
 #include <assist/core/model/DataNode.h>
 #include <assist/core/model/TaskNode.h>
+#include <assist/core/model/TaskEvent.h>
 #include <assist/core/model/TaskPolicy.h>
 #include <assist/core/factory/ClassEntry.h>
 #include <assist/utils/data/Button.h>
@@ -19,8 +20,8 @@ class AddToVector : public core::TaskNode {
      * This task allows to push_back an input element into an output vector of this element.
      */
 public:
-    SignalIn d_signal_add;
-    SignalIn d_signal_clear;
+    SignalIn<core::TaskEvent_Any> d_signal_add;
+    SignalIn<core::TaskEvent_Any> d_signal_clear;
 
     DataLinkIn<T> d_inElem;
     DataLinkOut<std::vector<T> > d_outVec;

@@ -3,6 +3,7 @@
 #include <assist/core/helper/Scheduler.h>
 #include <chrono>
 
+#include <assist/core/components/RTScheduler.h>
 #include <assist/core/model/DataNode.h>
 #include <assist/core/model/TaskNode.h>
 #include <assist/core/model/TaskPolicy.h>
@@ -108,7 +109,7 @@ public:
 class PrintSignal : public core::TaskNode {
 public:
 
-    SignalIn d_signal;
+    SignalIn<core::RTEvent> d_signal;
 
     PrintSignal()
     : d_signal(initLink(&d_signal, "signal", "link to scheduling data"))

@@ -1,6 +1,6 @@
 #pragma once
 
-
+#include <assist/core/components/RTScheduler.h>
 #include <assist/core/model/Base.h>
 #include <assist/core/model/TaskNode.h>
 #include <assist/core/model/TaskPolicy.h>
@@ -26,7 +26,7 @@ class DataExporter : public core::TaskNode {
 public:
 //    Params<assist::core::Filename> d_FilePath;
 //    Params<assist::core::Filename> d_FilePathAngular;
-    SignalIn d_scheduler;
+    SignalIn<core::RTEvent> d_scheduler;
     core::DataLinkIn<std::string> d_FilePath;
     core::DataLinkIn<std::string> d_FilePathAngular;
     core::DataLinkIn<std::string> d_FilePathStress;

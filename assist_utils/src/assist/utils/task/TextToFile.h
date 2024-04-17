@@ -10,7 +10,7 @@ namespace assist::utils {
 
 class TextToFile : public assist::core::TaskNode {
 public:
-    SignalIn d_signal;
+    SignalIn<core::RTEvent> d_signal;
     core::DataLinkOut<core::TextFile> d_textfile;
     core::DataLinkIn<double> d_in;
 

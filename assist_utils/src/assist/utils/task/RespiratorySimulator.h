@@ -1,5 +1,6 @@
 #pragma once
 
+#include <assist/core/components/RTScheduler.h>
 #include <assist/core/model/Base.h>
 #include <assist/core/model/TaskNode.h>
 #include <assist/core/type/Quat.h>
@@ -11,7 +12,7 @@ namespace assist::utils {
 
 class RespiratorySimulator : public core::TaskNode {
 public:
-    SignalIn d_scheduler;
+    SignalIn<core::RTEvent> d_scheduler;
     core::DataLinkIn<std::vector<Vec3d>> d_markers;
     core::DataLinkOut<std::vector<Vec3d>> d_markersOut;
     core::DataLinkIn<double> d_amplitude;
