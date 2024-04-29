@@ -5,7 +5,7 @@ namespace assist::utils {
 
 int invsimyCLASS = assist::visual::WidgetFactory::RegisterClass()
 .add_widget<Button,ButtonWidget>()
-
+.add_widget<PointSelector,PointSelectorWidget>()
 ;
 
 }
