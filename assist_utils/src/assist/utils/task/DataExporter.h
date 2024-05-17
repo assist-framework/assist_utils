@@ -141,72 +141,72 @@ public:
 
     virtual void saveDataToFile(core::TaskEvent*){
 
-        //        m_dataBlock1 = d_dataBlock1.getValue();
-        //        m_dataBlock2 = d_dataBlock2.getValue();
-        //        m_needle     = d_needle.getValue();
-        //        m_stress     = d_stress.getValue();
+                m_dataBlock1 = d_dataBlock1.getValue();
+                m_dataBlock2 = d_dataBlock2.getValue();
+                m_needle     = d_needle.getValue();
+                m_stress     = d_stress.getValue();
 
-        //        std::map<std::string, std::vector<double>> outError;
+                std::map<std::string, std::vector<double>> outError;
 
 
-        //        std::cout << "m_initialized:" << m_initialized << std::endl;
-        //        std::cout << "d_startSaveValue:" << d_startSaveValue.getValue() << std::endl;
-        //        std::cout << "d_endReached:" << d_endReached.getValue() << std::endl;
-        //        if(m_initialized && d_startSaveValue.getValue() && !d_endReached.getValue()){
-        //            // std::cout << "Recording data" << std::endl;
-        //            double error = (m_dataBlock1[0]-m_dataBlock2).norm();
-        //            tipError.push_back(error);
-        //            Vec3d needleOri = (m_needle.at(1).getCenter() - m_needle.at(0).getCenter()).normalized();
-        //            double angle = acos(dot(needleOri,d_tangeant.getValue()));
-        //            angleError.push_back(angle);
-        //            double stress = std::accumulate(m_stress.begin(),m_stress.end(),0.0) / m_stress.size();
-        //            m_stressAvg.push_back(stress);
-        //            Vec4d tuple = Vec4d(error,angle,stress,0.0);
-        //            m_OutError.push_back(tuple);
-        //            d_OutError.setValue(m_OutError);
-        //        }
-        //        else{
-        //            if (m_initialized && d_startSaveValue.getValue() && d_endReached.getValue()){
-        //                std::vector<double> d = d_dQ.getValue();
-        //                dQ = Vec6d(d[0],d[1],d[2],d[3],d[4],d[5]);
-        //                double error = (m_dataBlock1[0]-m_dataBlock2).norm();
-        //                if (!m_flushed && error < dQ.norm() < 0.5) {
-        //                    std::cout <<"Flush vectors to file" << std::endl;
-        //                    if(!outfile->is_open()){
-        //                        m_fileName = d_FilePath.getValue();
-        //                        const std::string& filename = m_fileName.getFullPath();
-        //                        outfile->open(filename.c_str(), std::ios_base::app | std::ios_base::ate);
+                std::cout << "m_initialized:" << m_initialized << std::endl;
+                std::cout << "d_startSaveValue:" << d_startSaveValue.getValue() << std::endl;
+                std::cout << "d_endReached:" << d_endReached.getValue() << std::endl;
+                if(m_initialized && d_startSaveValue.getValue() && !d_endReached.getValue()){
+                     std::cout << "Recording data" << std::endl;
+                    double error = (m_dataBlock1[0]-m_dataBlock2).norm();
+                    tipError.push_back(error);
+                    Vec3d needleOri = (m_needle.at(1).getCenter() - m_needle.at(0).getCenter()).normalized();
+                    double angle = acos(dot(needleOri,d_tangeant.getValue()));
+                    angleError.push_back(angle);
+                    double stress = std::accumulate(m_stress.begin(),m_stress.end(),0.0) / m_stress.size();
+                    m_stressAvg.push_back(stress);
+                    Vec4d tuple = Vec4d(error,angle,stress,0.0);
+                    m_OutError.push_back(tuple);
+                    d_OutError.setValue(m_OutError);
+                }
+                else{
+                    if (m_initialized && d_startSaveValue.getValue() && d_endReached.getValue()){
+                        std::vector<double> d = d_dQ.getValue();
+                        dQ = Vec6d(d[0],d[1],d[2],d[3],d[4],d[5]);
+                        double error = (m_dataBlock1[0]-m_dataBlock2).norm();
+                        if (!m_flushed && error < dQ.norm() < 0.5) {
+                            std::cout <<"Flush vectors to file" << std::endl;
+                            if(!outfile->is_open()){
+                                m_fileName = d_FilePath.getValue();
+                                const std::string& filename = m_fileName.getFullPath();
+                                outfile->open(filename.c_str(), std::ios_base::app | std::ios_base::ate);
 
-        //                    }
+                            }
 
-        //                    if(!outfileAngular->is_open()){
-        //                        m_fileNameAngular = d_FilePathAngular.getValue();
-        //                        const std::string& filenameAngular = m_fileNameAngular.getFullPath();
-        //                        outfileAngular->open(filenameAngular.c_str(), std::ios_base::app | std::ios_base::ate);
+                            if(!outfileAngular->is_open()){
+                                m_fileNameAngular = d_FilePathAngular.getValue();
+                                const std::string& filenameAngular = m_fileNameAngular.getFullPath();
+                                outfileAngular->open(filenameAngular.c_str(), std::ios_base::app | std::ios_base::ate);
 
-        //                    }
+                            }
 
-        //                    if(!outfileStress->is_open()){
-        //                        m_fileNameStress = d_FilePathStress.getValue();
-        //                        const std::string& fileNameStress = m_fileNameStress.getFullPath();
-        //                        outfileStress->open(fileNameStress.c_str(), std::ios_base::app | std::ios_base::ate);
+                            if(!outfileStress->is_open()){
+                                m_fileNameStress = d_FilePathStress.getValue();
+                                const std::string& fileNameStress = m_fileNameStress.getFullPath();
+                                outfileStress->open(fileNameStress.c_str(), std::ios_base::app | std::ios_base::ate);
 
-        //                    }
+                            }
 
-        //                    (*outfile) << tipError << "\n";
-        //                    (*outfileAngular) << angleError << "\n";
-        //                    (*outfileStress) << m_stressAvg << "\n";
+                            (*outfile) << tipError << "\n";
+                            (*outfileAngular) << angleError << "\n";
+                            (*outfileStress) << m_stressAvg << "\n";
 
-        //                    m_flushed = true;
-        //                    outfile->close();
-        //                    outfileAngular->close();
-        //                    outfileStress->close();
+                            m_flushed = true;
+                            outfile->close();
+                            outfileAngular->close();
+                            outfileStress->close();
 
-        //                }
-        //            }
-        //            else
-        //                return ;
-        //        }
+                        }
+                    }
+                    else
+                        return ;
+                }
     }
 
 private:
