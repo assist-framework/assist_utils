@@ -16,6 +16,9 @@ file(GLOB_RECURSE SOURCE_FILES
 )
 
 find_package(assist_core REQUIRED)
+find_package(Eigen3 REQUIRED )
+
+include_directories(${EIGEN3_INCLUDE_DIR})
 
 add_library(${PROJECT_NAME} SHARED ${SOURCE_FILES} ${HEADER_FILES})
 target_link_libraries(${PROJECT_NAME} assist_core)
