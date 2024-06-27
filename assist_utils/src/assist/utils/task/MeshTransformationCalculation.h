@@ -15,7 +15,7 @@ public:
     core::DataLinkIn<std::vector<Vec3d>> d_mesh2;
     core::DataLinkOut<Vec3d> d_translation;
     core::DataLinkOut<Vec3d> d_rotation;
-    core::DataLinkOut<std::vector<std::vector<double>>> d_transformationMatrix;
+    core::DataLinkOut<Mat4x4d> d_transformationMatrix;
 
 
     MeshTransformationCalculation()
@@ -171,7 +171,7 @@ public:
         Eigen::Affine3d transformation = iterativeClosestPoint(source, target);
         Eigen::Matrix4d m = transformation.matrix();
 
-        std::vector<std::vector<double>> mat(4, std::vector<double>(4, 0.0));
+        Mat4x4d mat;
 //        auto & transMat = d_transformationMatrix.beginEdit();
 //        transMat.clear();
 
