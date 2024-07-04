@@ -20,8 +20,8 @@ class AddToVector : public core::TaskNode {
      * This task allows to push_back an input element into an output vector of this element.
      */
 public:
-    SignalIn<core::TaskEvent_Any> d_signal_add;
-    SignalIn<core::TaskEvent_Any> d_signal_clear;
+    SignalIn<core::TaskEvent_Modification> d_signal_add;
+    SignalIn<core::TaskEvent_Modification> d_signal_clear;
 
     DataLinkIn<T> d_inElem;
     DataLinkOut<std::vector<T> > d_outVec;
@@ -36,12 +36,12 @@ public:
     , d_outVec(initLink(&d_outVec, "outVec","dataType"))
 	{
         installTask("add", std::bind(&AddToVector::add,this,std::placeholders::_1))
-        .addInputs(core::TaskInput_OnAnyEvent::create({&d_signal_add}))
+        .addInputs(core::TaskInput_OnModification::create({&d_signal_add}))
         .addRequirements(core::TaskRequirement_Connected::create({&d_outVec,&d_inElem}))
         ;
 
         installTask("clear", std::bind(&AddToVector::clear,this,std::placeholders::_1))
-        .addInputs(core::TaskInput_OnAnyEvent::create({&d_signal_clear}))
+        .addInputs(core::TaskInput_OnModification::create({&d_signal_clear}))
         .addRequirements(core::TaskRequirement_Connected::create({&d_outVec}))
         ;
 	}
