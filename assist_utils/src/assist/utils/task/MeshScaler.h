@@ -44,7 +44,7 @@ public:
          std::vector<Vec3d> & meshScale = d_sourceMeshScaled.beginEdit();
          meshScale.clear();
          std::vector<Vec3d> mesh = d_sourceMesh.getValue();
-         for (int i = 0; i < mesh.size(); i++){/*
+         for (unsigned i = 0; i < mesh.size(); i++){/*
              meshScale.at(i)[0] = mesh.at(i)[0] * d_Scale.getValue()[0];
              meshScale.at(i)[1] = mesh.at(i)[1] * d_Scale.getValue()[1];
              meshScale.at(i)[2] = mesh.at(i)[2] * d_Scale.getValue()[2];*/
@@ -64,9 +64,9 @@ public:
         std::vector<Vec3d> sourceScaledMesh = d_sourceMeshScaled.beginEdit();
         sourceScaledMesh = sourceMesh;
 
-        double distance = d_distance.getValue();
+//        double distance = d_distance.getValue();
 //        double threshold = d_threshold.getValue();
-        double learningRate = 0.5;
+//        double learningRate = 0.5;
         upscaleMeshUsingHausdorff(sourceMesh,targetMesh,sourceScaledMesh,100,0.01);
     }
 
@@ -102,10 +102,10 @@ public:
     }
 
 
-    void upscaleMeshUsingHausdorff( const std::vector<Vec3d>& sourceMesh,
-                                    const std::vector<Vec3d>& targetMesh,
+    void upscaleMeshUsingHausdorff( const std::vector<Vec3d>& /*sourceMesh*/,
+                                    const std::vector<Vec3d>& /*targetMesh*/,
                                     std::vector<Vec3d>& scaledMesh,
-                                    int iterations = 10, double learningRate = 0.01) {
+                                    int iterations = 10, double /*learningRate*/ = 0.01) {
         Vec3d scaleFactors(1.0, 1.0, 1.0); // Initial scale factors
 
         for (int iter = 0; iter < iterations; ++iter) {
@@ -118,7 +118,7 @@ public:
 
             // Compute current Hausdorff distance
 //            double currentDistance = hausdorffDistance(transformedMesh,targetMesh);
-             double currentDistance = hausdorffDistance(transformedMesh,targetMesh);
+//             double currentDistance = hausdorffDistance(transformedMesh,targetMesh);
 
 //            std::cout << "Iteration " << iter << ": Hausdorff Distance = " << currentDistance << std::endl;
 
