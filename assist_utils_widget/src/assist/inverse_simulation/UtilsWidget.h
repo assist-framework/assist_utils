@@ -65,4 +65,19 @@ protected:
     std::vector<std::string> m_name;
 };
 
+
+class RTSchedulerWidget : public visual::BaseWidgetData {
+public:
+
+    RTSchedulerWidget(core::Base::WPtr d)
+    : BaseWidgetData() {}
+
+    void draw(float /*w*/, float /*h*/) {
+        ImGui::Text("RTSC");
+    }
+
+protected:
+    core::Base::WPtr m_name;
+};
+
 }
