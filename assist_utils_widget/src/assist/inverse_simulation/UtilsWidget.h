@@ -6,44 +6,44 @@
 
 namespace assist::utils {
 
-class ButtonWidget : public visual::WidgetData {
+class ButtonWidget : public visual::WidgetData<Button> {
 public:
 
 
     ButtonWidget(core::BaseDataContainer::WPtr d)
-    : WidgetData(d) {}
+    : WidgetData<Button>(d) {}
 
     unsigned getMinimumHeight() { return 5; }
 
     void draw(float /*width*/, float /*height*/) {
-        const Button * data = getValue<Button>();
+        const Button * data = getValue();
         if (!data) return;
 
         if(ImGui::Button(data->getName().data())) {
-            endEdit();  //used to trigger a modification event
+            this->endEdit();  //used to trigger a modification event
         }
 
     }
 
 };
 
-class PointSelectorWidget : public visual::WidgetData {
+class PointSelectorWidget : public visual::WidgetData<PointSelector> {
 public:
 
     PointSelectorWidget(core::BaseDataContainer::WPtr d)
-    : WidgetData(d) {}
+    : WidgetData<PointSelector>(d) {}
 
     void draw(float /*w*/, float /*h*/) {
-        const PointSelector * d = getValue<PointSelector>();
+        const PointSelector * d = this->getValue();
         if (!d) return;
 
         const PointSelector & data = *d;
 
         int size = data.size();
         if (ImGui::InputInt("size", &size)) {
-            if (PointSelector * point = beginEdit<PointSelector>()) {
+            if (/*PointSelector * point = */this->beginEdit()) {
 //                joints->resize(size);
-                endEdit();
+                this->endEdit();
             }
         }
 
@@ -53,9 +53,9 @@ public:
             float v = data[i];
             m_name[i] = std::string("Point") + std::to_string(i);
             if (ImGui::SliderFloat(m_name[i].c_str(), &v, -1000,1000)) {
-                if (auto point = beginEdit<PointSelector>()) {
+                if (auto point = this->beginEdit()) {
                     (*point)[i] = v;
-                    endEdit();
+                    this->endEdit();
                 }
             }
         }
