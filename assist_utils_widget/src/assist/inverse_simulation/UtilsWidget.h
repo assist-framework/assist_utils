@@ -76,6 +76,10 @@ public:
         ImGui::Text("RTSC");
     }
 
+    virtual bool isValid() { return true; }
+
+    virtual std::string getPathName() const { return ""; }
+
 protected:
     core::Base::WPtr m_name;
 };
