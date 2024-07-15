@@ -6,12 +6,12 @@
 
 namespace assist::utils {
 
-class ButtonWidget : public visual::WidgetData<Button> {
+class ButtonWidget : public visual::TBaseWidgetData<Button> {
 public:
 
 
-    ButtonWidget(core::BaseDataContainer::WPtr d)
-    : WidgetData<Button>(d) {}
+    ButtonWidget(core::Base::SPtr d)
+    : TBaseWidgetData<Button>(d) {}
 
     unsigned getMinimumHeight() { return 5; }
 
@@ -27,11 +27,11 @@ public:
 
 };
 
-class PointSelectorWidget : public visual::WidgetData<PointSelector> {
+class PointSelectorWidget : public visual::TBaseWidgetData<PointSelector> {
 public:
 
-    PointSelectorWidget(core::BaseDataContainer::WPtr d)
-    : WidgetData<PointSelector>(d) {}
+    PointSelectorWidget(core::Base::SPtr d)
+    : TBaseWidgetData<PointSelector>(d) {}
 
     void draw(float /*w*/, float /*h*/) {
         const PointSelector * d = this->getValue();
@@ -66,22 +66,22 @@ protected:
 };
 
 
-class RTSchedulerWidget : public visual::BaseWidgetData {
-public:
+//class RTSchedulerWidget : public visual::BaseWidgetData {
+//public:
 
-    RTSchedulerWidget(core::Base::WPtr d)
-    : BaseWidgetData() {}
+//    RTSchedulerWidget(core::Base::SPtr d)
+//    : BaseWidgetData() {}
 
-    void draw(float /*w*/, float /*h*/) {
-        ImGui::Text("RTSC");
-    }
+//    void draw(float /*w*/, float /*h*/) {
+//        ImGui::Text("RTSC");
+//    }
 
-    virtual bool isValid() { return true; }
+//    virtual bool isValid() { return true; }
 
-    virtual std::string getPathName() const { return ""; }
+//    virtual std::string getPathName() const { return ""; }
 
-protected:
-    core::Base::WPtr m_name;
-};
+//protected:
+//    core::Base::WPtr m_name;
+//};
 
 }
