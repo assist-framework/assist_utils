@@ -13,26 +13,24 @@ class MeshTransformationCalculation : public core::TaskNode {
 public:
     core::DataLinkIn<std::vector<Vec3d>> d_mesh1;
     core::DataLinkIn<std::vector<Vec3d>> d_mesh2;
+    core::DataLinkIn<double> d_scale; // Scale factor input
     core::DataLinkOut<Vec3d> d_translation;
     core::DataLinkOut<Vec3d> d_rotation;
     core::DataLinkOut<Mat4x4d> d_transformationMatrix;
 
-
     MeshTransformationCalculation()
         : d_mesh1(initLink(&d_mesh1, "mesh1", "Mesh 1"))
-        , d_mesh2(initLink(&d_mesh2, "mesh2", "mesh 2"))        
+        , d_mesh2(initLink(&d_mesh2, "mesh2", "Mesh 2"))
+        , d_scale(initLink(&d_scale, "scale", "Scale Factor"))
         , d_translation(initLink(&d_translation, "translation", "Translation"))
         , d_rotation(initLink(&d_rotation, "rotation", "Rotation"))
-        , d_transformationMatrix(initLink(&d_transformationMatrix, "transformationMatrix", "transformationMatrix"))
-
+        , d_transformationMatrix(initLink(&d_transformationMatrix, "transformationMatrix", "Transformation Matrix"))
     {
-        installTask("Compute", std::bind(&MeshTransformationCalculation::execute,this,std::placeholders::_1))
-                .addRequirements(core::TaskRequirement_Connected::create({&d_mesh1,&d_mesh2,&d_translation,
-                                                                          &d_rotation,&d_transformationMatrix}))
-                .addInputs(core::TaskInput_OnModification::create({&d_mesh1,&d_mesh2}))
-                .addInputs(core::TaskInput_OnTaskValidation::create());
+        installTask("Compute", std::bind(&MeshTransformationCalculation::execute, this, std::placeholders::_1))
+            .addRequirements(core::TaskRequirement_Connected::create({&d_mesh1, &d_mesh2, &d_translation, &d_rotation, &d_transformationMatrix, &d_scale}))
+            .addInputs(core::TaskInput_OnModification::create({&d_mesh1, &d_mesh2, &d_scale}))
+            .addInputs(core::TaskInput_OnTaskValidation::create());
     }
-
 
     // Define a threshold for convergence
     const double THRESHOLD = 1e-6;
@@ -145,35 +143,35 @@ public:
         return transformation;
     }
 
-    virtual void execute(core::TaskEvent* ) {
-
+    virtual void execute(core::TaskEvent*) {
         std::vector<Eigen::Vector3d> source;
         std::vector<Eigen::Vector3d> target;
 
         std::vector<Vec3d> source_mesh = d_mesh1.getValue();
         std::vector<Vec3d> target_mesh = d_mesh2.getValue();
+        double scale_factor = d_scale.getValue();  // Get the scale factor
 
         int size1 = d_mesh1.getValue().size();
         int size2 = d_mesh2.getValue().size();
 
-
-
-        for (int i = 0; i < size1; i++){
-            Eigen::Vector3d point(source_mesh.at(i)[0],source_mesh.at(i)[1],source_mesh.at(i)[2]);
+        for (int i = 0; i < size1; i++) {
+            Eigen::Vector3d point(source_mesh.at(i)[0], source_mesh.at(i)[1], source_mesh.at(i)[2]);
             source.push_back(point);
         }
 
-        for (int i = 0; i < size2; i++){
-            Eigen::Vector3d point(target_mesh.at(i)[0],target_mesh.at(i)[1],target_mesh.at(i)[2]);
+        for (int i = 0; i < size2; i++) {
+            Eigen::Vector3d point(target_mesh.at(i)[0], target_mesh.at(i)[1], target_mesh.at(i)[2]);
             target.push_back(point);
         }
 
         Eigen::Affine3d transformation = iterativeClosestPoint(source, target);
-        Eigen::Matrix4d m = transformation.matrix();
+
+        // Apply the scale factor to the transformation matrix
+        Eigen::Matrix4d m = Eigen::Matrix4d::Identity();
+        m.block<3, 3>(0, 0) = transformation.linear() * scale_factor;
+        m.block<3, 1>(0, 3) = transformation.translation();
 
         Mat4x4d mat;
-//        auto & transMat = d_transformationMatrix.beginEdit();
-//        transMat.clear();
 
         for (int i = 0; i < 4; ++i) {
             for (int j = 0; j < 4; ++j) {
@@ -186,14 +184,12 @@ public:
         double angleInDegrees = angleAxis.angle() * 180.0 / M_PI;
         Eigen::Vector3d rotation = angleAxis.axis() * angleInDegrees;
 
-        Vec3d trans(translation[0],translation[1],translation[2]);
-        Vec3d rot(rotation[0],rotation[1],rotation[2]);
+        Vec3d trans(translation[0], translation[1], translation[2]);
+        Vec3d rot(rotation[0], rotation[1], rotation[2]);
 
         d_transformationMatrix.setValue(mat);
         d_translation.setValue(trans);
         d_rotation.setValue(rot);
-
-
     }
 };
 
