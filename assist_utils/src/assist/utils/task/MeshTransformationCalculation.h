@@ -164,22 +164,22 @@ public:
             target.push_back(point);
         }
 
+        // Apply ICP to compute the transformation
         Eigen::Affine3d transformation = iterativeClosestPoint(source, target);
 
         // Apply the scale factor to the transformation matrix
         Eigen::Matrix4d m = Eigen::Matrix4d::Identity();
-        m.block<3, 3>(0, 0) = transformation.linear() * scale_factor;
-        m.block<3, 1>(0, 3) = transformation.translation();
+        m.block<3, 3>(0, 0) = transformation.linear() * scale_factor;  // Apply scale to rotation part
+        m.block<3, 1>(0, 3) = transformation.translation() * scale_factor;  // Apply scale to translation part
 
         Mat4x4d mat;
-
         for (int i = 0; i < 4; ++i) {
             for (int j = 0; j < 4; ++j) {
                 mat[i][j] = m(i, j);
             }
         }
 
-        Eigen::Vector3d translation = transformation.translation();
+        Eigen::Vector3d translation = transformation.translation() * scale_factor;  // Apply scale to translation
         Eigen::AngleAxisd angleAxis(transformation.rotation());
         double angleInDegrees = angleAxis.angle() * 180.0 / M_PI;
         Eigen::Vector3d rotation = angleAxis.axis() * angleInDegrees;

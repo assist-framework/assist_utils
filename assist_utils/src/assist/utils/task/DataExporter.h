@@ -149,9 +149,9 @@ public:
                 std::map<std::string, std::vector<double>> outError;
 
 
-                std::cout << "m_initialized:" << m_initialized << std::endl;
-                std::cout << "d_startSaveValue:" << d_startSaveValue.getValue() << std::endl;
-                std::cout << "d_endReached:" << d_endReached.getValue() << std::endl;
+                // std::cout << "m_initialized:" << m_initialized << std::endl;
+                // std::cout << "d_startSaveValue:" << d_startSaveValue.getValue() << std::endl;
+                // std::cout << "d_endReached:" << d_endReached.getValue() << std::endl;
                 if(m_initialized && d_startSaveValue.getValue() && !d_endReached.getValue()){
                      std::cout << "Recording data" << std::endl;
                     double error = (m_dataBlock1[0]-m_dataBlock2).norm();
