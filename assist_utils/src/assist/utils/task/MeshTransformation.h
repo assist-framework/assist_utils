@@ -78,7 +78,7 @@ public:
 //        //Set to out link
 
 
-//        d_mesh2.endEdit();
+        d_mesh2.endEdit();
 
     }
 
