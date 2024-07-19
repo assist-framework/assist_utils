@@ -24,7 +24,7 @@ public:
     {
         installTask("Compute", std::bind(&MeshTransformation::execute,this,std::placeholders::_1))
                 .addRequirements(core::TaskRequirement_Connected::create({&d_mesh1,&d_mesh2,&d_transformationMatrix}))
-                .addInputs(core::TaskInput_OnModification::create({&d_mesh1}))
+                .addInputs(core::TaskInput_OnModification::create({&d_mesh1,&d_transformationMatrix}))
                 .addInputs(core::TaskInput_OnTaskValidation::create());
     }
 

@@ -13,7 +13,6 @@ class MeshTransformationCalculation : public core::TaskNode {
 public:
     core::DataLinkIn<std::vector<Vec3d>> d_mesh1;
     core::DataLinkIn<std::vector<Vec3d>> d_mesh2;
-    core::DataLinkIn<double> d_scale; // Scale factor input
     core::DataLinkOut<Vec3d> d_translation;
     core::DataLinkOut<Vec3d> d_rotation;
     core::DataLinkOut<Mat4x4d> d_transformationMatrix;
@@ -21,14 +20,13 @@ public:
     MeshTransformationCalculation()
         : d_mesh1(initLink(&d_mesh1, "mesh1", "Mesh 1"))
         , d_mesh2(initLink(&d_mesh2, "mesh2", "Mesh 2"))
-        , d_scale(initLink(&d_scale, "scale", "Scale Factor"))
         , d_translation(initLink(&d_translation, "translation", "Translation"))
         , d_rotation(initLink(&d_rotation, "rotation", "Rotation"))
         , d_transformationMatrix(initLink(&d_transformationMatrix, "transformationMatrix", "Transformation Matrix"))
     {
         installTask("Compute", std::bind(&MeshTransformationCalculation::execute, this, std::placeholders::_1))
-            .addRequirements(core::TaskRequirement_Connected::create({&d_mesh1, &d_mesh2, &d_translation, &d_rotation, &d_transformationMatrix, &d_scale}))
-            .addInputs(core::TaskInput_OnModification::create({&d_mesh1, &d_mesh2, &d_scale}))
+            .addRequirements(core::TaskRequirement_Connected::create({&d_mesh1, &d_mesh2, &d_translation, &d_rotation, &d_transformationMatrix}))
+            .addInputs(core::TaskInput_OnModification::create({&d_mesh1, &d_mesh2}))
             .addInputs(core::TaskInput_OnTaskValidation::create());
     }
 
@@ -149,7 +147,7 @@ public:
 
         std::vector<Vec3d> source_mesh = d_mesh1.getValue();
         std::vector<Vec3d> target_mesh = d_mesh2.getValue();
-        double scale_factor = d_scale.getValue();  // Get the scale factor
+
 
         int size1 = d_mesh1.getValue().size();
         int size2 = d_mesh2.getValue().size();
@@ -169,8 +167,8 @@ public:
 
         // Apply the scale factor to the transformation matrix
         Eigen::Matrix4d m = Eigen::Matrix4d::Identity();
-        m.block<3, 3>(0, 0) = transformation.linear() * scale_factor;  // Apply scale to rotation part
-        m.block<3, 1>(0, 3) = transformation.translation() * scale_factor;  // Apply scale to translation part
+        m.block<3, 3>(0, 0) = transformation.linear();
+        m.block<3, 1>(0, 3) = transformation.translation();
 
         Mat4x4d mat;
         for (int i = 0; i < 4; ++i) {
@@ -179,7 +177,8 @@ public:
             }
         }
 
-        Eigen::Vector3d translation = transformation.translation() * scale_factor;  // Apply scale to translation
+
+        Eigen::Vector3d translation = transformation.translation();  // Apply scale to translation
         Eigen::AngleAxisd angleAxis(transformation.rotation());
         double angleInDegrees = angleAxis.angle() * 180.0 / M_PI;
         Eigen::Vector3d rotation = angleAxis.axis() * angleInDegrees;
