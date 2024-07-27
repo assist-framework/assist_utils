@@ -26,7 +26,7 @@ class DataExporter : public core::TaskNode {
 public:
 //    Params<assist::core::Filename> d_FilePath;
 //    Params<assist::core::Filename> d_FilePathAngular;
-    SignalIn<core::RTEvent> d_scheduler;
+    SignalIn<TaskEvent_Any> d_scheduler;
     core::DataLinkIn<std::string> d_FilePath;
     core::DataLinkIn<std::string> d_FilePathAngular;
     core::DataLinkIn<std::string> d_FilePathStress;
@@ -52,7 +52,7 @@ public:
     std::ofstream* outfileStress;
 
     DataExporter()
-        : d_scheduler(initLink(&d_scheduler,"scheduler","scheduler"))
+        : d_scheduler(initSignal(&d_scheduler,"scheduler","scheduler"))
         , d_FilePath(initLink( &d_FilePath, "filePath", "File Path"))
         , d_FilePathAngular(initLink( &d_FilePathAngular, "filePathAngle", "File Path"))
         , d_FilePathStress(initLink( &d_FilePathStress, "filePathStress", "File Path"))
@@ -72,7 +72,7 @@ public:
                 .addRequirements(core::TaskRequirement_Connected::create({&d_FilePath, &d_FilePathAngular, &d_FilePathStress,
                                                                           &d_dataBlock1,&d_dataBlock2, &d_stress,
                                                                           &d_tangeant,&d_needle, &d_OutError}))
-                .addInputs(core::TaskInput_OnAnyEvent::create({&d_scheduler}))
+                .addInputs(core::TaskInput_OnSignal::create({&d_scheduler}))
                 .addInputs(core::TaskInput_OnTaskValidation::create());
 
 
@@ -170,7 +170,7 @@ public:
                         std::vector<double> d = d_dQ.getValue();
                         dQ = Vec6d(d[0],d[1],d[2],d[3],d[4],d[5]);
                         double error = (m_dataBlock1[0]-m_dataBlock2).norm();
-                        if (!m_flushed && error < dQ.norm() < 0.5) {
+                        if (!m_flushed && error < dQ.norm() && error < 0.5) {
                             std::cout <<"Flush vectors to file" << std::endl;
                             if(!outfile->is_open()){
                                 m_fileName = d_FilePath.getValue();

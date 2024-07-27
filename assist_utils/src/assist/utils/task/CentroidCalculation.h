@@ -31,7 +31,7 @@ public:
         Rigid3d & m_centroid = d_centroid.beginEdit();
         std::vector<Vec3d> points = d_mesh.getValue();
 
-        for (int i = 0; i < points.size(); i++)
+        for (unsigned i = 0; i < points.size(); i++)
             centroidP += points[i];
 
         centroidP /= d_mesh.getValue().size();

@@ -19,7 +19,7 @@ public:
     core::DataLinkIn<double> d_dx;
 
     RespiratorySimulator()
-    : d_scheduler(initLink(&d_scheduler, "scheduler", "Scheduler"))
+    : d_scheduler(initSignal(&d_scheduler, "scheduler", "Scheduler"))
     , d_markers(initLink(&d_markers, "markers", "Mesh 1"))
     , d_markersOut(initLink(&d_markersOut, "markersOut", "Mesh 1"))
     , d_amplitude(initLink(&d_amplitude, "displacement", "mesh 2"))
@@ -27,7 +27,7 @@ public:
 	{
         installTask("Compute", std::bind(&RespiratorySimulator::execute,this,std::placeholders::_1))
         .addRequirements(core::TaskRequirement_Connected::create({&d_markers,&d_amplitude,&d_markersOut,&d_dx}))
-        .addInputs(core::TaskInput_OnAnyEvent::create({&d_scheduler}))
+        .addInputs(core::TaskInput_OnSignal::create({&d_scheduler}))
         .addInputs(core::TaskInput_OnTaskValidation::create());
     }
 

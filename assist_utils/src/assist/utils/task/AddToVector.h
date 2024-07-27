@@ -30,18 +30,18 @@ public:
 * \brief Scheduler constructor
 */
     AddToVector()
-    : d_signal_add(initLink(&d_signal_add, "signal_add","signal to add input element in vector"))
-    , d_signal_clear(initLink(&d_signal_clear, "signal_clear","signal to clear output vector"))
+    : d_signal_add(initSignal(&d_signal_add, "signal_add","signal to add input element in vector"))
+    , d_signal_clear(initSignal(&d_signal_clear, "signal_clear","signal to clear output vector"))
     , d_inElem(initLink(&d_inElem, "inElem","dataType"))
     , d_outVec(initLink(&d_outVec, "outVec","dataType"))
 	{
         installTask("add", std::bind(&AddToVector::add,this,std::placeholders::_1))
-        .addInputs(core::TaskInput_OnModification::create({&d_signal_add}))
+        .addInputs(core::TaskInput_OnSignal::create({&d_signal_add}))
         .addRequirements(core::TaskRequirement_Connected::create({&d_outVec,&d_inElem}))
         ;
 
         installTask("clear", std::bind(&AddToVector::clear,this,std::placeholders::_1))
-        .addInputs(core::TaskInput_OnModification::create({&d_signal_clear}))
+        .addInputs(core::TaskInput_OnSignal::create({&d_signal_clear}))
         .addRequirements(core::TaskRequirement_Connected::create({&d_outVec}))
         ;
 	}

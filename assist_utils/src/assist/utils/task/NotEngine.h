@@ -109,14 +109,14 @@ public:
 class PrintSignal : public core::TaskNode {
 public:
 
-    SignalIn<core::RTEvent> d_signal;
+    SignalIn<TaskEvent_Any> d_signal;
 
     PrintSignal()
-    : d_signal(initLink(&d_signal, "signal", "link to scheduling data"))
+    : d_signal(initSignal(&d_signal, "signal", "link to scheduling data"))
     {
         installTask("PRINT SIGNAL", std::bind(&PrintSignal::execute,this,std::placeholders::_1))
 //        .addRequirements(core::TaskRequirement_Connected::create({&d_signal}))
-        .addInputs(core::TaskInput_OnAnyEvent::create({&d_signal}))
+        .addInputs(core::TaskInput_OnSignal::create({&d_signal}))
         ;
     }
 

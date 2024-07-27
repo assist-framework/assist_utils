@@ -10,18 +10,18 @@ namespace assist::utils {
 
 class TextToFile : public assist::core::TaskNode {
 public:
-    SignalIn<core::RTEvent> d_signal;
+    SignalIn<TaskEvent_Any> d_signal;
     core::DataLinkOut<core::TextFile> d_textfile;
     core::DataLinkIn<double> d_in;
 
     TextToFile()
-    : d_signal(initLink(&d_signal, "signal","Simulation data"))
+    : d_signal(initSignal(&d_signal, "signal","Simulation data"))
     , d_textfile(initLink(&d_textfile,"texfile","Signal To trigger"))
     , d_in(initLink(&d_in,"script","Script data"))
     {
         installTask("TextToFile", std::bind(&TextToFile::execute,this,std::placeholders::_1))
         .addRequirements(core::TaskRequirement_Connected::create({&d_textfile,&d_in}))
-        .addInputs(core::TaskInput_OnAnyEvent::create({&d_signal}))
+        .addInputs(core::TaskInput_OnSignal::create({&d_signal}))
         ;
     }
 
