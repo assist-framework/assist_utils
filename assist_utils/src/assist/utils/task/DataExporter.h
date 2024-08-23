@@ -82,58 +82,68 @@ public:
         angle = 0;
         m_flushed = false;
         m_stressAvg.clear();
-        m_fileName.setPath(d_FilePath.getValue());
 
-        const std::string& filename = m_fileName.getFullPath();
+        if (d_FilePath.isConnected() && d_FilePath.getValue().length() != 0){
 
-        if (!filename.empty())
-        {
-            outfile = new std::ofstream(filename.c_str(),  std::ios_base::out | std::ios_base::app | std::ios_base::ate);
+            m_fileName.setPath(d_FilePath.getValue());
 
-            if( !outfile->is_open() )
+            const std::string& filename = m_fileName.getFullPath();
+
+            if (!filename.empty())
             {
-                std::cout<< "Error creating file "<< m_fileName.getPath();
-                delete outfile;
-                outfile = NULL;
-            }
-            else{
-                m_initialized = true;
-            }
-        }
-        m_fileNameAngular.setPath(d_FilePathAngular.getValue());
-        const std::string& filenameAngular = m_fileNameAngular.getFullPath();
-//        std::cout<< "file Angular"<< filenameAngular << std::endl;
-        if (!filenameAngular.empty())
-        {
-            outfileAngular = new std::ofstream(filenameAngular.c_str(), std::ios_base::app | std::ios_base::ate);
+                outfile = new std::ofstream(filename.c_str(),  std::ios_base::out | std::ios_base::app | std::ios_base::ate);
 
-            if( !outfileAngular->is_open() )
-            {
-                std::cout<< "Error creating file "<< m_fileNameAngular.getPath();
-                delete outfileAngular;
-                outfileAngular = NULL;
-            }
-            else{
-                m_initialized = true;
+                if( !outfile->is_open() )
+                {
+                    std::cout<< "Error creating file "<< m_fileName.getPath();
+                    delete outfile;
+                    outfile = NULL;
+                }
+                else{
+                    m_initialized = true;
+                }
             }
         }
 
+        if (d_FilePathAngular.isConnected() && d_FilePathAngular.getValue().length() != 0){
 
-        m_fileNameStress.setPath(d_FilePathStress.getValue());
-        const std::string& fileNameStress = m_fileNameStress.getFullPath();
-//        std::cout<< "file Angular"<< filenameAngular << std::endl;
-        if (!fileNameStress.empty())
-        {
-            outfileStress = new std::ofstream(fileNameStress.c_str(), std::ios_base::app | std::ios_base::ate);
-
-            if( !outfileStress->is_open() )
+            m_fileNameAngular.setPath(d_FilePathAngular.getValue());
+            const std::string& filenameAngular = m_fileNameAngular.getFullPath();
+            std::cout<< "file Angular"<< filenameAngular << std::endl;
+            if (!filenameAngular.empty())
             {
-                std::cout<< "Error creating file "<< m_fileNameStress.getPath();
-                delete outfileStress;
-                outfileStress = NULL;
+                outfileAngular = new std::ofstream(filenameAngular.c_str(), std::ios_base::app | std::ios_base::ate);
+
+                if( !outfileAngular->is_open() )
+                {
+                    std::cout<< "Error creating file "<< m_fileNameAngular.getPath();
+                    delete outfileAngular;
+                    outfileAngular = NULL;
+                }
+                else{
+                    m_initialized = true;
+                }
             }
-            else{
-                m_initialized = true;
+        }
+
+        if (d_FilePathStress.isConnected() && d_FilePathStress.getValue().size() !=0){
+
+            m_fileNameStress.setPath(d_FilePathStress.getValue());
+            const std::string& fileNameStress = m_fileNameStress.getFullPath();
+    //        std::cout<< "file Angular"<< filenameAngular << std::endl;
+            if (!fileNameStress.empty())
+            {
+                outfileStress = new std::ofstream(fileNameStress.c_str(), std::ios_base::app | std::ios_base::ate);
+
+                if( !outfileStress->is_open() )
+                {
+                    std::cout<< "Error creating file "<< m_fileNameStress.getPath();
+                    delete outfileStress;
+                    outfileStress = NULL;
+                }
+                else{
+                    m_initialized = true;
+                }
             }
         }
 
