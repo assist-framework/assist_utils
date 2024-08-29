@@ -23,4 +23,4 @@ include_directories(${EIGEN3_INCLUDE_DIR})
 add_library(${PROJECT_NAME} SHARED ${SOURCE_FILES} ${HEADER_FILES})
 target_link_libraries(${PROJECT_NAME} assist_core)
 
-create_package()
+assist_create_plugin(${PROJECT_NAME})
