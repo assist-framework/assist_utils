@@ -1,6 +1,6 @@
 PROJECT_NAME = assist_utils_widget
 
-INPUT = src doc/assist_utils_widget README.md 
+INPUT = assist_utils_widget/src doc/assist_utils_widget README.md 
 
 OUTPUT_DIRECTORY = public/assist_utils_widget
 

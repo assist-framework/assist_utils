@@ -4,8 +4,8 @@
   <!-- Navigation index tabs for HTML output -->
   <navindex>    
     <tab type="usergroup" title="General Documentation">
-      <tab type="mainpage" visible="yes" />
-      <tab type="pages" visible="yes" title="Main pages" intro=""/>
+<!--       <tab type="mainpage" visible="yes" /> -->
+      <tab type="pages" visible="yes" title="" intro=""/>
 <!--       <tab type="examples" visible="yes" title="" intro=""/> -->
     </tab>
         
