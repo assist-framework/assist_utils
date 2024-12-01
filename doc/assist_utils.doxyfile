@@ -1,0 +1,42 @@
+PROJECT_NAME = assist_utils
+
+INPUT = assist_utils/src doc/assist_utils
+
+OUTPUT_DIRECTORY = public/assist_utils
+
+SHOW_INCLUDE_FILES = FALSE 
+
+RECURSIVE = TRUE 
+
+GENERATE_LATEX = NO 
+
+EXTRACT_ALL = YES 
+
+HIDE_UNDOC_RELATIONS = NO 
+
+HAVE_DOT = YES 
+
+CLASS_GRAPH = YES 
+
+COLLABORATION_GRAPH = YES 
+
+UML_LOOK = YES 
+
+TEMPLATE_RELATIONS = YES 
+
+DOT_GRAPH_MAX_NODES = 100 
+
+GENERATE_TREEVIEW = YES 
+
+EXTERNAL_SEARCH = NO 
+
+GENERATE_TAGFILE = public/assist_utils.tag 
+
+USE_MDFILE_AS_MAINPAGE = README.md 
+
+LAYOUT_FILE = doc/DoxygenLayout.xml
+
+FULL_PATH_NAMES = YES
+
+TAGFILES = public/assist_core.tag=https://assist.icube.unistra.fr/lib/assist_core/assist_core
+		   
