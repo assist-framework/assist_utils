@@ -10,6 +10,7 @@ before_script:
 pages:
   script:
   - curl https://forge.icube.unistra.fr/assist/assist_doc/-/raw/master/public/generate.py > generate.py
+  - curl https://assist.icube.unistra.fr/lib/assist_core/assist_core.tag > public/assist_core.tag
   - python generate.py
   artifacts:
     paths:

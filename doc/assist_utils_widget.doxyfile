@@ -38,4 +38,4 @@ LAYOUT_FILE = doc/DoxygenLayout.xml
 
 FULL_PATH_NAMES = YES
 
-TAGFILES = public/assist_core.tag=https://assist.icube.unistra.fr/lib/assist_core/assist_core
+TAGFILES = "public/assist_core.tag=https://assist.icube.unistra.fr/lib/assist_core/assist_core/html/"
