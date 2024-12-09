@@ -114,22 +114,6 @@ Add2DGaussianNoise
 \defgroup component_list-assist-utils assist::utils
 \ingroup component_list-assist
 
-\defgroup component_list-assist-utils-CentroidCalculation CentroidCalculation
-\ingroup component_list-assist-utils
-CentroidCalculation
-
-##Parameters: 
-+ __name__ : Name of the component
-+ __printLog__ : Print the log of the component on terminal
-
-
-\defgroup component_list List of Components 
-\defgroup component_list-assist assist
-\ingroup component_list
-
-\defgroup component_list-assist-utils assist::utils
-\ingroup component_list-assist
-
 \defgroup component_list-assist-utils-DataExporter DataExporter
 \ingroup component_list-assist-utils
 DataExporter
@@ -149,6 +133,22 @@ DataExporter
 \defgroup component_list-assist-utils-MarkerBarycentricCompute MarkerBarycentricCompute
 \ingroup component_list-assist-utils
 MarkerBarycentricCompute
+
+##Parameters: 
++ __name__ : Name of the component
++ __printLog__ : Print the log of the component on terminal
+
+
+\defgroup component_list List of Components 
+\defgroup component_list-assist assist
+\ingroup component_list
+
+\defgroup component_list-assist-utils assist::utils
+\ingroup component_list-assist
+
+\defgroup component_list-assist-utils-CentroidCalculation CentroidCalculation
+\ingroup component_list-assist-utils
+CentroidCalculation
 
 ##Parameters: 
 + __name__ : Name of the component
