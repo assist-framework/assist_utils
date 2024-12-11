@@ -2,6 +2,8 @@ PROJECT_NAME = assist_utils
 
 INPUT = assist_utils/src doc/assist_utils
 
+USE_MDFILE_AS_MAINPAGE = doc/assist_utils/assist_utils.md
+
 OUTPUT_DIRECTORY = public/assist_utils
 
 SHOW_INCLUDE_FILES = FALSE 
@@ -33,7 +35,7 @@ EXTERNAL_SEARCH = NO
 GENERATE_TAGFILE = public/assist_utils.tag 
 
 FULL_PATH_NAMES = YES
-		   
+
 EXTERNAL_TAGS = https://assist.icube.unistra.fr/lib/assist_core/assist_core.tag
 
 TAGFILES = "public/assist_core.tag=https://assist.icube.unistra.fr/lib/assist_core/assist_core/html/"
