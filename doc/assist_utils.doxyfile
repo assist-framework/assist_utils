@@ -32,9 +32,8 @@ EXTERNAL_SEARCH = NO
 
 GENERATE_TAGFILE = public/assist_utils.tag 
 
-LAYOUT_FILE = public/DoxygenLayout.xml
-
 FULL_PATH_NAMES = YES
+		   
+EXTERNAL_TAGS = https://assist.icube.unistra.fr/lib/assist_core/assist_core.tag
 
 TAGFILES = "public/assist_core.tag=https://assist.icube.unistra.fr/lib/assist_core/assist_core/html/"
-		   
