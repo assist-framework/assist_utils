@@ -2,7 +2,7 @@
 
 #include <assist/core/components/RTScheduler.h>
 #include <assist/core/model/Base.h>
-#include <assist/core/model/TaskNode.h>
+#include <assist/core/model/nodes/TaskNode.h>
 #include <assist/core/model/TaskPolicy.h>
 //#include <assist/assist_ml/exporter/MLBlockDataSave.h>
 #include <assist/core/type/vector.h>
