@@ -99,7 +99,7 @@ public:
     DataLinkInOut<bool> d_inout;
 
     InOutEngine()
-    : d_inout(initData(&d_inout, "bool", "link to scheduling data"))
+    : d_inout(initLin(&d_inout, "bool", "link to scheduling data"))
     {
 
     }
