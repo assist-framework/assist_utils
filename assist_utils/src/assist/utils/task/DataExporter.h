@@ -43,7 +43,7 @@ public:
 //    core::DataLinkOut<std::vector<double>> d_OutStressAverage;
 
 //    core::DataLinkOut<std::map<std::string, std::vector<double>> > d_OutError;
-    core::DataLinkOut<std::vector<Vec4d>> d_OutError;
+//    core::DataLinkOut<std::vector<Vec4d>> d_OutError;
 //    core::DataLinkOut<double> d_OutTipError;
 //    core::DataLinkOut<double> d_OutAngleError;
 //    core::DataLinkOut<double> d_OutStressAverage;
@@ -64,14 +64,14 @@ public:
         , d_needle(initLink(&d_needle, "needle", "needle"))       
         , d_dQ(initLink(&d_dQ, "dQ", "dq"))
         , d_stress(initLink(&d_stress, "stress", "stress"))
-        , d_OutError(initLink(&d_OutError, "outError", " error out"))
+//        , d_OutError(initLink(&d_OutError, "outError", " error out"))
 //        , d_OutAngleError(initLink(&d_OutAngleError, "outAngleError", "angle error out"))
 //        , d_OutStressAverage(initLink(&d_OutStressAverage, "outStressAverage", "stress out"))
     {
         installTask("save",std::bind(&DataExporter::saveDataToFile,this,std::placeholders::_1))
                 .addRequirements(core::TaskRequirement_Connected::create({&d_FilePath, &d_FilePathAngular, &d_FilePathStress,
                                                                           &d_dataBlock1,&d_dataBlock2, &d_stress,
-                                                                          &d_tangeant,&d_needle, &d_OutError}))
+                                                                          &d_tangeant,&d_needle}))
                 .addInputs(core::TaskInput_OnSignal::create({&d_scheduler}))
                 .addInputs(core::TaskInput_OnTaskValidation::create());
 
@@ -82,13 +82,13 @@ public:
         angle = 0;
         m_flushed = false;
         m_stressAvg.clear();
-
+        m_currentError = 999.99;
         if (d_FilePath.isConnected() && d_FilePath.getValue().length() != 0){
 
             m_fileName.setPath(d_FilePath.getValue());
 
             const std::string& filename = m_fileName.getFullPath();
-
+            std::cout<< "file Pos"<< filename << std::endl;
             if (!filename.empty())
             {
                 outfile = new std::ofstream(filename.c_str(),  std::ios_base::out | std::ios_base::app | std::ios_base::ate);
@@ -106,7 +106,6 @@ public:
         }
 
         if (d_FilePathAngular.isConnected() && d_FilePathAngular.getValue().length() != 0){
-
             m_fileNameAngular.setPath(d_FilePathAngular.getValue());
             const std::string& filenameAngular = m_fileNameAngular.getFullPath();
             std::cout<< "file Angular"<< filenameAngular << std::endl;
@@ -130,7 +129,7 @@ public:
 
             m_fileNameStress.setPath(d_FilePathStress.getValue());
             const std::string& fileNameStress = m_fileNameStress.getFullPath();
-    //        std::cout<< "file Angular"<< filenameAngular << std::endl;
+            std::cout<< "file Stress"<< fileNameStress << std::endl;
             if (!fileNameStress.empty())
             {
                 outfileStress = new std::ofstream(fileNameStress.c_str(), std::ios_base::app | std::ios_base::ate);
@@ -159,11 +158,11 @@ public:
                 std::map<std::string, std::vector<double>> outError;
 
 
-                // std::cout << "m_initialized:" << m_initialized << std::endl;
-                // std::cout << "d_startSaveValue:" << d_startSaveValue.getValue() << std::endl;
-                // std::cout << "d_endReached:" << d_endReached.getValue() << std::endl;
+//                 std::cout << "m_initialized:" << m_initialized << std::endl;
+//                 std::cout << "d_startSaveValue:" << d_startSaveValue.getValue() << std::endl;
+//                 std::cout << "d_endReached:" << d_endReached.getValue() << std::endl;
                 if(m_initialized && d_startSaveValue.getValue() && !d_endReached.getValue()){
-                     std::cout << "Recording data" << std::endl;
+//                     std::cout << "Recording data" << std::endl;
                     double error = (m_dataBlock1[0]-m_dataBlock2).norm();
                     tipError.push_back(error);
                     Vec3d needleOri = (m_needle.at(1).getCenter() - m_needle.at(0).getCenter()).normalized();
@@ -173,15 +172,22 @@ public:
                     m_stressAvg.push_back(stress);
                     Vec4d tuple = Vec4d(error,angle,stress,0.0);
                     m_OutError.push_back(tuple);
-                    d_OutError.setValue(m_OutError);
+//                    d_OutError.setValue(m_OutError);
                 }
                 else{
                     if (m_initialized && d_startSaveValue.getValue() && d_endReached.getValue()){
+//                        std::cout << "d_endReached:" << d_endReached.getValue() << std::endl;
                         std::vector<double> d = d_dQ.getValue();
                         dQ = Vec6d(d[0],d[1],d[2],d[3],d[4],d[5]);
                         double error = (m_dataBlock1[0]-m_dataBlock2).norm();
-                        if (!m_flushed && error < dQ.norm() && error < 0.5) {
-                            std::cout <<"Flush vectors to file" << std::endl;
+//                        bool small =  error < dQ.norm() ;
+//                        std::cout << "Flushed :" << m_flushed << std::endl;
+                        std::cout << "dQ.norm :" << dQ.norm() << std::endl;
+//                        std::cout << "error   :" << error << std::endl;
+                            if (!m_flushed && d_endReached.getValue() && dQ.norm() < 0.0001 && error > m_currentError  )  {
+    //                        if (!m_flushed && error < dQ.norm() && error < 2.7) {
+
+//                            std::cout <<"Flush vectors to file" << std::endl;
                             if(!outfile->is_open()){
                                 m_fileName = d_FilePath.getValue();
                                 const std::string& filename = m_fileName.getFullPath();
@@ -213,6 +219,9 @@ public:
                             outfileStress->close();
 
                         }
+                            else{
+                                m_currentError = error;
+                            }
                     }
                     else
                         return ;
@@ -236,6 +245,7 @@ private:
     std::vector<double>  m_stress;
     std::vector<double>  m_stressAvg;
     std::vector<Vec4d>   m_OutError;
+    double               m_currentError;
 };
 
 }
