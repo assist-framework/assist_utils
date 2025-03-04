@@ -30,14 +30,16 @@ public:
     core::DataLinkIn<std::string> d_FilePath;
     core::DataLinkIn<std::string> d_FilePathAngular;
     core::DataLinkIn<std::string> d_FilePathStress;
+    core::DataLinkIn<std::string> d_FilePathMarkersDiff;
     core::DataLinkIn<std::vector<Vec3d>> d_dataBlock1;
     core::DataLinkIn<Vec3d>              d_dataBlock2;
     core::DataLinkIn<bool>               d_startSaveValue;
     core::DataLinkIn<bool>               d_endReached;
     core::DataLinkIn<Vec3d>              d_tangeant;
     core::DataLinkIn<std::vector<Rigid3d>> d_needle;
-    core::DataLinkIn<std::vector<double>> d_dQ;
-    core::DataLinkIn<std::vector<double>> d_stress;
+    core::DataLinkIn<std::vector<double>>  d_dQ;
+    core::DataLinkIn<std::vector<double>>  d_stress;
+    core::DataLinkIn<double>               d_markersDiff;
 //    core::DataLinkOut<std::vector<double>> d_OutTipError;
 //    core::DataLinkOut<std::vector<double>> d_OutAngleError;
 //    core::DataLinkOut<std::vector<double>> d_OutStressAverage;
@@ -50,12 +52,14 @@ public:
     std::ofstream* outfile;
     std::ofstream* outfileAngular;
     std::ofstream* outfileStress;
+    std::ofstream* outfileMarkersDiff;
 
     DataExporter()
         : d_scheduler(initSignal(&d_scheduler,"scheduler","scheduler"))
         , d_FilePath(initLink( &d_FilePath, "filePath", "File Path"))
         , d_FilePathAngular(initLink( &d_FilePathAngular, "filePathAngle", "File Path"))
         , d_FilePathStress(initLink( &d_FilePathStress, "filePathStress", "File Path"))
+        , d_FilePathMarkersDiff(initLink( &d_FilePathMarkersDiff, "filePathMarkersDiff", "File Path for markers differences"))
         , d_dataBlock1(initLink(&d_dataBlock1, "tipPos", "Block Data To Save"))
         , d_dataBlock2(initLink(&d_dataBlock2, "ciblePos", "Block Data To Save"))
         , d_startSaveValue(initLink(&d_startSaveValue, "saveValue", "Block Data To Save"))
@@ -64,13 +68,14 @@ public:
         , d_needle(initLink(&d_needle, "needle", "needle"))       
         , d_dQ(initLink(&d_dQ, "dQ", "dq"))
         , d_stress(initLink(&d_stress, "stress", "stress"))
+        , d_markersDiff(initLink(&d_markersDiff, "markersDiff", "markers errors differences"))
 //        , d_OutError(initLink(&d_OutError, "outError", " error out"))
 //        , d_OutAngleError(initLink(&d_OutAngleError, "outAngleError", "angle error out"))
 //        , d_OutStressAverage(initLink(&d_OutStressAverage, "outStressAverage", "stress out"))
     {
         installTask("save",std::bind(&DataExporter::saveDataToFile,this,std::placeholders::_1))
-                .addRequirements(core::TaskRequirement_Connected::create({&d_FilePath, &d_FilePathAngular, &d_FilePathStress,
-                                                                          &d_dataBlock1,&d_dataBlock2, &d_stress,
+                .addRequirements(core::TaskRequirement_Connected::create({&d_FilePath, &d_FilePathAngular, &d_FilePathStress, &d_FilePathMarkersDiff,
+                                                                          &d_dataBlock1,&d_dataBlock2, &d_stress, &d_markersDiff,
                                                                           &d_tangeant,&d_needle}))
                 .addInputs(core::TaskInput_OnSignal::create({&d_scheduler}))
                 .addInputs(core::TaskInput_OnTaskValidation::create());
@@ -146,6 +151,29 @@ public:
             }
         }
 
+        if (d_FilePathMarkersDiff.isConnected() && d_FilePathMarkersDiff.getValue().length() != 0){
+
+            m_fileNameMarkersDiff.setPath(d_FilePathMarkersDiff.getValue());
+
+            const std::string& filename = m_fileNameMarkersDiff.getFullPath();
+            std::cout<< "file markers"<< filename << std::endl;
+            if (!filename.empty())
+            {
+                outfileMarkersDiff = new std::ofstream(filename.c_str(),  std::ios_base::out | std::ios_base::app | std::ios_base::ate);
+
+                if( !outfileMarkersDiff->is_open() )
+                {
+                    std::cout<< "Error creating file "<< m_fileName.getPath();
+                    delete outfileMarkersDiff;
+                    outfileMarkersDiff = NULL;
+                }
+                else{
+                    m_initialized = true;
+                }
+            }
+        }
+
+
     }
 
     virtual void saveDataToFile(core::TaskEvent*){
@@ -154,13 +182,15 @@ public:
                 m_dataBlock2 = d_dataBlock2.getValue();
                 m_needle     = d_needle.getValue();
                 m_stress     = d_stress.getValue();
-
+//                m_markersDiff = d_markersDiff.getValue();
                 std::map<std::string, std::vector<double>> outError;
 
 
 //                 std::cout << "m_initialized:" << m_initialized << std::endl;
 //                 std::cout << "d_startSaveValue:" << d_startSaveValue.getValue() << std::endl;
 //                 std::cout << "d_endReached:" << d_endReached.getValue() << std::endl;
+
+                //Just recording data
                 if(m_initialized && d_startSaveValue.getValue() && !d_endReached.getValue()){
 //                     std::cout << "Recording data" << std::endl;
                     double error = (m_dataBlock1[0]-m_dataBlock2).norm();
@@ -172,9 +202,11 @@ public:
                     m_stressAvg.push_back(stress);
                     Vec4d tuple = Vec4d(error,angle,stress,0.0);
                     m_OutError.push_back(tuple);
-//                    d_OutError.setValue(m_OutError);
+                    m_markersDiff.push_back(d_markersDiff.getValue());
+
                 }
                 else{
+                    // Needle Tip reached, saving
                     if (m_initialized && d_startSaveValue.getValue() && d_endReached.getValue()){
 //                        std::cout << "d_endReached:" << d_endReached.getValue() << std::endl;
                         std::vector<double> d = d_dQ.getValue();
@@ -209,15 +241,23 @@ public:
 
                             }
 
+                            if(!outfileMarkersDiff->is_open()){
+                                m_fileNameMarkersDiff = d_FilePathMarkersDiff.getValue();
+                                const std::string& fileNameMarkersDiff = m_fileNameMarkersDiff.getFullPath();
+                                outfileMarkersDiff->open(fileNameMarkersDiff.c_str(), std::ios_base::app | std::ios_base::ate);
+
+                            }
+
                             (*outfile) << tipError << "\n";
                             (*outfileAngular) << angleError << "\n";
                             (*outfileStress) << m_stressAvg << "\n";
+                            (*outfileMarkersDiff) << m_markersDiff << "\n";
 
                             m_flushed = true;
                             outfile->close();
                             outfileAngular->close();
                             outfileStress->close();
-
+                            outfileMarkersDiff->close();
                         }
                             else{
                                 m_currentError = error;
@@ -237,6 +277,7 @@ private:
     core::Filename       m_fileName;
     core::Filename       m_fileNameAngular;
     core::Filename       m_fileNameStress;
+    core::Filename       m_fileNameMarkersDiff;
     bool                 m_initialized = false;
     std::vector<double>  tipError;
     std::vector<double>  angleError;
@@ -245,6 +286,7 @@ private:
     std::vector<double>  m_stress;
     std::vector<double>  m_stressAvg;
     std::vector<Vec4d>   m_OutError;
+    std::vector<double>  m_markersDiff;
     double               m_currentError;
 };
 

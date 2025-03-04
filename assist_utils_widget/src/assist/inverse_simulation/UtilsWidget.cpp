@@ -7,6 +7,7 @@ namespace assist::utils {
 int invsimyCLASS = assist::visual::WidgetFactory::RegisterClass()
 .add_widget<Button,ButtonWidget>()
 .add_widget<PointSelector,PointSelectorWidget>()
+.add_widget<AngleSelector,AngleSelectorWidget>()
 //.add_base_widget<core::RTScheduler , RTSchedulerWidget>()
 ;
 

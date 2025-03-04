@@ -2,7 +2,9 @@
 
 #include <assist/utils/data/Button.h>
 #include <assist/utils/data/PointSelector.h>
+#include <assist/utils/data/AngleSelector.h>
 #include <assist/visual/widget/WidgetData.h>
+#include <math.h>
 
 namespace assist::utils {
 
@@ -65,23 +67,41 @@ protected:
     std::vector<std::string> m_name;
 };
 
+class AngleSelectorWidget : public visual::TBaseWidgetData<AngleSelector> {
+public:
 
-//class RTSchedulerWidget : public visual::BaseWidgetData {
-//public:
+    AngleSelectorWidget(core::Base::SPtr d)
+    : TBaseWidgetData<AngleSelector>(d) {}
 
-//    RTSchedulerWidget(core::Base::SPtr d)
-//    : BaseWidgetData() {}
+    void draw(float /*w*/, float /*h*/) {
+        const AngleSelector * d = this->getValue();
+        if (!d) return;
 
-//    void draw(float /*w*/, float /*h*/) {
-//        ImGui::Text("RTSC");
-//    }
+        const AngleSelector & data = *d;
 
-//    virtual bool isValid() { return true; }
+        int size = data.size();
+        if (ImGui::InputInt("size", &size)) {
+            if (this->beginEdit()) {
+                this->endEdit();
+            }
+        }
 
-//    virtual std::string getPathName() const { return ""; }
+        m_name.resize(data.size());
 
-//protected:
-//    core::Base::WPtr m_name;
-//};
+        for (unsigned i=0;i<data.size();i++) {
+            float v = data[i];
+            m_name[i] = std::string("Angle") + " " +  std::to_string(i);
+            if (ImGui::SliderFloat(m_name[i].c_str(), &v, -M_PI, M_PI)) {
+                if (auto point = this->beginEdit()) {
+                    (*point)[i] = v;
+                    this->endEdit();
+                }
+            }
+        }
+    }
+
+protected:
+    std::vector<std::string> m_name;
+};
 
 }
