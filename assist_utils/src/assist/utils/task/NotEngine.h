@@ -39,8 +39,12 @@ public:
 //        .addRequirements(core::TaskRequirement_DataValid::create({&d_input}))
         .addInputs(core::TaskInput_OnTaskValidation::create())
 //        .addInputs(core::TaskInput_OnDataValidation::create({&d_input}))
-        .addInputs(core::TaskInput_OnModification::create({&d_input,&d_trigger}))
+        .addInputs(core::TaskInput_OnModification::create({&d_input}))
         ;
+
+        d_trigger.addCallback([this](){
+            execute(NULL);
+        });
 
 
 //        installTask("Not engine 2", std::bind(&NotEngine::execute2,this,std::placeholders::_1))
