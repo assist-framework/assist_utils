@@ -20,9 +20,9 @@ public:
 
     RespiratorySimulator()
     : d_scheduler(initSignal(&d_scheduler, "scheduler", "Scheduler"))
-    , d_markers(initLink(&d_markers, "markers", "Mesh 1"))
-    , d_markersOut(initLink(&d_markersOut, "markersOut", "Mesh 1"))
-    , d_amplitude(initLink(&d_amplitude, "displacement", "mesh 2"))
+    , d_markers(initLink(&d_markers, "markers", "Markers"))
+    , d_markersOut(initLink(&d_markersOut, "markersOut", "markersOut"))
+    , d_amplitude(initLink(&d_amplitude, "amplitude", "amplitude"))
     , d_dx(initLink(&d_dx, "d_dx", "small displacement"))
 	{
         installTask("Compute", std::bind(&RespiratorySimulator::execute,this,std::placeholders::_1))
@@ -41,14 +41,14 @@ public:
     }
 
     virtual void execute(core::TaskEvent* ) {
-        // std::cout << "EXECUTE" << std::endl;
+//         std::cout << "EXECUTE" << std::endl;
         std::vector<Vec3d> & markersOut = d_markersOut.beginEdit();
         std::vector<Vec3d> markersIn =  d_markers.getValue();
         markersOut.resize(d_markers.getValue().size());
 
         displacementDist += dx * direction;
 
-        for (std::size_t i = 0; i < d_markers.getValue().size(); ++i)
+        for (std::size_t i = 0; i < d_markers.getValue().size(); i++)
         {
                    markersOut[i][0] = markersIn[i][0];
                    markersOut[i][1] = markersIn[i][1] + displacementDist;
