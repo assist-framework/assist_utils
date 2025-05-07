@@ -18,7 +18,7 @@ public:
     DataLinkIn<bool> d_input;
     DataLinkOut<bool> d_output;
 
-//    DataLinkIn<bool> d_input2;
+    DataLinkInOut<bool> d_input2;
 //    DataLinkOut<bool> d_output2;
 
 //    Params<bool> d_trigger;
@@ -30,7 +30,7 @@ public:
 	NotEngine()
     : d_input(initLink(&d_input, "input", "link to scheduling data"))
     , d_output(initLink(&d_output, "output", "Number of ms ellapsed between updates"))
-//    , d_input2(initLink(&d_input2, "input2", "link to scheduling data"))
+    , d_input2(initLink(&d_input2, "input2", "link to scheduling data"))
 //    , d_output2(initLink(&d_output2, "output2", "Number of ms ellapsed between updates"))
 //    , d_trigger(initParams(&d_trigger, "trigger", "Number of ms ellapsed between updates"))
     {
