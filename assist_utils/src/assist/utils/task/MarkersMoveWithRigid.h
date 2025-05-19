@@ -38,14 +38,14 @@ public:
 
         installTask("initialize", std::bind(&MarkersMoveWithRigid::initializeRelativePositions,this,std::placeholders::_1))
                 .addRequirements(core::TaskRequirement_Connected::create({&d_markersIn,&d_RobotEEFInit,&d_init}))
-//                .addRequirements(core::TaskRequirement_DataValid::create({&d_markersIn,&d_RobotEEFInit}))
+                .addInputs(core::TaskInput_OnModification::create({&d_init}))
                 .addInputs(core::TaskInput_OnTaskValidation::create());
 
     }
 
     void initializeRelativePositions(core::TaskEvent* ) {
         if (!m_init && d_init.getValue()){
-            std::cout << "Init" << std::endl;
+//             std::cout << "Init" << std::endl;
             Quat initialRotationInverse = d_RobotEEFInit.getValue().getOrientation().inverse();
             Vector3 initialTranslation = d_RobotEEFInit.getValue().getCenter();
             Mat3x3d M; //Rotation Matrix
@@ -63,7 +63,7 @@ public:
 
      void execute(core::TaskEvent* ) {
         if (m_init){
-            std::cout << "Move Markers" << std::endl;
+            // std::cout << "Move Markers" << std::endl;
             Quat rotation = d_RobotEEF.getValue().getOrientation();
             Vec3d translation = d_RobotEEF.getValue().getCenter();
             Mat3x3d M; //Rotation
