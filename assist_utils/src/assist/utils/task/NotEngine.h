@@ -18,10 +18,10 @@ public:
     DataLinkIn<bool> d_input;
     DataLinkOut<bool> d_output;
 
-    DataLinkIn<bool> d_input2;
-    DataLinkOut<bool> d_output2;
+    DataLinkInOut<bool> d_input2;
+//    DataLinkOut<bool> d_output2;
 
-    Params<bool> d_trigger;
+//    Params<bool> d_trigger;
 
 /*!
 * \fn OpenCVScheduler()
@@ -31,16 +31,20 @@ public:
     : d_input(initLink(&d_input, "input", "link to scheduling data"))
     , d_output(initLink(&d_output, "output", "Number of ms ellapsed between updates"))
     , d_input2(initLink(&d_input2, "input2", "link to scheduling data"))
-    , d_output2(initLink(&d_output2, "output2", "Number of ms ellapsed between updates"))
-    , d_trigger(initParams(&d_trigger, "trigger", "Number of ms ellapsed between updates"))
+//    , d_output2(initLink(&d_output2, "output2", "Number of ms ellapsed between updates"))
+//    , d_trigger(initParams(&d_trigger, "trigger", "Number of ms ellapsed between updates"))
     {
         installTask("Not engine", std::bind(&NotEngine::execute,this,std::placeholders::_1))
         .addRequirements(core::TaskRequirement_Connected::create({&d_output,&d_input}))
 //        .addRequirements(core::TaskRequirement_DataValid::create({&d_input}))
         .addInputs(core::TaskInput_OnTaskValidation::create())
 //        .addInputs(core::TaskInput_OnDataValidation::create({&d_input}))
-        .addInputs(core::TaskInput_OnModification::create({&d_input,&d_trigger}))
+        .addInputs(core::TaskInput_OnModification::create({&d_input}))
         ;
+
+//        d_trigger.addCallback([this](){
+//            execute(NULL);
+//        });
 
 
 //        installTask("Not engine 2", std::bind(&NotEngine::execute2,this,std::placeholders::_1))
@@ -80,16 +84,16 @@ public:
         std::cout << "END in:" << d_input.getValue() << " out:" << d_output.getValue() << std::endl;
 	}
 
-    void execute2(core::TaskEvent * ev) {
-        std::cout << "TASK NOT ENGINE 2 EXECUTED in:" << core::helper::NameDecoder::decodeClassName(*ev->getTypeInfo()) << " : " << d_input2.getValue() << " out:" << d_output2.getValue() << std::endl;
+//    void execute2(core::TaskEvent * ev) {
+//        std::cout << "TASK NOT ENGINE 2 EXECUTED in:" << core::helper::NameDecoder::decodeClassName(*ev->getTypeInfo()) << " : " << d_input2.getValue() << " out:" << d_output2.getValue() << std::endl;
 
-        std::cout << "NMODIFS in:" << d_input2.getLinked()->getNbModification() << " out:" << d_output2.getLinked()->getNbModification() << std::endl;
-//        d_output.beginEdit().p_validity.setValue(!d_input.getValue().p_validity.getValue());
-//        d_output.endEdit();
-        d_output2.setValue(! d_input2.getValue());
+//        std::cout << "NMODIFS in:" << d_input2.getLinked()->getNbModification() << " out:" << d_output2.getLinked()->getNbModification() << std::endl;
+////        d_output.beginEdit().p_validity.setValue(!d_input.getValue().p_validity.getValue());
+////        d_output.endEdit();
+//        d_output2.setValue(! d_input2.getValue());
 
-        std::cout << "END in:" << d_input2.getValue() << " out:" << d_output2.getValue() << std::endl;
-    }
+//        std::cout << "END in:" << d_input2.getValue() << " out:" << d_output2.getValue() << std::endl;
+//    }
 
 };
 
@@ -99,7 +103,7 @@ public:
     DataLinkInOut<bool> d_inout;
 
     InOutEngine()
-    : d_inout(initData(&d_inout, "bool", "link to scheduling data"))
+    : d_inout(initLink(&d_inout, "bool", "link to scheduling data"))
     {
 
     }
