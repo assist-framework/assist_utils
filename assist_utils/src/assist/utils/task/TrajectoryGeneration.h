@@ -14,9 +14,8 @@ class TrajectoryGeneration : public core::TaskNode {
 public:
     core::DataLinkIn<Vec3d> d_SkinStart;
     core::DataLinkIn<Vec3d> d_LiverStart;
-    core::DataLinkIn<double> d_Distance;
     core::DataLinkOut<Vec3d> d_LiverEnd;
-;
+    core::DataLinkIn<double> d_Distance;
 
     TrajectoryGeneration()
         : d_SkinStart(initLink(&d_SkinStart, "skinStart", "Start Point of Skin"))

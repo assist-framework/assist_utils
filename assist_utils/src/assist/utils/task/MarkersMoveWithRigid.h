@@ -5,8 +5,7 @@
 #include <assist/core/type/Quat.h>
 #include <assist/core/type/RigidTypes.h>
 #include <assist/core/model/TaskPolicy.h>
-#include <algorithm>
-#include <numeric>
+
 namespace assist::utils {
 
 class MarkersMoveWithRigid : public core::TaskNode {
@@ -15,10 +14,10 @@ private:
     bool m_init = false;
      std::vector<Vec3d> relPos;
 public:
-    core::DataLinkIn<bool> d_init;
     core::DataLinkIn<std::vector<Vec3d>> d_markersIn;
-    core::DataLinkIn<Rigid3d> d_RobotEEFInit;
+    core::DataLinkIn<bool> d_init;
     core::DataLinkIn<Rigid3d> d_RobotEEF;
+    core::DataLinkIn<Rigid3d> d_RobotEEFInit;
     core::DataLinkOut<std::vector<Vec3d>> d_markersOut;
 
 

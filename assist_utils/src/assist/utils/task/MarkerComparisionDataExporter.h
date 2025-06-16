@@ -16,7 +16,6 @@
 #include <sys/socket.h>
 #include <fstream>
 #include <ctime>
-#include <chrono>
 #include <numeric>
 
 using std::begin, std::end;
@@ -46,9 +45,9 @@ public:
         , d_FilePathMarkersClick(initLink( &d_FilePathMarkersClick, "d_FilePathMarkersClick", "File Path"))
         , d_FilePathMarkersProcess(initLink( &d_FilePathMarkersProcess, "d_FilePathMarkersProcess", "File Path"))
         , d_FilePathMarkerErrors(initLink( &d_FilePathMarkerErrors, "d_FilePathMarkerErrors", "File Path"))
-        , d_ErrorByMarkers(initLink(&d_ErrorByMarkers, "d_ErrorByMarkers", "Block Data To Save"))
         , d_MarkersClicked(initLink(&d_MarkersClicked, "d_MarkersClicked", "Block Data To Save"))
         , d_MarkersProcessed(initLink(&d_MarkersProcessed, "d_MarkersProcessed", "Block Data To Save"))
+        , d_ErrorByMarkers(initLink(&d_ErrorByMarkers, "d_ErrorByMarkers", "Block Data To Save"))
         , d_ErrorTotal(initLink(&d_ErrorTotal, "d_ErrorTotal", "Block Data To Save"))
 
         //        , d_OutAngleError(initLink(&d_OutAngleError, "outAngleError", "angle error out"))
@@ -214,7 +213,6 @@ private:
     std::vector<Vec2i>   m_MarkersClicked;
     std::vector<Vec2i>   m_MarkersProcessed;
     std::vector<Rigid3d> m_needle;
-    double               angle;
     core::Filename       m_fileNameErrorsByMarkers;
     core::Filename       m_fileNameMarkersClick;
     core::Filename       m_fileNameMarkersProcess;
@@ -225,7 +223,6 @@ private:
     std::vector<double>  tipError;
     std::vector<double>  angleError;
     Vec6d                dQ;
-    bool                 m_flushed = false;
     std::vector<double>  m_stress;
     std::vector<double>  m_stressAvg;
     std::vector<Vec4d>   m_OutError;
