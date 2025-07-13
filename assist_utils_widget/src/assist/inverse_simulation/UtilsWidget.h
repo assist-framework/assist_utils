@@ -11,7 +11,7 @@ namespace assist::utils {
 class ButtonWidget : public visual::TBaseWidgetData<Button> {
 public:
 
-    ButtonWidget(core::DeleteNotifyer * d)
+    ButtonWidget(core::Base * d)
     : TBaseWidgetData<Button>(d) {}
 
     unsigned getMinimumHeight() { return 5; }
@@ -31,7 +31,7 @@ public:
 class PointSelectorWidget : public visual::TBaseWidgetData<PointSelector> {
 public:
 
-    PointSelectorWidget(core::DeleteNotifyer * d)
+    PointSelectorWidget(core::Base * d)
     : TBaseWidgetData<PointSelector>(d) {}
 
     void draw(float /*w*/, float /*h*/) {
@@ -69,7 +69,7 @@ protected:
 class AngleSelectorWidget : public visual::TBaseWidgetData<AngleSelector> {
 public:
 
-    AngleSelectorWidget(core::DeleteNotifyer * d)
+    AngleSelectorWidget(core::Base * d)
     : TBaseWidgetData<AngleSelector>(d) {}
 
     void draw(float /*w*/, float /*h*/) {
