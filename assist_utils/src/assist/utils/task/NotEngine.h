@@ -42,7 +42,7 @@ public:
         .addInputs(core::TaskInput_OnModification::create({&d_input}))
         ;
 
-//        d_trigger.addCallback([this](){
+//        d_trigger.signal_modification.add_callback([this](){
 //            execute(NULL);
 //        });
 

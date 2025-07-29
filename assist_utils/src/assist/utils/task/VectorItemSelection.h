@@ -47,7 +47,7 @@ public:
         .addRequirements(core::TaskRequirement_Connected::create({&d_inVec,&d_outElemVec}))
         ;
 
-//        p_id.addCallback([this](){
+//        p_id.signal_modification.add_callback([this](){
 //            m_task.execute(ev);
 //        });
 	}
