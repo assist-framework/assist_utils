@@ -5,42 +5,105 @@
 #include <assist/core/type/Quat.h>
 #include <assist/core/type/RigidTypes.h>
 #include <assist/core/model/TaskPolicy.h>
+#include <assist/core/type/FileName.h>
 #include <random>
+#include <fstream>
 namespace assist::utils {
 
 class TrajectoryGeneration : public core::TaskNode {
 
+private:
+
+    core::Filename  m_fileName;
+    std::ofstream*  outfile;
+    std::vector<Vec3d> m_tumorsPoints;
 
 public:
     core::DataLinkIn<Vec3d> d_SkinStart;
     core::DataLinkIn<Vec3d> d_LiverStart;
-    core::DataLinkOut<Vec3d> d_LiverEnd;
-    core::DataLinkIn<double> d_Distance;
+    core::DataLinkIn<int> d_tumorCount;
+    // core::DataLinkOut<Vec3d> d_LiverEnd;
+    core::DataLinkIn<double> d_angle;
+    core::DataLinkIn<std::string> d_tumorListFile;
     core::DataLinkOut<std::vector<Vec3d>> d_tumorsPoints;
+    core::DataLinkIn<double> d_distance;
 
     TrajectoryGeneration()
         : d_SkinStart(initLink(&d_SkinStart, "skinStart", "Start Point of Skin"))
         , d_LiverStart(initLink(&d_LiverStart, "LiverStart", "Start Point of Liver"))
-        , d_LiverEnd(initLink(&d_LiverEnd, "LiverEnd", "Liver Tumor"))
-        , d_Distance(initLink(&d_Distance, "d_Distance", "d_Distance"))
+        // , d_LiverEnd(initLink(&d_LiverEnd, "LiverEnd", "Liver Tumor"))
+        , d_tumorCount(initLink(&d_tumorCount, "tumorCount", "Number of Tumors"))
+        , d_distance(initLink(&d_distance, "d_distance", "d_distance"))
+        , d_angle(initLink(&d_angle, "angle", "Angle of trajectory"))
+        , d_tumorListFile(initLink(&d_tumorListFile, "tumorListFile", "Tumor list"))
         , d_tumorsPoints(initLink(&d_tumorsPoints, "d_tumorsPoints", "tumors"))
 
     {
         installTask("Compute", std::bind(&TrajectoryGeneration::calculate,this,std::placeholders::_1))
-                .addRequirements(core::TaskRequirement_Connected::create({&d_SkinStart,&d_LiverStart,&d_LiverEnd,
-                                                                          &d_Distance, &d_tumorsPoints}))
-                .addInputs(core::TaskInput_OnModification::create({&d_SkinStart,&d_LiverStart,&d_Distance}))
+                .addRequirements(core::TaskRequirement_Connected::create({&d_SkinStart,&d_LiverStart, &d_tumorCount,
+                                                                          &d_distance, &d_tumorsPoints, &d_angle, &d_tumorListFile}))
+                .addInputs(core::TaskInput_OnModification::create({&d_SkinStart,&d_LiverStart,&d_distance, &d_angle, &d_tumorCount}))
                 .addInputs(core::TaskInput_OnTaskValidation::create());
+    }
+
+    virtual void init() override {
+
+        if (d_tumorListFile.isConnected() && d_tumorListFile.getValue().length() != 0){
+
+            m_fileName.setPath(d_tumorListFile.getValue());
+
+            const std::string& filename = m_fileName.getFullPath();
+            std::cout<< "file Pos"<< filename << std::endl;
+            if (!filename.empty())
+            {
+                outfile = new std::ofstream(filename.c_str(),  std::ios_base::out | std::ios_base::app | std::ios_base::ate);
+
+                if( !outfile->is_open() )
+                {
+                    std::cout<< "Error creating file "<< m_fileName.getPath();
+                    delete outfile;
+                    outfile = NULL;
+                }
+                else{
+                    // m_initialized = true;
+                }
+            }
+        }
+
+
+
     }
 
 
     virtual void calculate(core::TaskEvent* ) {
 
         Vec3d norm = (d_LiverStart.getValue() - d_SkinStart.getValue()).normalized();
-        d_LiverEnd.setValue(d_LiverStart.getValue() + norm * d_Distance.getValue());
+        // d_LiverEnd.setValue(d_LiverStart.getValue() + norm * d_distance.getValue());
 
-        std::vector<Vec3d> tumors = generateConePoints(d_SkinStart.getValue(),d_LiverStart.getValue(), 70,500,20);
+        std::vector<Vec3d> tumors = generateConePoints(d_SkinStart.getValue(),d_LiverStart.getValue(),
+                                                       d_distance.getValue(),d_tumorCount.getValue(),d_angle.getValue());
         d_tumorsPoints.setValue(tumors);
+        saveTumorsToFile();
+
+    }
+
+    void saveTumorsToFile(){
+
+        m_tumorsPoints = d_tumorsPoints.getValue();
+
+        if(!outfile->is_open()){
+            m_fileName = d_tumorListFile.getValue();
+            const std::string& filename = m_fileName.getFullPath();
+            outfile->open(filename.c_str(), std::ios_base::app | std::ios_base::ate);
+
+        }
+
+        for (unsigned i = 0; i < m_tumorsPoints.size(); i++){
+            Vec3d tumor = m_tumorsPoints[i];
+            (*outfile) << tumor << "\n";
+        }
+
+        outfile->close();
     }
 
 

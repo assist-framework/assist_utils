@@ -17,6 +17,7 @@ public:
     core::DataLinkOut<std::vector<Vec3d>> d_markersOut;
     core::DataLinkIn<double> d_amplitude;
     core::DataLinkIn<double> d_dx;
+    core::DataLinkIn<bool> d_start;
 
     RespiratorySimulator()
     : d_scheduler(initSignal(&d_scheduler, "scheduler", "Scheduler"))
@@ -24,9 +25,10 @@ public:
     , d_markersOut(initLink(&d_markersOut, "markersOut", "markersOut"))
     , d_amplitude(initLink(&d_amplitude, "amplitude", "amplitude"))
     , d_dx(initLink(&d_dx, "d_dx", "small displacement"))
+    , d_start(initLink(&d_start, "start", "Start moving gel"))
 	{
         installTask("Compute", std::bind(&RespiratorySimulator::execute,this,std::placeholders::_1))
-        .addRequirements(core::TaskRequirement_Connected::create({&d_markers,&d_amplitude,&d_markersOut,&d_dx}))
+        .addRequirements(core::TaskRequirement_Connected::create({&d_markers,&d_amplitude,&d_markersOut,&d_dx,&d_start}))
         .addInputs(core::TaskInput_OnSignal::create({&d_scheduler}))
         .addInputs(core::TaskInput_OnTaskValidation::create());
     }
@@ -42,6 +44,7 @@ public:
 
     virtual void execute(core::TaskEvent* ) {
 //         std::cout << "EXECUTE" << std::endl;
+        if (d_start.getValue()){
         std::vector<Vec3d> & markersOut = d_markersOut.beginEdit();
         std::vector<Vec3d> markersIn =  d_markers.getValue();
         markersOut.resize(d_markers.getValue().size());
@@ -69,7 +72,8 @@ public:
         d_markersOut.endEdit();
 
 
-	}
+        }
+    }
 private:
     int    direction;
     double displacementDist;
