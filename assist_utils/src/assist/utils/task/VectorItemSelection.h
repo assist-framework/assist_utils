@@ -67,8 +67,6 @@ public:
             d_outElemVec.setValue(outVec);
         }
     }
-
-
-	core::LocalTask::SPtr m_task;
 };
+
 }

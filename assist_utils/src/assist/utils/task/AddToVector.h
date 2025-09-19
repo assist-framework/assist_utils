@@ -68,6 +68,6 @@ public:
         add(ev);
     }
 
-	core::LocalTask::SPtr m_task;
 };
+
 }
