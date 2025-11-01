@@ -4,7 +4,7 @@
 #include <assist/core/model/nodes/TaskNode.h>
 #include <assist/core/model/links/DataLinks.h>
 #include <assist/core/type/Quat.h>
-#include <assist/core/model/TaskPolicy.h>
+#include <assist/core/model/tasks/TaskPolicy.h>
 
 namespace assist::utils {
 
@@ -12,27 +12,57 @@ class QuatFromEuler : public core::TaskNode {
 public:
 
     core::DataLinkIn<Vec3d> d_euler;
-	core::DataLinkOut<Quat> d_quat;
+    core::DataLinkOut<Quat> d_quat;
+
+    // Internal task class
+    class Task_QuatFromEuler
+        : public core::LocalTask<core::TaskInput_OnModification, core::TaskInput_OnTaskValidation>
+    {
+    public:
+        Task_QuatFromEuler(const core::BaseInitTask & init)
+            : LocalTaskType(init)
+        {
+            m_owner = dynamic_cast<QuatFromEuler *>(init.m_owner);
+        }
+
+        void on_modification(core::TaskEvent_Modification *) override {
+            Quat & q = m_owner->d_quat.beginEdit();
+            const Vec3d & e = m_owner->d_euler.getValue();
+
+            q = Quat::fromEuler(
+                e[0] * M_PI / 180.0,
+                e[1] * M_PI / 180.0,
+                e[2] * M_PI / 180.0
+            );
+
+            m_owner->d_quat.endEdit();
+        }
+
+        void on_validation(core::TaskEvent_TaskValidation * ) override {
+            on_modification(nullptr);
+        }
+
+    private:
+        QuatFromEuler* m_owner;
+    };
+
+    Task_QuatFromEuler m_task;
 
     QuatFromEuler()
-    : d_euler(initLink(&d_euler,  "euler", "Euler angles"))
-    , d_quat(initLink(&d_quat, "quat", "Output quat"))
-	{
-        installTask("Compute", std::bind(&QuatFromEuler::execute,this,std::placeholders::_1))
-        .addRequirements(core::TaskRequirement_Connected::create({&d_euler,&d_quat}))
-        .addInputs(core::TaskInput_OnModification::create({&d_euler}))
-        .addInputs(core::TaskInput_OnTaskValidation::create());
+    : d_euler(initLink(&d_euler, "euler", "Input Euler angles in degrees"))
+    , d_quat(initLink(&d_quat, "quat", "Output quaternion converted from Euler angles"))
+    , m_task(_init("Compute", "Compute quaternion from input Euler angles"))
+    {
+        // Task requirements
+        m_task.addRequirements(core::TaskRequirement_Connected::create({&d_euler, &d_quat}));
+
+        // Inputs that trigger the task
+        m_task.addInputModification({&d_euler});
     }
 
-    virtual void execute(core::TaskEvent *) {
-        Quat & q = d_quat.beginEdit();
-
-		q = Quat::fromEuler(d_euler.getValue()[0] * M_PI / 180.0,
-							d_euler.getValue()[1] * M_PI / 180.0,
-							d_euler.getValue()[2] * M_PI / 180.0);
-
-        d_quat.endEdit();
-	}
+    static const char* description() {
+        return "QuatFromEuler task node: converts a Vec3d of Euler angles (degrees) into a quaternion output.";
+    }
 };
 
 }

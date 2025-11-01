@@ -4,50 +4,64 @@
 #include <assist/core/model/nodes/TaskNode.h>
 #include <assist/core/type/Quat.h>
 #include <assist/core/type/RigidTypes.h>
-#include <assist/core/model/TaskPolicy.h>
+#include <assist/core/model/tasks/TaskPolicy.h>
 
 namespace assist::utils {
 
 class MarkerBarycentricCompute : public core::TaskNode {
-
-
 public:
     core::DataLinkIn<std::vector<Vec3d>> d_marker;
     core::DataLinkIn<std::vector<Vec3d>> d_markerInhale;
     core::DataLinkIn<std::vector<Vec3d>> d_markerExhale;
     core::DataLinkOut<std::vector<double>> d_baryCoord;
 
+    class Task_MarkerBarycentricCompute : public core::LocalTask<core::TaskInput_OnModification, core::TaskInput_OnTaskValidation> {
+    public:
+        Task_MarkerBarycentricCompute(const core::BaseInitTask &init)
+            : LocalTaskType(init)
+        {
+            m_owner = dynamic_cast<MarkerBarycentricCompute*>(init.m_owner);
+        }
+
+        void on_modification(core::TaskEvent_Modification*) override {
+            int size = m_owner->d_marker.getValue().size();
+            auto& bary = m_owner->d_baryCoord.beginEdit();
+            bary.clear();
+
+            for(int i = 0; i < size; i++) {
+                Vec3d a = m_owner->d_markerInhale.getValue()[i];
+                Vec3d b = m_owner->d_markerExhale.getValue()[i];
+                Vec3d c = m_owner->d_marker.getValue()[i];
+                double alpha = (c - a).norm() / (b - a).norm();
+                bary.push_back(alpha);
+            }
+            m_owner->d_baryCoord.endEdit();
+        }
+
+        void on_validation(core::TaskEvent_TaskValidation*) override {
+            on_modification(nullptr);
+        }
+
+    private:
+        MarkerBarycentricCompute* m_owner;
+    };
+
+    Task_MarkerBarycentricCompute m_task;
 
     MarkerBarycentricCompute()
-        : d_marker(initLink(&d_marker, "markers", "Markers"))
-        , d_markerInhale(initLink(&d_markerInhale, "markerInhale", "d_markerInhale"))
-        , d_markerExhale(initLink(&d_markerExhale, "markerExhale", "d_markerExhale"))
-        , d_baryCoord(initLink(&d_baryCoord, "baryCoord", "baryCoord"))
-
+        : d_marker(initLink(&d_marker, "markers", "Input markers"))
+        , d_markerInhale(initLink(&d_markerInhale, "markerInhale", "Inhale marker positions"))
+        , d_markerExhale(initLink(&d_markerExhale, "markerExhale", "Exhale marker positions"))
+        , d_baryCoord(initLink(&d_baryCoord, "baryCoord", "Computed barycentric coordinates"))
+        , m_task(_init("Compute", "Compute barycentric coordinates of markers"))
     {
-        installTask("Compute", std::bind(&MarkerBarycentricCompute::calculate,this,std::placeholders::_1))
-                .addRequirements(core::TaskRequirement_Connected::create({&d_marker,&d_markerInhale,&d_markerExhale,&d_baryCoord}))
-                .addInputs(core::TaskInput_OnModification::create({&d_marker}))
-                .addInputs(core::TaskInput_OnTaskValidation::create());
+        m_task.addRequirements(core::TaskRequirement_Connected::create({&d_marker, &d_markerInhale, &d_markerExhale, &d_baryCoord}));
+        m_task.addInputModification({&d_marker});
     }
 
-
-    virtual void calculate(core::TaskEvent* ) {
-
-        int size = d_marker.getValue().size();
-        auto & bary = d_baryCoord.beginEdit();
-        bary.clear();
-
-        for(int i=0; i < size; i++){
-            Vec3d a   = d_markerInhale.getValue()[i];
-            Vec3d b   = d_markerExhale.getValue()[i];
-            Vec3d c   = d_marker.getValue()[i];
-            double alpha = (c-a).norm()/(b-a).norm();
-            bary.push_back(alpha);
-        }
-        d_baryCoord.endEdit();
+    static const char* description() {
+        return "Computes barycentric coordinates of markers relative to inhale and exhale marker sets.";
     }
-
 };
-}
 
+}

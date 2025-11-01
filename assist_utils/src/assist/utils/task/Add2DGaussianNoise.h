@@ -1,70 +1,79 @@
+#pragma once
 
 #include <assist/core/model/Base.h>
 #include <assist/core/model/nodes/TaskNode.h>
-#include <assist/core/model/TaskPolicy.h>
-#include <assist/core/type/RigidTypes.h>
-#include <assist/core/type/Mat.h>
+#include <assist/core/model/tasks/TaskPolicy.h>
 #include <assist/core/type/vector.h>
-
-#include <iostream>
-#include <string>
+#include <assist/core/type/Vec.h>
 #include <random>
-#include <chrono>
+#include <cmath>
 
 namespace assist::utils {
 
-class Add2DGaussianNoise : public core::TaskNode
-{
+class Add2DGaussianNoise : public core::TaskNode {
+public:
+    core::DataLinkIn<std::vector<Vec2i>> d_input;
+    core::DataLinkOut<std::vector<Vec2i>> d_output;
+    core::Params<bool> d_updateNoise;
+    core::Params<Vec2f> d_bias;
+    core::Params<Vec2f> d_std;
+
+    class Task_AddNoise : public core::LocalTask<core::TaskInput_OnModification, core::TaskInput_OnTaskValidation> {
     public:
-        core::DataLinkIn<std::vector<Vec2i> > d_input;
-		core::DataLinkOut<std::vector<Vec2i> > d_output;
-        core::Params<bool> d_updateNoise;
-		core::Params<Vec2f> d_bias;
-		core::Params<Vec2f> d_std;
-
-        Add2DGaussianNoise()
-        : d_input(initLink(&d_input, "input", "Scheduler"))
-        , d_output(initLink(&d_output, "output", "Rotation center"))
-        , d_updateNoise(initParams(&d_updateNoise, true,"updateNoise", "Rotation Quaternion"))
-        , d_bias(initParams(&d_bias, Vec2f(0,0) , "bias", "Distance "))
-        , d_std(initParams(&d_std, Vec2f(1,1), "std", "Range"))
-        {
-            installTask("Compute", std::bind(&Add2DGaussianNoise::execute,this,std::placeholders::_1))
-            .addRequirements(core::TaskRequirement_Connected::create({&d_output,&d_input}))
-            .addInputs(core::TaskInput_OnModification::create({&d_input}))
-            .addInputs(core::TaskInput_OnTaskValidation::create())
-            ;
-		}
-
-        virtual void execute(core::TaskEvent* ) {
-            m_distribution_x = std::normal_distribution<double>(d_bias.getValue()[0],d_std.getValue()[0]);
-            m_distribution_y = std::normal_distribution<double>(d_bias.getValue()[1],d_std.getValue()[1]);
-
-            if(d_updateNoise.getValue() || (d_input.getValue().size() != m_noise.size()))
-            {
-                m_noise.resize(d_input.getValue().size());
-                for(unsigned i = 0; i<m_noise.size(); ++i)
-                {
-                    m_noise[i] = Vec2i(std::round(m_distribution_x(m_generator)),std::round(m_distribution_y(m_generator)));
-                }
-            }
-            auto & output = d_output.beginEdit();
-            output.resize(d_input.getValue().size());
-            for(unsigned i = 0; i<output.size(); ++i)
-            {
-                output[i] = m_noise[i] + d_input.getValue()[i];
-            }
-            d_output.endEdit();
-
+        Task_AddNoise(const core::BaseInitTask& init)
+        : LocalTaskType(init) {
+            m_owner = dynamic_cast<Add2DGaussianNoise*>(init.m_owner);
         }
 
-private:
-    std::random_device m_generator;
-    std::normal_distribution<double> m_distribution_x;
-    std::normal_distribution<double> m_distribution_y;
-    std::vector<Vec2i> m_noise;
+        void on_modification(core::TaskEvent_Modification*) override {
+            auto& owner = m_owner;
 
+            m_distribution_x = std::normal_distribution<double>(owner->d_bias.getValue()[0], owner->d_std.getValue()[0]);
+            m_distribution_y = std::normal_distribution<double>(owner->d_bias.getValue()[1], owner->d_std.getValue()[1]);
 
+            if (owner->d_updateNoise.getValue() || owner->d_input.getValue().size() != m_noise.size()) {
+                m_noise.resize(owner->d_input.getValue().size());
+                for (unsigned i = 0; i < m_noise.size(); ++i) {
+                    m_noise[i] = Vec2i(std::round(m_distribution_x(m_generator)), std::round(m_distribution_y(m_generator)));
+                }
+            }
+
+            auto& output = owner->d_output.beginEdit();
+            output.resize(owner->d_input.getValue().size());
+            for (unsigned i = 0; i < output.size(); ++i) {
+                output[i] = m_noise[i] + owner->d_input.getValue()[i];
+            }
+            owner->d_output.endEdit();
+        }
+
+        void on_validation(core::TaskEvent_TaskValidation* ev) override {
+            on_modification(nullptr);
+        }
+
+    private:
+        Add2DGaussianNoise* m_owner;
+        std::random_device m_generator;
+        std::normal_distribution<double> m_distribution_x;
+        std::normal_distribution<double> m_distribution_y;
+        std::vector<Vec2i> m_noise;
+    };
+
+    Task_AddNoise m_task;
+
+    Add2DGaussianNoise()
+    : d_input(initLink(&d_input, "input", "Input 2D points"))
+    , d_output(initLink(&d_output, "output", "Output 2D points with added Gaussian noise"))
+    , d_updateNoise(initParams(&d_updateNoise, true, "updateNoise", "Whether to update the noise each execution"))
+    , d_bias(initParams(&d_bias, Vec2f(0,0), "bias", "Mean of Gaussian noise in x and y"))
+    , d_std(initParams(&d_std, Vec2f(1,1), "std", "Standard deviation of Gaussian noise in x and y"))
+    , m_task(_init("Compute", "Add Gaussian noise to 2D points"))
+    {
+        m_task.addRequirements(core::TaskRequirement_Connected::create({&d_input,&d_output}));
+    }
+
+    static const char* description() {
+        return "Add2DGaussianNoise: adds Gaussian noise to a vector of 2D points with configurable mean and standard deviation.";
+    }
 };
 
 }

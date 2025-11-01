@@ -1,14 +1,9 @@
 #pragma once
 #include <assist/core/model/Base.h>
-#include <assist/core/helper/Scheduler.h>
-#include <chrono>
-
-#include <assist/core/model/nodes/DataNode.h>
 #include <assist/core/model/nodes/TaskNode.h>
-#include <assist/core/model/TaskPolicy.h>
-#include <assist/core/factory/ClassEntry.h>
-
-#include <assist/core/components/RTScheduler.h>
+#include <assist/core/model/tasks/TaskPolicy.h>
+#include <assist/core/model/BaseLinks.h>
+#include <vector>
 
 namespace assist::utils {
 
@@ -17,55 +12,74 @@ class VectorItemSelection : public core::TaskNode {
 public:
 
     Params<unsigned> p_id;
-	DataLinkIn<std::vector<T> > d_inVec;
-	DataLinkOut<T> d_outElem;
-    DataLinkOut<std::vector<T>> d_outElemVec;
-/*!
-* \fn OpenCVScheduler()
-* \brief Scheduler constructor
-*/
-	VectorItemSelection()
-	: p_id(initParams(&p_id,(unsigned) 0, "elemId","elemId"))
-	, d_inVec(initLink(&d_inVec, "inVec","dataType"))
-	, d_outElem(initLink(&d_outElem, "outElem","dataType"))
-    , d_outElemVec(initLink(&d_outElemVec, "outElemVec","dataType"))
+    core::DataLinkIn<std::vector<T>> d_inVec;
+    core::DataLinkOut<T> d_outElem;
+    core::DataLinkOut<std::vector<T>> d_outElemVec;
 
-	{
-//        m_task = installTask("select", std::bind(&VectorItemSelection::execute,this,std::placeholders::_1))
-//                .template addInputs<TaskInput_OnModification::create({&d_inVec})
-//				.template addInputs<TaskInput_OnTaskValidation >()
-//				.template addRequirements<TaskRequirement_Connected ::create({&d_inVec,&d_outElem});
-        installTask("select", std::bind(&VectorItemSelection::execute,this,std::placeholders::_1))
-        .addInputs(core::TaskInput_OnModification::create({&d_inVec}))
-        .addInputs(core::TaskInput_OnTaskValidation::create())
-        .addRequirements(core::TaskRequirement_Connected::create({&d_inVec,&d_outElem}))
-        ;
-
-        installTask("selectVec", std::bind(&VectorItemSelection::executeVec,this,std::placeholders::_1))
-        .addInputs(core::TaskInput_OnModification::create({&d_inVec}))
-        .addInputs(core::TaskInput_OnTaskValidation::create())
-        .addRequirements(core::TaskRequirement_Connected::create({&d_inVec,&d_outElemVec}))
-        ;
-
-//        p_id.signal_modification.add_callback([this](){
-//            m_task.execute(ev);
-//        });
-	}
-
-    void execute(core::TaskEvent *) {
-		if(d_inVec.getValue().size()>p_id.getValue())
-		{
-			d_outElem.setValue(d_inVec.getValue()[p_id.getValue()]);
-		}
-	}
-
-    void executeVec(core::TaskEvent *) {
-        if(d_inVec.getValue().size()>p_id.getValue())
-        {
-            std::vector<T> outVec;
-            outVec.push_back(d_inVec.getValue()[p_id.getValue()]);
-            d_outElemVec.setValue(outVec);
+    // --- Internal task for single element selection ---
+    class Task_SelectElem : public core::LocalTask<core::TaskInput_OnModification, core::TaskInput_OnTaskValidation> {
+    public:
+        Task_SelectElem(const core::BaseInitTask& init)
+        : LocalTaskType(init) {
+            m_owner = dynamic_cast<VectorItemSelection<T>*>(init.m_owner);
         }
+
+        void on_modification(core::TaskEvent_Modification* ) override {
+            if (m_owner->d_inVec.getValue().size() > m_owner->p_id.getValue()) {
+                m_owner->d_outElem.setValue(m_owner->d_inVec.getValue()[m_owner->p_id.getValue()]);
+            }
+        }
+
+        void on_validation(core::TaskEvent_TaskValidation* ev) override {
+            on_modification(nullptr);
+        }
+
+    private:
+        VectorItemSelection<T>* m_owner;
+    };
+
+    // --- Internal task for vector selection ---
+    class Task_SelectVec : public core::LocalTask<core::TaskInput_OnModification, core::TaskInput_OnTaskValidation> {
+    public:
+        Task_SelectVec(const core::BaseInitTask& init)
+        : LocalTaskType(init) {
+            m_owner = dynamic_cast<VectorItemSelection<T>*>(init.m_owner);
+        }
+
+        void on_modification(core::TaskEvent_Modification* ) override {
+            if (m_owner->d_inVec.getValue().size() > m_owner->p_id.getValue()) {
+                std::vector<T> outVec;
+                outVec.push_back(m_owner->d_inVec.getValue()[m_owner->p_id.getValue()]);
+                m_owner->d_outElemVec.setValue(outVec);
+            }
+        }
+
+        void on_validation(core::TaskEvent_TaskValidation* ev) override {
+            on_modification(nullptr);
+        }
+
+    private:
+        VectorItemSelection<T>* m_owner;
+    };
+
+    Task_SelectElem m_task_select;
+    Task_SelectVec m_task_selectVec;
+
+    VectorItemSelection()
+    : p_id(initParams(&p_id, (unsigned)0, "elemId", "Index of element to select"))
+    , d_inVec(initLink(&d_inVec, "inVec", "Input vector of elements"))
+    , d_outElem(initLink(&d_outElem, "outElem", "Selected element from vector"))
+    , d_outElemVec(initLink(&d_outElemVec, "outElemVec", "Vector containing selected element"))
+    , m_task_select(_init("select", "Select a single element from input vector"))
+    , m_task_selectVec(_init("selectVec", "Select a single element as a vector from input vector"))
+    {
+        // Connect requirements
+        m_task_select.addRequirements(core::TaskRequirement_Connected::create({&d_inVec,&d_outElem}));
+        m_task_selectVec.addRequirements(core::TaskRequirement_Connected::create({&d_inVec,&d_outElemVec}));
+    }
+
+    static const char* description() {
+        return "VectorItemSelection: selects a single element or a single-element vector from an input vector based on the specified index.";
     }
 };
 

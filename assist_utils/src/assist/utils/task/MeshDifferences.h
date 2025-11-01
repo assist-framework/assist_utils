@@ -4,7 +4,7 @@
 #include <assist/core/model/nodes/TaskNode.h>
 #include <assist/core/type/Quat.h>
 #include <assist/core/type/RigidTypes.h>
-#include <assist/core/model/TaskPolicy.h>
+#include <assist/core/model/tasks/TaskPolicy.h>
 
 namespace assist::utils {
 
@@ -17,49 +17,116 @@ public:
     core::DataLinkOut<double> d_ErrorTipCible;
     core::DataLinkOut<unsigned> d_vecSize;
 
-    MeshDifferences()
-        : d_mesh1(initLink(&d_mesh1, "mesh1", "Mesh 1"))
-        , d_mesh2(initLink(&d_mesh2, "mesh2", "mesh 2"))
-        , d_cible(initLink(&d_cible, "cible", "mesh 2"))
-        , d_averageDifferences(initLink(&d_averageDifferences, "avgdiff", "Differences"))
-        , d_ErrorTipCible(initLink(&d_ErrorTipCible, "errorTipCible", "Differences"))
-        , d_vecSize(initLink(&d_vecSize,  "size", "size"))
-    {
-        installTask("Compute", std::bind(&MeshDifferences::execute,this,std::placeholders::_1))
-                .addRequirements(core::TaskRequirement_Connected::create({&d_mesh1,&d_mesh2,&d_averageDifferences}))
-                .addInputs(core::TaskInput_OnModification::create({&d_mesh1,&d_mesh2}))
-                .addInputs(core::TaskInput_OnTaskValidation::create());
-
-        installTask("Compute2", std::bind(&MeshDifferences::computeVecAndSingle,this,std::placeholders::_1))
-                .addRequirements(core::TaskRequirement_Connected::create({&d_mesh1,&d_cible,&d_ErrorTipCible}))
-                .addInputs(core::TaskInput_OnModification::create({&d_mesh1,&d_cible}))
-                .addInputs(core::TaskInput_OnTaskValidation::create());
-
-    }
-
-    virtual void execute(core::TaskEvent* ) {
-        double diff = 0;
-        int size = d_mesh1.getValue().size();
-        int size2 = d_mesh2.getValue().size();
-
-        if (size == size2 && size > 0){
-            for (int i = 0; i < size; i++)
-                diff += ((d_mesh1.getValue().at(i) - d_mesh2.getValue().at(i)).norm());
-
-            d_averageDifferences.setValue(diff/size);
-
-            if (d_vecSize.isConnected() && size > 0)
-                d_vecSize.setValue(size);
+    // =====================================================
+    // Task 1 : Compute average differences between two meshes
+    // =====================================================
+    class Task_Compute : public core::LocalTask<core::TaskInput_OnModification, core::TaskInput_OnTaskValidation> {
+    public:
+        Task_Compute(const core::BaseInitTask& init)
+        : LocalTaskType(init) {
+            m_owner = dynamic_cast<MeshDifferences*>(init.m_owner);
         }
+
+        void on_modification(core::TaskEvent_Modification*) override { execute(); }
+        void on_validation(core::TaskEvent_TaskValidation*) override { execute(); }
+
+    private:
+        void execute() {
+            const auto& mesh1 = m_owner->d_mesh1.getValue();
+            const auto& mesh2 = m_owner->d_mesh2.getValue();
+
+            double diff = 0.0;
+            const int size = static_cast<int>(mesh1.size());
+            const int size2 = static_cast<int>(mesh2.size());
+
+            if (size == size2 && size > 0) {
+                for (int i = 0; i < size; ++i)
+                    diff += (mesh1[i] - mesh2[i]).norm();
+
+                m_owner->d_averageDifferences.setValue(diff / size);
+
+                if (m_owner->d_vecSize.isConnected())
+                    m_owner->d_vecSize.setValue(static_cast<unsigned>(size));
+            }
+        }
+
+        MeshDifferences* m_owner = nullptr;
+    };
+
+    // =====================================================
+    // Task 2 : Compute distance between first vertex and target point
+    // =====================================================
+    class Task_Compute2 : public core::LocalTask<core::TaskInput_OnModification, core::TaskInput_OnTaskValidation> {
+    public:
+        Task_Compute2(const core::BaseInitTask& init)
+        : LocalTaskType(init) {
+            m_owner = dynamic_cast<MeshDifferences*>(init.m_owner);
+        }
+
+        void on_modification(core::TaskEvent_Modification*) override { execute(); }
+        void on_validation(core::TaskEvent_TaskValidation*) override { execute(); }
+
+    private:
+        void execute() {
+            const auto& mesh1 = m_owner->d_mesh1.getValue();
+            const auto& cible = m_owner->d_cible.getValue();
+
+            if (!mesh1.empty()) {
+                double diff = (mesh1[0] - cible).norm();
+                m_owner->d_ErrorTipCible.setValue(diff);
+            }
+        }
+
+        MeshDifferences* m_owner = nullptr;
+    };
+
+    // =====================================================
+    // Task instances
+    // =====================================================
+    Task_Compute m_task_compute;
+    Task_Compute2 m_task_compute2;
+
+    // =====================================================
+    // Constructor
+    // =====================================================
+    MeshDifferences()
+    : d_mesh1(initLink(&d_mesh1, "mesh1", "Input mesh 1 (list of 3D points)"))
+    , d_mesh2(initLink(&d_mesh2, "mesh2", "Input mesh 2 (list of 3D points)"))
+    , d_cible(initLink(&d_cible, "cible", "Target point in 3D space"))
+    , d_averageDifferences(initLink(&d_averageDifferences, "avg_diff", "Average positional difference between meshes"))
+    , d_ErrorTipCible(initLink(&d_ErrorTipCible, "error_tip_target", "Distance between first vertex and target point"))
+    , d_vecSize(initLink(&d_vecSize, "size", "Number of points in the meshes"))
+    , m_task_compute(_init("Compute", "Compute average positional differences between two meshes"))
+    , m_task_compute2(_init("Compute2", "Compute distance between first vertex of mesh and target point"))
+    {
+        m_task_compute.addRequirements(core::TaskRequirement_Connected::create({&d_mesh1, &d_mesh2, &d_averageDifferences}));
+        m_task_compute.addInputModification({&d_mesh1, &d_mesh2});
+
+        m_task_compute2.addRequirements(core::TaskRequirement_Connected::create({&d_mesh1, &d_cible, &d_ErrorTipCible}));
+        m_task_compute2.addInputModification({ &d_mesh1, &d_cible });
     }
 
-    virtual void computeVecAndSingle(core::TaskEvent* ) {
-        double diff = 0;
-        diff = ((d_mesh1.getValue().at(0) - d_cible .getValue()).norm());
-        d_ErrorTipCible.setValue(diff);
+    // =====================================================
+    // Description
+    // =====================================================
+    static const char* description() {
+        return R"md(
+Computes positional differences between two 3D meshes and the distance to a target point.
+
+**Tasks**
+- **Compute**: Calculates the average vertex-to-vertex distance between two meshes of equal size.
+- **Compute2**: Calculates the distance between the first vertex of the first mesh and a target point.
+
+**Inputs**
+- `mesh1`, `mesh2`: Two 3D meshes represented as lists of points.
+- `cible`: Target point in space.
+
+**Outputs**
+- `avg_diff`: Average positional difference.
+- `error_tip_target`: Distance between the first vertex and target.
+- `size`: Number of vertices in the mesh.
+)md";
     }
-
-
 };
 
-}
+} // namespace assist::utils

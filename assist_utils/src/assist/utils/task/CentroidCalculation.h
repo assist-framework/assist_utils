@@ -4,7 +4,7 @@
 #include <assist/core/model/nodes/TaskNode.h>
 #include <assist/core/type/Quat.h>
 #include <assist/core/type/RigidTypes.h>
-#include <assist/core/model/TaskPolicy.h>
+#include <assist/core/model/tasks/TaskPolicy.h>
 #include <Eigen/Dense>
 
 namespace assist::utils {
@@ -14,32 +14,51 @@ public:
     core::DataLinkIn<std::vector<Vec3d>> d_mesh;
     core::DataLinkOut<Rigid3d> d_centroid;
 
-    CentroidCalculation()
-        : d_mesh(initLink(&d_mesh, "mesh", "Mesh 1"))
-        , d_centroid(initLink(&d_centroid, "centroid", "Centroid"))
+    class Task_CentroidCalculation : public core::LocalTask<core::TaskInput_OnModification, core::TaskInput_OnTaskValidation> {
+    public:
+        Task_CentroidCalculation(const core::BaseInitTask &init)
+            : LocalTaskType(init)
+        {
+            m_owner = dynamic_cast<CentroidCalculation*>(init.m_owner);
+        }
 
+        void on_modification(core::TaskEvent_Modification*) override {
+            Vec3d centroidP(0, 0, 0);
+            Rigid3d &m_centroid = m_owner->d_centroid.beginEdit();
+            const std::vector<Vec3d>& points = m_owner->d_mesh.getValue();
+
+            if(!points.empty()) {
+                for(const auto& p : points)
+                    centroidP += p;
+                centroidP /= points.size();
+            }
+
+            m_centroid.getCenter() = centroidP;
+            m_centroid.getOrientation() = Quat(0,0,0,1);
+            m_owner->d_centroid.endEdit();
+        }
+
+        void on_validation(core::TaskEvent_TaskValidation*) override {
+            on_modification(nullptr);
+        }
+
+    private:
+        CentroidCalculation* m_owner;
+    };
+
+    Task_CentroidCalculation m_task;
+
+    CentroidCalculation()
+        : d_mesh(initLink(&d_mesh, "mesh", "Input mesh points"))
+        , d_centroid(initLink(&d_centroid, "centroid", "Computed centroid as rigid transform"))
+        , m_task(_init("computeCentroid", "Compute centroid of a set of 3D points"))
     {
-        installTask("computeCentroid", std::bind(&CentroidCalculation::computeCentroid, this, std::placeholders::_1))
-            .addRequirements(core::TaskRequirement_Connected::create({&d_mesh, &d_centroid}))
-            .addInputs(core::TaskInput_OnModification::create({&d_mesh}))
-            .addInputs(core::TaskInput_OnTaskValidation::create());
+        m_task.addRequirements(core::TaskRequirement_Connected::create({&d_mesh, &d_centroid}));
+        m_task.addInputModification({&d_mesh});
     }
 
-    // Function to compute the centroids of the point clouds
-    void computeCentroid(core::TaskEvent*) {
-        Vec3d centroidP(0, 0, 0);
-        Rigid3d & m_centroid = d_centroid.beginEdit();
-        std::vector<Vec3d> points = d_mesh.getValue();
-
-        for (unsigned i = 0; i < points.size(); i++)
-            centroidP += points[i];
-
-        centroidP /= d_mesh.getValue().size();
-
-        m_centroid.getCenter() = centroidP;
-        m_centroid.getOrientation() = Quat(0,0,0,1);
-
-        d_centroid.endEdit();
+    static const char* description() {
+        return "Computes the centroid of a set of 3D points and returns it as a rigid transform.";
     }
 };
 

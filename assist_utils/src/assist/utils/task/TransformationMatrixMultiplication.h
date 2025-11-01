@@ -2,9 +2,8 @@
 
 #include <assist/core/model/Base.h>
 #include <assist/core/model/nodes/TaskNode.h>
-#include <assist/core/type/Quat.h>
 #include <assist/core/type/RigidTypes.h>
-#include <assist/core/model/TaskPolicy.h>
+#include <assist/core/model/tasks/TaskPolicy.h>
 #include <Eigen/Dense>
 
 namespace assist::utils {
@@ -15,90 +14,51 @@ public:
     core::DataLinkIn<Mat4x4d> d_transformationMatrix2;
     core::DataLinkOut<Mat4x4d> d_transformationMatrixOut;
 
+    class Task_TransformationMatrixMultiplication : public core::LocalTask<core::TaskInput_OnModification, core::TaskInput_OnTaskValidation> {
+    public:
+        Task_TransformationMatrixMultiplication(const core::BaseInitTask& init)
+        : LocalTaskType(init) {
+            m_owner = dynamic_cast<TransformationMatrixMultiplication*>(init.m_owner);
+        }
+
+        void on_modification(core::TaskEvent_Modification*) override {
+            Mat4x4d &ret = m_owner->d_transformationMatrixOut.beginEdit();
+            Mat4x4d mat1 = m_owner->d_transformationMatrix1.getValue();
+            Mat4x4d mat2 = m_owner->d_transformationMatrix2.getValue();
+
+            for (int i = 0; i < 4; ++i)
+                for (int j = 0; j < 4; ++j)
+                    ret[i][j] = 0.0;
+
+            for (int i = 0; i < 4; ++i)
+                for (int j = 0; j < 4; ++j)
+                    for (int k = 0; k < 4; ++k)
+                        ret[i][j] += mat1[i][k] * mat2[k][j];
+
+            m_owner->d_transformationMatrixOut.endEdit();
+        }
+
+        void on_validation(core::TaskEvent_TaskValidation* ev) override {
+            on_modification(nullptr);
+        }
+
+    private:
+        TransformationMatrixMultiplication* m_owner;
+    };
+
+    Task_TransformationMatrixMultiplication m_task;
+
     TransformationMatrixMultiplication()
-        : d_transformationMatrix1(initLink(&d_transformationMatrix1, "transformationMatrix1", "transformationMatrix 1"))
-        , d_transformationMatrix2(initLink(&d_transformationMatrix2, "transformationMatrix2", "transformationMatrix 2"))
-        , d_transformationMatrixOut(initLink(&d_transformationMatrixOut, "transformationMatrixOut", "Transformation Matrix Out"))
+    : d_transformationMatrix1(initLink(&d_transformationMatrix1, "transformationMatrix1", "First input transformation matrix"))
+    , d_transformationMatrix2(initLink(&d_transformationMatrix2, "transformationMatrix2", "Second input transformation matrix"))
+    , d_transformationMatrixOut(initLink(&d_transformationMatrixOut, "transformationMatrixOut", "Resulting transformation matrix after multiplication"))
+    , m_task(_init("Compute", "Multiply two 4x4 transformation matrices"))
     {
-        installTask("Compute", std::bind(&TransformationMatrixMultiplication::execute, this, std::placeholders::_1))
-            .addRequirements(core::TaskRequirement_Connected::create({&d_transformationMatrix1, &d_transformationMatrix2, &d_transformationMatrixOut}))
-            .addInputs(core::TaskInput_OnModification::create({&d_transformationMatrix1, &d_transformationMatrix2}))
-            .addInputs(core::TaskInput_OnTaskValidation::create());
+        m_task.addRequirements(core::TaskRequirement_Connected::create({&d_transformationMatrix1, &d_transformationMatrix2, &d_transformationMatrixOut}));
     }
 
-    void multiplyMat4x4d(const Mat4x4d& A, const Mat4x4d& B, Mat4x4d& result) {
-
-        for (int i = 0; i < 4; ++i) {
-            for (int j = 0; j < 4; ++j) {
-                result[i][j] = 0.0;
-            }
-        }
-
-        for (int i = 0; i < 4; ++i) {
-            for (int j = 0; j < 4; ++j) {
-                for (int k = 0; k < 4; ++k) {
-                    result[i][j] += A[i][k] * B[k][j];
-                }
-            }
-        }
-    }
-
-//    bool invertMat4x4d(const Mat4x4d& input, Mat4x4d& inverse) {
-//        Mat4x4d aug;
-//        // Create augmented matrix
-//        for (int i = 0; i < 4; ++i) {
-//            for (int j = 0; j < 4; ++j) {
-//                aug[i][j] = input[i][j];
-//                aug[i][j + 4] = (i == j) ? 1.0 : 0.0;
-//            }
-//        }
-
-//        // Perform Gaussian elimination
-//        for (int i = 0; i < 4; ++i) {
-//            // Find the pivot
-//            double pivot = aug[i][i];
-//            if (pivot == 0) {
-//                // Matrix is singular and cannot be inverted
-//                return false;
-//            }
-//            for (int j = 0; j < 8; ++j) {
-//                aug[i][j] /= pivot;
-//            }
-//            // Eliminate the column
-//            for (int k = 0; k < 4; ++k) {
-//                if (k != i) {
-//                    double factor = aug[k][i];
-//                    for (int j = 0; j < 8; ++j) {
-//                        aug[k][j] -= factor * aug[i][j];
-//                    }
-//                }
-//            }
-//        }
-
-//        // Extract the inverse matrix
-//        for (int i = 0; i < 4; ++i) {
-//            for (int j = 0; j < 4; ++j) {
-//                inverse[i][j] = aug[i][j + 4];
-//            }
-//        }
-
-//        return true;
-//    }
-
-    virtual void execute(core::TaskEvent*) {
-
-        Mat4x4d & ret = d_transformationMatrixOut.beginEdit();
-        Mat4x4d mat1 = d_transformationMatrix1.getValue();
-        Mat4x4d mat2 = d_transformationMatrix2.getValue();
-
-//        Mat4x4d inverse2;
-//        if (!invertMat4x4d(mat2, inverse2)) {
-//            std::cout << "Matrix 2 is singular and cannot be inverted." << std::endl;
-//        }
-//        else{
-            multiplyMat4x4d(mat1, mat2, ret);
-            d_transformationMatrixOut.endEdit();
-//        }
+    static const char* description() {
+        return "TransformationMatrixMultiplication: multiplies two 4x4 matrices and outputs the resulting matrix.";
     }
 };
 

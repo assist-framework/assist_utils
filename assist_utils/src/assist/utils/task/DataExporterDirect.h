@@ -3,201 +3,150 @@
 #include <assist/core/components/RTScheduler.h>
 #include <assist/core/model/Base.h>
 #include <assist/core/model/nodes/TaskNode.h>
-#include <assist/core/model/TaskPolicy.h>
-//#include <assist/assist_ml/exporter/MLBlockDataSave.h>
+#include <assist/core/model/tasks/TaskPolicy.h>
 #include <assist/core/type/vector.h>
 #include <assist/core/type/RigidTypes.h>
 #include <assist/core/type/FileName.h>
 
 #include <vector>
-#include <stdio.h>
-#include <boost/asio.hpp>
-#include <sys/socket.h>
 #include <fstream>
-#include <ctime>
-#include <chrono>
-#include <numeric>
-
-using std::begin, std::end;
+#include <iostream>
+#include <cmath>
 
 namespace assist::utils {
 
 class DataExporterDirect : public core::TaskNode {
 public:
 
-    SignalIn<TaskEvent_Any> d_scheduler;
     core::DataLinkIn<std::string> d_FilePath;
-    core::DataLinkIn<std::string> d_FilePathAngular;    
+    core::DataLinkIn<std::string> d_FilePathAngular;
     core::DataLinkIn<std::vector<Vec3d>> d_dataBlock1;
-    core::DataLinkIn<Vec3d>              d_dataBlock2;
-    core::DataLinkIn<bool>               d_startSaveValue;
-    core::DataLinkIn<bool>               d_endReached;
-    core::DataLinkIn<Vec3d>              d_tangeant;
+    core::DataLinkIn<Vec3d> d_dataBlock2;
+    core::DataLinkIn<bool> d_startSaveValue;
+    core::DataLinkIn<bool> d_endReached;
+    core::DataLinkIn<Vec3d> d_tangeant;
     core::DataLinkIn<std::vector<Rigid3d>> d_needle;
-    // core::DataLinkIn<std::vector<double>>  d_stress;
 
-    std::ofstream* outfile;
-    std::ofstream* outfileAngular;
+    std::ofstream* outfile = nullptr;
+    std::ofstream* outfileAngular = nullptr;
 
+    class Task_SaveData : public core::LocalTask<core::TaskInput_OnAnySignal, core::TaskInput_OnTaskValidation> {
+    public:
+        Task_SaveData(const core::BaseInitTask& init)
+            : LocalTaskType(init)
+        {
+            m_owner = dynamic_cast<DataExporterDirect*>(init.m_owner);
+        }
+
+        void on_signal() override {
+            save();
+        }
+
+        void on_validation(core::TaskEvent_TaskValidation*) override {
+            save();
+        }
+
+    private:
+        DataExporterDirect* m_owner;
+
+        void save() {
+            auto& owner = *m_owner;
+            owner.m_dataBlock1 = owner.d_dataBlock1.getValue();
+            owner.m_dataBlock2 = owner.d_dataBlock2.getValue();
+            owner.m_needle = owner.d_needle.getValue();
+
+            if(owner.m_initialized && owner.d_startSaveValue.getValue() && !owner.d_endReached.getValue()){
+                double error = (owner.m_dataBlock1[0] - owner.m_dataBlock2).norm();
+                owner.tipError.push_back(error);
+
+                Vec3d needleOri = (owner.m_needle.at(1).getCenter() - owner.m_needle.at(0).getCenter()).normalized();
+                double angle = acos(dot(needleOri, owner.d_tangeant.getValue()));
+                owner.angleError.push_back(angle);
+            }
+            else if(owner.m_initialized && owner.d_startSaveValue.getValue() && owner.d_endReached.getValue()) {
+                double error = (owner.m_dataBlock1[0] - owner.m_dataBlock2).norm();
+                if(!owner.m_flushed && error > owner.m_currentError){
+                    if(!owner.outfile->is_open()){
+                        owner.outfile->open(owner.d_FilePath.getValue(), std::ios_base::app | std::ios_base::ate);
+                    }
+                    if(!owner.outfileAngular->is_open()){
+                        owner.outfileAngular->open(owner.d_FilePathAngular.getValue(), std::ios_base::app | std::ios_base::ate);
+                    }
+
+                    (*owner.outfile) << owner.tipError << "\n";
+                    (*owner.outfileAngular) << owner.angleError << "\n";
+
+                    owner.m_flushed = true;
+                    owner.outfile->close();
+                    owner.outfileAngular->close();
+                } else {
+                    owner.m_currentError = error;
+                }
+            }
+        }
+    };
+
+    Task_SaveData m_task;
 
     DataExporterDirect()
-        : d_scheduler(initSignal(&d_scheduler,"scheduler","scheduler"))
-        , d_FilePath(initLink( &d_FilePath, "filePath", "File Path"))
-        , d_FilePathAngular(initLink( &d_FilePathAngular, "filePathAngle", "File Path"))        
-        , d_dataBlock1(initLink(&d_dataBlock1, "tipPos", "Block Data To Save"))
-        , d_dataBlock2(initLink(&d_dataBlock2, "ciblePos", "Block Data To Save"))
-        , d_startSaveValue(initLink(&d_startSaveValue, "saveValue", "Block Data To Save"))
-        , d_endReached(initLink(&d_endReached, "endReached", "endReached"))
-        , d_tangeant(initLink(&d_tangeant, "tangeant", "tangeant"))
-        , d_needle(initLink(&d_needle, "needle", "needle"))           
-        // , d_stress(initLink(&d_stress, "stress", "stress"))
-
-
+        : d_FilePath(initLink(&d_FilePath, "filePath", "Path for output file"))
+        , d_FilePathAngular(initLink(&d_FilePathAngular, "filePathAngle", "Path for angular output file"))
+        , d_dataBlock1(initLink(&d_dataBlock1, "tipPos", "3D positions of tip to save"))
+        , d_dataBlock2(initLink(&d_dataBlock2, "ciblePos", "Target position for comparison"))
+        , d_startSaveValue(initLink(&d_startSaveValue, "saveValue", "Enable saving data"))
+        , d_endReached(initLink(&d_endReached, "endReached", "Flag indicating end of recording"))
+        , d_tangeant(initLink(&d_tangeant, "tangeant", "Tangent vector for angle computation"))
+        , d_needle(initLink(&d_needle, "needle", "Needle rigid transforms"))
+        , m_task(_init("save", "Save data and angles to files"))
     {
-        installTask("save",std::bind(&DataExporterDirect::saveDataToFile,this,std::placeholders::_1))
-                .addRequirements(core::TaskRequirement_Connected::create({&d_FilePath, &d_FilePathAngular,
-                                                                          &d_dataBlock1,&d_dataBlock2,
-                                                                          &d_tangeant,&d_needle}))
-                .addInputs(core::TaskInput_OnSignal::create({&d_scheduler}))
-                .addInputs(core::TaskInput_OnTaskValidation::create());
-
-
+        m_task.addRequirements(core::TaskRequirement_Connected::create({
+            &d_FilePath, &d_FilePathAngular, &d_dataBlock1, &d_dataBlock2, &d_tangeant, &d_needle
+        }));
     }
 
     virtual void init() override {
         angle = 0;
         m_flushed = false;
         m_currentError = 999.99;
-        if (d_FilePath.isConnected() && d_FilePath.getValue().length() != 0){
+        m_initialized = false;
 
-            m_fileName.setPath(d_FilePath.getValue());
-
-            const std::string& filename = m_fileName.getFullPath();
-            std::cout<< "file Pos"<< filename << std::endl;
-            if (!filename.empty())
-            {
-                outfile = new std::ofstream(filename.c_str(),  std::ios_base::out | std::ios_base::app | std::ios_base::ate);
-
-                if( !outfile->is_open() )
-                {
-                    std::cout<< "Error creating file "<< m_fileName.getPath();
-                    delete outfile;
-                    outfile = NULL;
-                }
-                else{
-                    m_initialized = true;
-                }
+        if(d_FilePath.isConnected() && !d_FilePath.getValue().empty()){
+            outfile = new std::ofstream(d_FilePath.getValue(), std::ios_base::out | std::ios_base::app | std::ios_base::ate);
+            if(!outfile->is_open()){
+                std::cout << "Error creating file " << d_FilePath.getValue() << std::endl;
+                delete outfile;
+                outfile = nullptr;
+            } else {
+                m_initialized = true;
             }
         }
 
-        if (d_FilePathAngular.isConnected() && d_FilePathAngular.getValue().length() != 0){
-            m_fileNameAngular.setPath(d_FilePathAngular.getValue());
-            const std::string& filenameAngular = m_fileNameAngular.getFullPath();
-            std::cout<< "file Angular"<< filenameAngular << std::endl;
-            if (!filenameAngular.empty())
-            {
-                outfileAngular = new std::ofstream(filenameAngular.c_str(), std::ios_base::app | std::ios_base::ate);
-
-                if( !outfileAngular->is_open() )
-                {
-                    std::cout<< "Error creating file "<< m_fileNameAngular.getPath();
-                    delete outfileAngular;
-                    outfileAngular = NULL;
-                }
-                else{
-                    m_initialized = true;
-                }
+        if(d_FilePathAngular.isConnected() && !d_FilePathAngular.getValue().empty()){
+            outfileAngular = new std::ofstream(d_FilePathAngular.getValue(), std::ios_base::app | std::ios_base::ate);
+            if(!outfileAngular->is_open()){
+                std::cout << "Error creating file " << d_FilePathAngular.getValue() << std::endl;
+                delete outfileAngular;
+                outfileAngular = nullptr;
+            } else {
+                m_initialized = true;
             }
         }
-
-
-
-
     }
 
-    virtual void saveDataToFile(core::TaskEvent*){
-
-                m_dataBlock1 = d_dataBlock1.getValue();
-                m_dataBlock2 = d_dataBlock2.getValue();
-                m_needle     = d_needle.getValue();
-
-                std::map<std::string, std::vector<double>> outError;
-
-                //Just recording data
-                if(m_initialized && d_startSaveValue.getValue() && !d_endReached.getValue()){
-                    // std::cout << "Recording data" << std::endl;
-                    double error = (m_dataBlock1[0]-m_dataBlock2).norm();
-                    tipError.push_back(error);
-                    Vec3d needleOri = (m_needle.at(1).getCenter() - m_needle.at(0).getCenter()).normalized();
-                    double angle = acos(dot(needleOri,d_tangeant.getValue()));
-                    angleError.push_back(angle);
-
-
-
-                }
-                else{
-                    // Needle Tip reached, saving
-                    if (m_initialized && d_startSaveValue.getValue() && d_endReached.getValue()){
-//                        std::cout << "d_endReached:" << d_endReached.getValue() << std::endl;
-                        // std::vector<double> d = d_dQ.getValue();
-                        // dQ = Vec6d(d[0],d[1],d[2],d[3],d[4],d[5]);
-                        double error = (m_dataBlock1[0]-m_dataBlock2).norm();
-//                        bool small =  error < dQ.norm() ;
-//                        std::cout << "Flushed :" << m_flushed << std::endl;
-//                        std::cout << "error   :" << error << std::endl;
-                            if (!m_flushed && d_endReached.getValue() &&  error > m_currentError  )  {
-    //                        if (!m_flushed && error < dQ.norm() && error < 2.7) {
-//                            std::cout <<"Flush vectors to file" << std::endl;
-                            if(!outfile->is_open()){
-                                m_fileName = d_FilePath.getValue();
-                                const std::string& filename = m_fileName.getFullPath();
-                                outfile->open(filename.c_str(), std::ios_base::app | std::ios_base::ate);
-
-                            }
-
-                            if(!outfileAngular->is_open()){
-                                m_fileNameAngular = d_FilePathAngular.getValue();
-                                const std::string& filenameAngular = m_fileNameAngular.getFullPath();
-                                outfileAngular->open(filenameAngular.c_str(), std::ios_base::app | std::ios_base::ate);
-
-                            }
-
-                            (*outfile) << tipError << "\n";
-                            (*outfileAngular) << angleError << "\n";
-
-
-                            m_flushed = true;
-                            outfile->close();
-                            outfileAngular->close();
-
-                        }
-                            else{
-                                m_currentError = error;
-                            }
-                    }
-                    else
-                        return ;
-                }
+    static const char* description() {
+        return "Exports 3D tip positions, needle orientations, and errors to files when triggered by a scheduler signal.";
     }
 
 private:
-
-    std::vector<Vec3d>   m_dataBlock1;
-    Vec3d                m_dataBlock2;
+    std::vector<Vec3d> m_dataBlock1;
+    Vec3d m_dataBlock2;
     std::vector<Rigid3d> m_needle;
-    double               angle;
-    core::Filename       m_fileName;
-    core::Filename       m_fileNameAngular;
-
-    bool                 m_initialized = false;
-    std::vector<double>  tipError;
-    std::vector<double>  angleError;
-    Vec6d                dQ;
-    bool                 m_flushed = false;
-
-    std::vector<Vec4d>   m_OutError;
-
-    double               m_currentError;
+    double angle = 0;
+    bool m_initialized = false;
+    std::vector<double> tipError;
+    std::vector<double> angleError;
+    bool m_flushed = false;
+    double m_currentError = 0;
 };
 
 }

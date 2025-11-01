@@ -2,74 +2,83 @@
 
 #include <assist/core/model/nodes/TaskNode.h>
 #include <assist/core/model/Base.h>
-#include <assist/core/model/TaskPolicy.h>
+#include <assist/core/model/tasks/TaskPolicy.h>
 #include <assist/core/type/Vec.h>
 #include <assist/core/type/RigidTypes.h>
+#include <iostream>
 
-namespace assist::utils  {
+namespace assist::utils {
 
 class VectorToOrthonormalBasis : public core::TaskNode {
 public:
 
-     core::DataLinkIn <std::vector<Vec3d>> d_inPoints;
-     core::DataLinkOut<Rigid3d> d_outRigid;
-     core::DataLinkOut<std::vector<Vec3d>> d_debugPoints;
+    core::DataLinkIn<std::vector<Vec3d>> d_inPoints;
+    core::DataLinkOut<Rigid3d> d_outRigid;
+    core::DataLinkOut<std::vector<Vec3d>> d_debugPoints;
 
-     VectorToOrthonormalBasis()
-     : d_inPoints(initLink(&d_inPoints, "d_inPoints", "d_inPoints"))
-     , d_outRigid(initLink(&d_outRigid, "d_outRigid", "d_outRigid"))
-     , d_debugPoints(initLink(&d_debugPoints,"debugPoints","debugPoints for openGL rendering"))
-     {
-         installTask("ComputeBase", std::bind(&VectorToOrthonormalBasis::ComputeBase,this,std::placeholders::_1))
-         .addRequirements(core::TaskRequirement_Connected::create({&d_inPoints,&d_outRigid}))
-         .addInputs(core::TaskInput_OnModification::create({&d_inPoints}))
-         .addInputs(core::TaskInput_OnTaskValidation::create())
-         ;
-     }
+    class Task_ComputeBase : public core::LocalTask<core::TaskInput_OnModification, core::TaskInput_OnTaskValidation> {
+    public:
+        Task_ComputeBase(const core::BaseInitTask& init)
+        : LocalTaskType(init) {
+            m_owner = dynamic_cast<VectorToOrthonormalBasis*>(init.m_owner);
+        }
 
-     void ComputeBase(core::TaskEvent*){
+        void on_modification(core::TaskEvent_Modification*) override {
+            auto& inPoints = m_owner->d_inPoints.getValue();
+            if (inPoints.size() != 2)
+                return;
 
-         std::cout << "Compute Base" << std::endl;
+            Vec3d p1 = inPoints[0];
+            Vec3d p2 = inPoints[1];
 
-         if (!(d_inPoints.getValue().size() == 2))
-             return;
+            Vec3d X = p2 - p1;
+            X /= X.norm();
 
-         Vec3d p1 = d_inPoints.getValue().at(0);
-         Vec3d p2 = d_inPoints.getValue().at(1);
-         Vec3d X = p2 - p1;
-         X/=X.norm();
+            Vec3d Y{X.y(), -X.x(), 0};
+            Y /= Y.norm();
 
-         Vec3d Y{X.y(),-X.x(),0};
-         Y/=Y.norm();
+            Vec3d Z{-X.z()*Y.y(), X.z()*Y.x(), X.x()*Y.y() - X.y()*Y.x()};
+            Z /= Z.norm();
 
-         Vec3d Z{-X.z()*Y.y(), X.z()*Y.x(),X.x()*Y.y()-X.y()*Y.x()};
-         Z/=Z.norm();
+            Mat3x3 Rotation;
+            for (unsigned i = 0; i < 3; i++) {
+                Rotation[i][0] = X[i];
+                Rotation[i][1] = Y[i];
+                Rotation[i][2] = Z[i];
+            }
 
-         Mat3x3 Rotation;
-         for (unsigned i=0 ; i<3; i++){
-             Rotation[i][0] = X[i];
-             Rotation[i][1] = Y[i];
-             Rotation[i][2] = Z[i];
-         }
+            Quat q;
+            q.fromMatrix(Rotation);
 
-         std::cout << "Rotation Matrix: " << Rotation << std::endl;
+            Rigid3d outputRigid{p1, q};
+            m_owner->d_outRigid.setValue(outputRigid);
 
-         Quat q;
-         q.fromMatrix(Rotation);
-         std::cout << "Quaternion: " << q << std::endl;
+            if (m_owner->d_debugPoints.isConnected())
+                m_owner->d_debugPoints.setValue(std::vector{p1, p2});
+        }
 
-         Rigid3d outputRigid{p1,q};
-         d_outRigid.setValue(outputRigid);
-         std::cout << "Rigid3d: " << outputRigid << std::endl;
+        void on_validation(core::TaskEvent_TaskValidation* ev) override {
+            on_modification(nullptr);
+        }
 
+    private:
+        VectorToOrthonormalBasis* m_owner;
+    };
 
-         if(d_debugPoints.isConnected())
-             d_debugPoints.setValue(std::vector{p1,p2});
+    Task_ComputeBase m_task;
 
-     }
+    VectorToOrthonormalBasis()
+    : d_inPoints(initLink(&d_inPoints, "inPoints", "Input points to define the basis"))
+    , d_outRigid(initLink(&d_outRigid, "outRigid", "Output rigid transformation representing the orthonormal basis"))
+    , d_debugPoints(initLink(&d_debugPoints, "debugPoints", "Optional output for visualization of input points"))
+    , m_task(_init("ComputeBase", "Compute an orthonormal basis from two input points"))
+    {
+        m_task.addRequirements(core::TaskRequirement_Connected::create({&d_inPoints, &d_outRigid}));
+    }
 
-
-
+    static const char* description() {
+        return "VectorToOrthonormalBasis: computes an orthonormal basis from two 3D points and outputs a corresponding Rigid3d.";
+    }
 };
 
 }
