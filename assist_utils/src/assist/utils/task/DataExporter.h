@@ -36,11 +36,11 @@ public:
     std::ofstream* outfileStress = nullptr;
     std::ofstream* outfileMarkersDiff = nullptr;
 
-    class Task_SaveData : public core::LocalTask<core::TaskInput_OnAnySignal, core::TaskInput_OnTaskValidation> {
+    class Task_SaveData
+            : public core::LocalTask<DataExporter>
+            , public core::TaskInput<core::TaskInput_OnAnySignal, core::TaskInput_OnTaskValidation> {
     public:
-        Task_SaveData(const core::BaseInitTask& init) : LocalTaskType(init) {
-            m_owner = dynamic_cast<DataExporter*>(init.m_owner);
-        }
+        Task_SaveData(const core::BaseInitTask& init) : LocalTaskType(init) {}
 
         void on_signal() override {
             saveData();
@@ -51,8 +51,6 @@ public:
         }
 
     private:
-        DataExporter* m_owner;
-
         void saveData() {
             auto& owner = m_owner;
 

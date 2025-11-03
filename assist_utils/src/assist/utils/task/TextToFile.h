@@ -14,14 +14,13 @@ public:
 
     // Internal task class
     class Task_TextToFile
-        : public core::LocalTask<core::TaskInput_OnAnySignal, core::TaskInput_OnTaskValidation>
+        : public core::LocalTask<TextToFile>
+        , public core::TaskInput<core::TaskInput_OnAnySignal, core::TaskInput_OnTaskValidation>
     {
     public:
         Task_TextToFile(const core::BaseInitTask & init)
             : LocalTaskType(init)
-        {
-            m_owner = dynamic_cast<TextToFile *>(init.m_owner);
-        }
+        {}
 
         void on_signal() override {
             m_owner->d_textfile.beginEdit().setText(std::to_string(m_owner->d_in.getValue()));
@@ -33,9 +32,6 @@ public:
         void on_validation(core::TaskEvent_TaskValidation * ev) override {
             on_signal();
         }
-
-    private:
-        TextToFile* m_owner;
     };
 
     Task_TextToFile m_task;

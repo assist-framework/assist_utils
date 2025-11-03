@@ -27,14 +27,13 @@ public:
 
     // Internal task class
     class Task_TrajectoryGeneration
-        : public core::LocalTask<core::TaskInput_OnModification, core::TaskInput_OnTaskValidation>
+        : public core::LocalTask<TrajectoryGeneration>
+        , public core::TaskInput<core::TaskInput_OnModification, core::TaskInput_OnTaskValidation>
     {
     public:
         Task_TrajectoryGeneration(const core::BaseInitTask & init)
             : LocalTaskType(init)
-        {
-            m_owner = dynamic_cast<TrajectoryGeneration *>(init.m_owner);
-        }
+        {}
 
         void on_modification(core::TaskEvent_Modification *) override {
             m_owner->calculate();
@@ -43,9 +42,6 @@ public:
         void on_validation(core::TaskEvent_TaskValidation * ) override {
             on_modification(nullptr);
         }
-
-    private:
-        TrajectoryGeneration* m_owner;
     };
 
     Task_TrajectoryGeneration m_task;

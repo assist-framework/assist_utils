@@ -30,13 +30,13 @@ public:
     std::ofstream* outfile = nullptr;
     std::ofstream* outfileAngular = nullptr;
 
-    class Task_SaveData : public core::LocalTask<core::TaskInput_OnAnySignal, core::TaskInput_OnTaskValidation> {
+    class Task_SaveData
+            : public core::LocalTask<DataExporterDirect>
+            , public core::TaskInput<core::TaskInput_OnAnySignal, core::TaskInput_OnTaskValidation> {
     public:
         Task_SaveData(const core::BaseInitTask& init)
-            : LocalTaskType(init)
-        {
-            m_owner = dynamic_cast<DataExporterDirect*>(init.m_owner);
-        }
+        : LocalTaskType(init)
+        {}
 
         void on_signal() override {
             save();
@@ -47,8 +47,6 @@ public:
         }
 
     private:
-        DataExporterDirect* m_owner;
-
         void save() {
             auto& owner = *m_owner;
             owner.m_dataBlock1 = owner.d_dataBlock1.getValue();

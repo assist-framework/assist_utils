@@ -16,12 +16,12 @@ public:
     core::DataLinkOut<Rigid3d> d_outRigid;
     core::DataLinkOut<std::vector<Vec3d>> d_debugPoints;
 
-    class Task_ComputeBase : public core::LocalTask<core::TaskInput_OnModification, core::TaskInput_OnTaskValidation> {
+    class Task_ComputeBase
+            : public core::LocalTask<VectorToOrthonormalBasis>
+            , public core::TaskInput<core::TaskInput_OnModification, core::TaskInput_OnTaskValidation> {
     public:
         Task_ComputeBase(const core::BaseInitTask& init)
-        : LocalTaskType(init) {
-            m_owner = dynamic_cast<VectorToOrthonormalBasis*>(init.m_owner);
-        }
+        : LocalTaskType(init) {}
 
         void on_modification(core::TaskEvent_Modification*) override {
             auto& inPoints = m_owner->d_inPoints.getValue();
@@ -60,9 +60,6 @@ public:
         void on_validation(core::TaskEvent_TaskValidation* ev) override {
             on_modification(nullptr);
         }
-
-    private:
-        VectorToOrthonormalBasis* m_owner;
     };
 
     Task_ComputeBase m_task;

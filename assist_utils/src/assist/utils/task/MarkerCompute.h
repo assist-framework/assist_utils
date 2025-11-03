@@ -17,13 +17,11 @@ public:
     // =====================================================
     // Task: Compute markers by barycentric interpolation
     // =====================================================
-    class Task_CalculatePoint
-        : public core::LocalTask<core::TaskInput_OnModification, core::TaskInput_OnTaskValidation> {
+    class Task_CalculatePoint : public core::LocalTask<MarkerCompute>
+                              , public core::TaskInput<core::TaskInput_OnModification, core::TaskInput_OnTaskValidation> {
     public:
         Task_CalculatePoint(const core::BaseInitTask& init)
-            : LocalTaskType(init) {
-            m_owner = dynamic_cast<MarkerCompute*>(init.m_owner);
-        }
+        : LocalTaskType(init) {}
 
         void on_modification(core::TaskEvent_Modification*) override { execute(); }
         void on_validation(core::TaskEvent_TaskValidation*) override { execute(); }
@@ -45,8 +43,6 @@ public:
 
             m_owner->d_markerDirect.endEdit();
         }
-
-        MarkerCompute* m_owner = nullptr;
     };
 
     Task_CalculatePoint m_task_calculatePoint;
@@ -55,11 +51,11 @@ public:
     // Constructor
     // =====================================================
     MarkerCompute()
-        : d_markerInhale(initLink(&d_markerInhale, "markerInhale", "Marker positions at inhale"))
-        , d_markerExhale(initLink(&d_markerExhale, "markerExhale", "Marker positions at exhale"))
-        , d_baryCoordIn(initLink(&d_baryCoordIn, "baryCoordIn", "Barycentric coefficients"))
-        , d_markerDirect(initLink(&d_markerDirect, "markerDirect", "Interpolated marker positions"))
-        , m_task_calculatePoint(_init("CalculatePoint", "Compute interpolated marker positions using barycentric coordinates"))
+    : d_markerInhale(initLink(&d_markerInhale, "markerInhale", "Marker positions at inhale"))
+    , d_markerExhale(initLink(&d_markerExhale, "markerExhale", "Marker positions at exhale"))
+    , d_baryCoordIn(initLink(&d_baryCoordIn, "baryCoordIn", "Barycentric coefficients"))
+    , d_markerDirect(initLink(&d_markerDirect, "markerDirect", "Interpolated marker positions"))
+    , m_task_calculatePoint(_init("CalculatePoint", "Compute interpolated marker positions using barycentric coordinates"))
     {
         m_task_calculatePoint.addRequirements(core::TaskRequirement_Connected::create({
             &d_markerDirect, &d_markerInhale, &d_markerExhale, &d_baryCoordIn

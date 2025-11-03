@@ -21,12 +21,11 @@ public:
     // Internal Task Definition
     // -----------------------------------------------
     class Task_RigidDiff
-        : public core::LocalTask<core::TaskInput_OnModification, core::TaskInput_OnTaskValidation> {
+        : public core::LocalTask<RigidDiff>
+        , public core::TaskInput<core::TaskInput_OnModification, core::TaskInput_OnTaskValidation> {
     public:
         Task_RigidDiff(const core::BaseInitTask & init)
-        : LocalTaskType(init) {
-            m_owner = dynamic_cast<RigidDiff *>(init.m_owner);
-        }
+        : LocalTaskType(init) {}
 
         void on_modification(core::TaskEvent_Modification *) override {
             double angle_error = 0.0;
@@ -48,9 +47,6 @@ public:
         void on_validation(core::TaskEvent_TaskValidation *) override {
             on_modification(nullptr);
         }
-
-    private:
-        RigidDiff * m_owner = nullptr;
     };
 
     Task_RigidDiff m_task;

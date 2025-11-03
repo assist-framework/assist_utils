@@ -27,28 +27,27 @@ public:
                      public core::TaskInput<core::TaskInput_OnAnySignal> {
     public:
         Task_Add(const core::BaseInitTask& init)
-        : LocalTaskType(init) {}
+        : core::LocalTask<AddToVector<T>>(init) {}
 
         void on_signal() override {
-            auto& vec = owner()->d_outVec.beginEdit();
-            vec.push_back(owner()->d_inElem.getValue());
-            owner()->d_outVec.endEdit();
+            auto& vec = this->owner()->d_outVec.beginEdit();
+            vec.push_back(this->owner()->d_inElem.getValue());
+            this->owner()->d_outVec.endEdit();
         }
     };
 
     // =====================================================
     // Task: Clear vector
     // =====================================================
-    class Task_Clear : public core::LocalTask<core::TaskInput_OnAnySignal> {
+    class Task_Clear : public core::LocalTask<AddToVector<T>>
+                     , public core::TaskInput<core::TaskInput_OnAnySignal> {
     public:
         Task_Clear(const core::BaseInitTask& init)
-        : LocalTaskType(init) {
-            m_owner = dynamic_cast<AddToVector*>(init.m_owner);
-        }
+        : core::LocalTask<AddToVector<T>>(init) {}
 
         void on_signal() override {
-            m_owner->d_outVec.beginEdit().clear();
-            m_owner->d_outVec.endEdit();
+            this->owner()->d_outVec.beginEdit().clear();
+            this->owner()->d_outVec.endEdit();
         }
 
     private:
@@ -58,26 +57,23 @@ public:
     // =====================================================
     // Task: Clear and Add
     // =====================================================
-    class Task_ClearAndAdd : public core::LocalTask<core::TaskInput_OnAnySignal> {
+    class Task_ClearAndAdd
+            : public core::LocalTask<AddToVector<T>>
+            , public core::TaskInput<core::TaskInput_OnAnySignal> {
     public:
         Task_ClearAndAdd(const core::BaseInitTask& init)
-        : LocalTaskType(init) {
-            m_owner = dynamic_cast<AddToVector*>(init.m_owner);
-        }
+        : core::LocalTask<AddToVector<T>>(init) {}
 
         void on_signal() override {
             // Clear
-            m_owner->d_outVec.beginEdit().clear();
-            m_owner->d_outVec.endEdit();
+            this->owner()->d_outVec.beginEdit().clear();
+            this->owner()->d_outVec.endEdit();
 
             // Add
-            auto& vec = m_owner->d_outVec.beginEdit();
-            vec.push_back(m_owner->d_inElem.getValue());
-            m_owner->d_outVec.endEdit();
+            auto& vec = this->owner()->d_outVec.beginEdit();
+            vec.push_back(this->owner()->d_inElem.getValue());
+            this->owner()->d_outVec.endEdit();
         }
-
-    private:
-        AddToVector* m_owner = nullptr;
     };
 
     // Tasks instances

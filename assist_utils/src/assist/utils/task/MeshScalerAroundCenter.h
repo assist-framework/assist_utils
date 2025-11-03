@@ -16,13 +16,13 @@ public:
     core::DataLinkOut<std::vector<Vec3d>> d_MeshScaled;
     core::DataLinkIn<double> d_scale;
 
-    class Task_ScaleMesh : public core::LocalTask<core::TaskInput_OnModification, core::TaskInput_OnTaskValidation> {
+    class Task_ScaleMesh
+            : public core::LocalTask<MeshScalerAroundCenter>
+            , public core::TaskInput<core::TaskInput_OnModification, core::TaskInput_OnTaskValidation> {
     public:
         Task_ScaleMesh(const core::BaseInitTask& init)
             : LocalTaskType(init)
-        {
-            m_owner = dynamic_cast<MeshScalerAroundCenter*>(init.m_owner);
-        }
+        {}
 
         void on_modification(core::TaskEvent_Modification*) override {
             scaleMesh();
@@ -33,8 +33,6 @@ public:
         }
 
     private:
-        MeshScalerAroundCenter* m_owner;
-
         void scaleMesh() {
             auto& owner = *m_owner;
             std::vector<Vec3d>& meshScaled = owner.d_MeshScaled.beginEdit();

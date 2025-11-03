@@ -32,12 +32,11 @@ public:
     // Task: Compute liver differences
     // =====================================================
     class Task_Compute
-        : public core::LocalTask<core::TaskInput_OnModification, core::TaskInput_OnTaskValidation> {
+        : public core::LocalTask<MeshDifferencesLiver>
+        , public core::TaskInput<core::TaskInput_OnModification, core::TaskInput_OnTaskValidation> {
     public:
         Task_Compute(const core::BaseInitTask& init)
-            : LocalTaskType(init) {
-            m_owner = dynamic_cast<MeshDifferencesLiver*>(init.m_owner);
-        }
+        : LocalTaskType(init) {}
 
         void on_modification(core::TaskEvent_Modification*) override { execute(); }
         void on_validation(core::TaskEvent_TaskValidation*) override { execute(); }
@@ -95,8 +94,6 @@ public:
                 }
             }
         }
-
-        MeshDifferencesLiver* m_owner = nullptr;
     };
 
     Task_Compute m_task_compute;

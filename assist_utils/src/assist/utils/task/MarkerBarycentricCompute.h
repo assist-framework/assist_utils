@@ -15,13 +15,12 @@ public:
     core::DataLinkIn<std::vector<Vec3d>> d_markerExhale;
     core::DataLinkOut<std::vector<double>> d_baryCoord;
 
-    class Task_MarkerBarycentricCompute : public core::LocalTask<core::TaskInput_OnModification, core::TaskInput_OnTaskValidation> {
+    class Task_MarkerBarycentricCompute : public core::LocalTask<MarkerBarycentricCompute>,
+                                          public core::TaskInput<core::TaskInput_OnModification, core::TaskInput_OnTaskValidation> {
     public:
         Task_MarkerBarycentricCompute(const core::BaseInitTask &init)
-            : LocalTaskType(init)
-        {
-            m_owner = dynamic_cast<MarkerBarycentricCompute*>(init.m_owner);
-        }
+        : LocalTaskType(init)
+        {}
 
         void on_modification(core::TaskEvent_Modification*) override {
             int size = m_owner->d_marker.getValue().size();
@@ -41,9 +40,6 @@ public:
         void on_validation(core::TaskEvent_TaskValidation*) override {
             on_modification(nullptr);
         }
-
-    private:
-        MarkerBarycentricCompute* m_owner;
     };
 
     Task_MarkerBarycentricCompute m_task;

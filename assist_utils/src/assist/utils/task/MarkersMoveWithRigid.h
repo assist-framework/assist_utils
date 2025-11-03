@@ -21,13 +21,11 @@ public:
     // =====================================================
     // Task: Initialize relative positions
     // =====================================================
-    class Task_Initialize
-        : public core::LocalTask<core::TaskInput_OnModification, core::TaskInput_OnTaskValidation> {
+    class Task_Initialize : public core::LocalTask<MarkersMoveWithRigid>
+                          , public core::TaskInput<core::TaskInput_OnModification, core::TaskInput_OnTaskValidation> {
     public:
         Task_Initialize(const core::BaseInitTask& init)
-            : LocalTaskType(init) {
-            m_owner = dynamic_cast<MarkersMoveWithRigid*>(init.m_owner);
-        }
+        : LocalTaskType(init) {}
 
         void on_modification(core::TaskEvent_Modification*) override { execute(); }
         void on_validation(core::TaskEvent_TaskValidation*) override { execute(); }
@@ -49,20 +47,16 @@ public:
                 m_owner->m_init = true;
             }
         }
-
-        MarkersMoveWithRigid* m_owner = nullptr;
     };
 
     // =====================================================
     // Task: Move markers with current rigid pose
     // =====================================================
-    class Task_MoveMarkers
-        : public core::LocalTask<core::TaskInput_OnModification, core::TaskInput_OnTaskValidation> {
+    class Task_MoveMarkers : public core::LocalTask<MarkersMoveWithRigid>
+                           , public core::TaskInput<core::TaskInput_OnModification, core::TaskInput_OnTaskValidation> {
     public:
         Task_MoveMarkers(const core::BaseInitTask& init)
-            : LocalTaskType(init) {
-            m_owner = dynamic_cast<MarkersMoveWithRigid*>(init.m_owner);
-        }
+        : LocalTaskType(init) {}
 
         void on_modification(core::TaskEvent_Modification*) override { execute(); }
         void on_validation(core::TaskEvent_TaskValidation*) override { execute(); }
@@ -83,8 +77,6 @@ public:
                 m_owner->d_markersOut.endEdit();
             }
         }
-
-        MarkersMoveWithRigid* m_owner = nullptr;
     };
 
     // =====================================================

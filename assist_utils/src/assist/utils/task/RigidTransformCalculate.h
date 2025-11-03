@@ -18,14 +18,13 @@ public:
 
     // Internal task class
     class Task_RigidTransformCalculate
-        : public core::LocalTask<core::TaskInput_OnModification, core::TaskInput_OnTaskValidation>
+        : public core::LocalTask<RigidTransformCalculate>
+        , public core::TaskInput<core::TaskInput_OnModification, core::TaskInput_OnTaskValidation>
     {
     public:
         Task_RigidTransformCalculate(const core::BaseInitTask & init)
-            : LocalTaskType(init)
-        {
-            m_owner = dynamic_cast<RigidTransformCalculate *>(init.m_owner);
-        }
+        : LocalTaskType(init)
+        {}
 
         void on_modification(core::TaskEvent_Modification *) override {
             Rigid3d & m_out = m_owner->d_rigidOut.beginEdit();
@@ -42,9 +41,6 @@ public:
         void on_validation(core::TaskEvent_TaskValidation * ev) override {
             on_modification(nullptr);
         }
-
-    private:
-        RigidTransformCalculate* m_owner;
     };
 
     Task_RigidTransformCalculate m_task;

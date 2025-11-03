@@ -17,13 +17,11 @@ public:
     // =====================================================
     // Task: Get Marker Positions to Track
     // =====================================================
-    class Task_GetMarkerPosToTrack
-        : public core::LocalTask<core::TaskInput_OnModification, core::TaskInput_OnTaskValidation> {
+    class Task_GetMarkerPosToTrack : public core::LocalTask<MarkersPosRecord>
+                                   , public core::TaskInput<core::TaskInput_OnModification, core::TaskInput_OnTaskValidation> {
     public:
         Task_GetMarkerPosToTrack(const core::BaseInitTask& init)
-        : LocalTaskType(init) {
-            m_owner = dynamic_cast<MarkersPosRecord*>(init.m_owner);
-        }
+        : LocalTaskType(init) {}
 
         void on_modification(core::TaskEvent_Modification*) override { execute(); }
         void on_validation(core::TaskEvent_TaskValidation*) override { execute(); }
@@ -39,8 +37,6 @@ public:
                 m_owner->d_markersPosToTrack.endEdit();
             }
         }
-
-        MarkersPosRecord* m_owner = nullptr;
     };
 
     // =====================================================

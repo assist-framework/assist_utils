@@ -14,12 +14,12 @@ public:
     core::DataLinkIn<Mat4x4d> d_transformationMatrix2;
     core::DataLinkOut<Mat4x4d> d_transformationMatrixOut;
 
-    class Task_TransformationMatrixMultiplication : public core::LocalTask<core::TaskInput_OnModification, core::TaskInput_OnTaskValidation> {
+    class Task_TransformationMatrixMultiplication
+            : public core::LocalTask<TransformationMatrixMultiplication>
+            , public core::TaskInput<core::TaskInput_OnModification, core::TaskInput_OnTaskValidation> {
     public:
         Task_TransformationMatrixMultiplication(const core::BaseInitTask& init)
-        : LocalTaskType(init) {
-            m_owner = dynamic_cast<TransformationMatrixMultiplication*>(init.m_owner);
-        }
+        : LocalTaskType(init) {}
 
         void on_modification(core::TaskEvent_Modification*) override {
             Mat4x4d &ret = m_owner->d_transformationMatrixOut.beginEdit();
@@ -41,9 +41,6 @@ public:
         void on_validation(core::TaskEvent_TaskValidation* ev) override {
             on_modification(nullptr);
         }
-
-    private:
-        TransformationMatrixMultiplication* m_owner;
     };
 
     Task_TransformationMatrixMultiplication m_task;

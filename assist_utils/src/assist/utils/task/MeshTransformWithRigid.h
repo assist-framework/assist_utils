@@ -16,13 +16,11 @@ public:
     // =====================================================
     // Task: Apply rigid transform to mesh
     // =====================================================
-    class Task_Transform
-        : public core::LocalTask<core::TaskInput_OnModification, core::TaskInput_OnTaskValidation> {
+    class Task_Transform : public core::LocalTask<MeshTransformWithRigid>
+                         , public core::TaskInput<core::TaskInput_OnModification, core::TaskInput_OnTaskValidation> {
     public:
         Task_Transform(const core::BaseInitTask& init)
-            : LocalTaskType(init) {
-            m_owner = dynamic_cast<MeshTransformWithRigid*>(init.m_owner);
-        }
+        : LocalTaskType(init) {}
 
         void on_modification(core::TaskEvent_Modification*) override { execute(); }
         void on_validation(core::TaskEvent_TaskValidation*) override { execute(); }
@@ -50,8 +48,6 @@ public:
 
             m_owner->d_mesh2.endEdit();
         }
-
-        MeshTransformWithRigid* m_owner = nullptr;
     };
 
     // =====================================================

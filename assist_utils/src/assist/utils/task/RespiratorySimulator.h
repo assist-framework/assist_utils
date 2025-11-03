@@ -21,14 +21,13 @@ public:
 
     // Internal task class
     class Task_RespiratorySimulator
-        : public core::LocalTask<core::TaskInput_OnAnySignal, core::TaskInput_OnTaskValidation>
+        : public core::LocalTask<RespiratorySimulator>
+        , public core::TaskInput<core::TaskInput_OnAnySignal, core::TaskInput_OnTaskValidation>
     {
     public:
         Task_RespiratorySimulator(const core::BaseInitTask & init)
             : LocalTaskType(init)
-        {
-            m_owner = dynamic_cast<RespiratorySimulator *>(init.m_owner);
-        }
+        {}
 
         void on_signal() override {
             if (!m_owner->d_start.getValue()) return;
@@ -55,9 +54,6 @@ public:
         void on_validation(core::TaskEvent_TaskValidation * ev) override {
             on_signal();
         }
-
-    private:
-        RespiratorySimulator* m_owner;
     };
 
     Task_RespiratorySimulator m_task;

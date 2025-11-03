@@ -16,19 +16,17 @@ public:
     core::DataLinkOut<Vec3d> d_rotation;
     core::DataLinkOut<Mat4x4d> d_transformationMatrix;
 
-    class Task_Compute : public core::LocalTask<core::TaskInput_OnModification, core::TaskInput_OnTaskValidation> {
+    class Task_Compute
+            : public core::LocalTask<MeshTransformationCalculation>
+            , public core::TaskInput<core::TaskInput_OnModification, core::TaskInput_OnTaskValidation> {
     public:
         Task_Compute(const core::BaseInitTask& init)
-            : LocalTaskType(init) {
-            m_owner = dynamic_cast<MeshTransformationCalculation*>(init.m_owner);
-        }
+        : LocalTaskType(init) {}
 
         void on_modification(core::TaskEvent_Modification*) override { execute(); }
         void on_validation(core::TaskEvent_TaskValidation*) override { execute(); }
 
     private:
-        MeshTransformationCalculation* m_owner = nullptr;
-
         const double THRESHOLD = 1e-6;
         const int MAX_ITERATIONS = 100;
 

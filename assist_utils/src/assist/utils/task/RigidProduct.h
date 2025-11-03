@@ -18,14 +18,13 @@ public:
 
     // Internal task class
     class Task_RigidProduct
-        : public core::LocalTask<core::TaskInput_OnModification, core::TaskInput_OnTaskValidation>
+        : public core::LocalTask<RigidProduct>
+        , public core::TaskInput<core::TaskInput_OnModification, core::TaskInput_OnTaskValidation>
     {
     public:
         Task_RigidProduct(const core::BaseInitTask & init)
-            : LocalTaskType(init)
-        {
-            m_owner = dynamic_cast<RigidProduct *>(init.m_owner);
-        }
+        : LocalTaskType(init)
+        {}
 
         void on_modification(core::TaskEvent_Modification *) override {
             Rigid3d & q = m_owner->d_rigid_out.beginEdit();
@@ -52,9 +51,6 @@ public:
         void on_validation(core::TaskEvent_TaskValidation * ev) override {
             on_modification(nullptr);
         }
-
-    private:
-        RigidProduct* m_owner;
     };
 
     Task_RigidProduct m_task;

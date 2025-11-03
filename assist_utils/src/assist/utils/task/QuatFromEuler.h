@@ -15,15 +15,13 @@ public:
     core::DataLinkOut<Quat> d_quat;
 
     // Internal task class
-    class Task_QuatFromEuler
-        : public core::LocalTask<core::TaskInput_OnModification, core::TaskInput_OnTaskValidation>
+    class Task_QuatFromEuler : public core::LocalTask<QuatFromEuler>
+                             , public core::TaskInput<core::TaskInput_OnModification, core::TaskInput_OnTaskValidation>
     {
     public:
         Task_QuatFromEuler(const core::BaseInitTask & init)
-            : LocalTaskType(init)
-        {
-            m_owner = dynamic_cast<QuatFromEuler *>(init.m_owner);
-        }
+        : LocalTaskType(init)
+        {}
 
         void on_modification(core::TaskEvent_Modification *) override {
             Quat & q = m_owner->d_quat.beginEdit();
@@ -41,9 +39,6 @@ public:
         void on_validation(core::TaskEvent_TaskValidation * ) override {
             on_modification(nullptr);
         }
-
-    private:
-        QuatFromEuler* m_owner;
     };
 
     Task_QuatFromEuler m_task;

@@ -17,14 +17,13 @@ public:
 
     // Internal task class
     class Task_PosQuatFromRigid
-        : public core::LocalTask<core::TaskInput_OnModification, core::TaskInput_OnTaskValidation>
+        : public core::LocalTask<PosQuatFromRigid>
+        , public core::TaskInput<core::TaskInput_OnModification, core::TaskInput_OnTaskValidation>
     {
     public:
         Task_PosQuatFromRigid(const core::BaseInitTask & init)
             : LocalTaskType(init)
-        {
-            m_owner = dynamic_cast<PosQuatFromRigid *>(init.m_owner);
-        }
+        {}
 
         void on_modification(core::TaskEvent_Modification *) override {
             m_owner->d_position.setValue(m_owner->d_rigid.getValue().getCenter());
@@ -34,9 +33,6 @@ public:
         void on_validation(core::TaskEvent_TaskValidation * ev) override {
             on_modification(nullptr);
         }
-
-    private:
-        PosQuatFromRigid* m_owner;
     };
 
     Task_PosQuatFromRigid m_task;

@@ -21,13 +21,11 @@ public:
     // =====================================================
     // Task: Scale by Hausdorff distance
     // =====================================================
-    class Task_ScaleByHausdorffDistance
-        : public core::LocalTask<core::TaskInput_OnModification, core::TaskInput_OnTaskValidation> {
+    class Task_ScaleByHausdorffDistance : public core::LocalTask<MeshScaler>
+                                        , public core::TaskInput<core::TaskInput_OnModification, core::TaskInput_OnTaskValidation> {
     public:
         Task_ScaleByHausdorffDistance(const core::BaseInitTask& init)
-            : LocalTaskType(init) {
-            m_owner = dynamic_cast<MeshScaler*>(init.m_owner);
-        }
+        : LocalTaskType(init) {}
 
         void on_modification(core::TaskEvent_Modification*) override { execute(); }
         void on_validation(core::TaskEvent_TaskValidation*) override { execute(); }
@@ -44,20 +42,16 @@ public:
 
             m_owner->d_sourceMeshScaled.endEdit();
         }
-
-        MeshScaler* m_owner = nullptr;
     };
 
     // =====================================================
     // Task: Manual scale
     // =====================================================
-    class Task_ScaleManual
-        : public core::LocalTask<core::TaskInput_OnModification, core::TaskInput_OnTaskValidation> {
+    class Task_ScaleManual : public core::LocalTask<MeshScaler>
+                           , public core::TaskInput<core::TaskInput_OnModification, core::TaskInput_OnTaskValidation> {
     public:
         Task_ScaleManual(const core::BaseInitTask& init)
-            : LocalTaskType(init) {
-            m_owner = dynamic_cast<MeshScaler*>(init.m_owner);
-        }
+        : LocalTaskType(init) {}
 
         void on_modification(core::TaskEvent_Modification*) override { execute(); }
         void on_validation(core::TaskEvent_TaskValidation*) override { execute(); }
@@ -74,8 +68,6 @@ public:
 
             m_owner->d_sourceMeshScaled.endEdit();
         }
-
-        MeshScaler* m_owner = nullptr;
     };
 
     // =====================================================

@@ -15,14 +15,13 @@ public:
 
     // Internal task class
     class Task_TextFileToString
-        : public core::LocalTask<core::TaskInput_OnModification, core::TaskInput_OnTaskValidation>
+        : public core::LocalTask<TextFileToString>
+        , public core::TaskInput<core::TaskInput_OnModification, core::TaskInput_OnTaskValidation>
     {
     public:
         Task_TextFileToString(const core::BaseInitTask & init)
             : LocalTaskType(init)
-        {
-            m_owner = dynamic_cast<TextFileToString *>(init.m_owner);
-        }
+        {}
 
         void on_modification(core::TaskEvent_Modification *) override {
             m_owner->d_string.beginEdit() = m_owner->d_texfile.getValue().getText();
@@ -32,9 +31,6 @@ public:
         void on_validation(core::TaskEvent_TaskValidation * ev) override {
             on_modification(nullptr);
         }
-
-    private:
-        TextFileToString* m_owner;
     };
 
     Task_TextFileToString m_task;

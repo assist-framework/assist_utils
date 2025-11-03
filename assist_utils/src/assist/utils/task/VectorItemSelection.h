@@ -17,49 +17,43 @@ public:
     core::DataLinkOut<std::vector<T>> d_outElemVec;
 
     // --- Internal task for single element selection ---
-    class Task_SelectElem : public core::LocalTask<core::TaskInput_OnModification, core::TaskInput_OnTaskValidation> {
+    class Task_SelectElem
+            : public core::LocalTask<VectorItemSelection<T>>
+            , public core::TaskInput<core::TaskInput_OnModification, core::TaskInput_OnTaskValidation> {
     public:
         Task_SelectElem(const core::BaseInitTask& init)
-        : LocalTaskType(init) {
-            m_owner = dynamic_cast<VectorItemSelection<T>*>(init.m_owner);
-        }
+        : core::LocalTask<VectorItemSelection<T>>(init) {}
 
         void on_modification(core::TaskEvent_Modification* ) override {
-            if (m_owner->d_inVec.getValue().size() > m_owner->p_id.getValue()) {
-                m_owner->d_outElem.setValue(m_owner->d_inVec.getValue()[m_owner->p_id.getValue()]);
+            if (this->owner()->d_inVec.getValue().size() > this->owner()->p_id.getValue()) {
+                this->owner()->d_outElem.setValue(this->owner()->d_inVec.getValue()[this->owner()->p_id.getValue()]);
             }
         }
 
         void on_validation(core::TaskEvent_TaskValidation* ev) override {
             on_modification(nullptr);
         }
-
-    private:
-        VectorItemSelection<T>* m_owner;
     };
 
     // --- Internal task for vector selection ---
-    class Task_SelectVec : public core::LocalTask<core::TaskInput_OnModification, core::TaskInput_OnTaskValidation> {
+    class Task_SelectVec
+            : public core::LocalTask<VectorItemSelection<T>>
+            , public core::TaskInput<core::TaskInput_OnModification, core::TaskInput_OnTaskValidation> {
     public:
         Task_SelectVec(const core::BaseInitTask& init)
-        : LocalTaskType(init) {
-            m_owner = dynamic_cast<VectorItemSelection<T>*>(init.m_owner);
-        }
+        : core::LocalTask<VectorItemSelection<T>>(init) {}
 
         void on_modification(core::TaskEvent_Modification* ) override {
-            if (m_owner->d_inVec.getValue().size() > m_owner->p_id.getValue()) {
+            if (this->owner()->d_inVec.getValue().size() > this->owner()->p_id.getValue()) {
                 std::vector<T> outVec;
-                outVec.push_back(m_owner->d_inVec.getValue()[m_owner->p_id.getValue()]);
-                m_owner->d_outElemVec.setValue(outVec);
+                outVec.push_back(this->owner()->d_inVec.getValue()[this->owner()->p_id.getValue()]);
+                this->owner()->d_outElemVec.setValue(outVec);
             }
         }
 
         void on_validation(core::TaskEvent_TaskValidation* ev) override {
             on_modification(nullptr);
         }
-
-    private:
-        VectorItemSelection<T>* m_owner;
     };
 
     Task_SelectElem m_task_select;

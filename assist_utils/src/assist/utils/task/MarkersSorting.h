@@ -21,7 +21,8 @@ public:
     core::DataLinkIn<std::vector<Vec2i>> d_markersIn_ToSort;
     core::DataLinkOut<std::vector<Vec2i>> d_markersOut_Sorted;
 
-    class Task_SortMarkers : public core::LocalTask<core::TaskInput_OnModification, core::TaskInput_OnTaskValidation> {
+    class Task_SortMarkers : public core::LocalTask<MarkersSorting>
+                           , public core::TaskInput<core::TaskInput_OnModification, core::TaskInput_OnTaskValidation> {
     public:
         Task_SortMarkers(const core::BaseInitTask& init)
         : LocalTaskType(init) {
@@ -39,8 +40,6 @@ public:
         }
 
     private:
-        MarkersSorting* m_owner;
-
         std::vector<Vec2i> sortSecondByFirst(const std::vector<Vec2i>& vec1, const std::vector<Vec2i>& vec2) {
             std::vector<size_t> indices(vec1.size());
             std::iota(indices.begin(), indices.end(), 0);

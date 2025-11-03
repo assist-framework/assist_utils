@@ -14,13 +14,13 @@ public:
     core::DataLinkIn<std::vector<Vec3d>> d_mesh;
     core::DataLinkOut<Rigid3d> d_centroid;
 
-    class Task_CentroidCalculation : public core::LocalTask<core::TaskInput_OnModification, core::TaskInput_OnTaskValidation> {
+    class Task_CentroidCalculation
+            : public core::LocalTask<CentroidCalculation>
+            , public core::TaskInput<core::TaskInput_OnModification, core::TaskInput_OnTaskValidation> {
     public:
         Task_CentroidCalculation(const core::BaseInitTask &init)
-            : LocalTaskType(init)
-        {
-            m_owner = dynamic_cast<CentroidCalculation*>(init.m_owner);
-        }
+        : LocalTaskType(init)
+        {}
 
         void on_modification(core::TaskEvent_Modification*) override {
             Vec3d centroidP(0, 0, 0);
@@ -41,17 +41,14 @@ public:
         void on_validation(core::TaskEvent_TaskValidation*) override {
             on_modification(nullptr);
         }
-
-    private:
-        CentroidCalculation* m_owner;
     };
 
     Task_CentroidCalculation m_task;
 
     CentroidCalculation()
-        : d_mesh(initLink(&d_mesh, "mesh", "Input mesh points"))
-        , d_centroid(initLink(&d_centroid, "centroid", "Computed centroid as rigid transform"))
-        , m_task(_init("computeCentroid", "Compute centroid of a set of 3D points"))
+    : d_mesh(initLink(&d_mesh, "mesh", "Input mesh points"))
+    , d_centroid(initLink(&d_centroid, "centroid", "Computed centroid as rigid transform"))
+    , m_task(_init("computeCentroid", "Compute centroid of a set of 3D points"))
     {
         m_task.addRequirements(core::TaskRequirement_Connected::create({&d_mesh, &d_centroid}));
         m_task.addInputModification({&d_mesh});

@@ -20,12 +20,11 @@ public:
     // =====================================================
     // Task 1 : Compute average differences between two meshes
     // =====================================================
-    class Task_Compute : public core::LocalTask<core::TaskInput_OnModification, core::TaskInput_OnTaskValidation> {
+    class Task_Compute : public core::LocalTask<MeshDifferences>
+                       , public core::TaskInput<core::TaskInput_OnModification, core::TaskInput_OnTaskValidation> {
     public:
         Task_Compute(const core::BaseInitTask& init)
-        : LocalTaskType(init) {
-            m_owner = dynamic_cast<MeshDifferences*>(init.m_owner);
-        }
+        : LocalTaskType(init) {}
 
         void on_modification(core::TaskEvent_Modification*) override { execute(); }
         void on_validation(core::TaskEvent_TaskValidation*) override { execute(); }
@@ -49,19 +48,16 @@ public:
                     m_owner->d_vecSize.setValue(static_cast<unsigned>(size));
             }
         }
-
-        MeshDifferences* m_owner = nullptr;
     };
 
     // =====================================================
     // Task 2 : Compute distance between first vertex and target point
     // =====================================================
-    class Task_Compute2 : public core::LocalTask<core::TaskInput_OnModification, core::TaskInput_OnTaskValidation> {
+    class Task_Compute2 : public core::LocalTask<MeshDifferences>
+                        , public core::TaskInput<core::TaskInput_OnModification, core::TaskInput_OnTaskValidation> {
     public:
         Task_Compute2(const core::BaseInitTask& init)
-        : LocalTaskType(init) {
-            m_owner = dynamic_cast<MeshDifferences*>(init.m_owner);
-        }
+        : LocalTaskType(init) {}
 
         void on_modification(core::TaskEvent_Modification*) override { execute(); }
         void on_validation(core::TaskEvent_TaskValidation*) override { execute(); }
@@ -76,8 +72,6 @@ public:
                 m_owner->d_ErrorTipCible.setValue(diff);
             }
         }
-
-        MeshDifferences* m_owner = nullptr;
     };
 
     // =====================================================

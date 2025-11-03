@@ -17,14 +17,13 @@ public:
 
     // Internal task class
     class Task_RigidFromPosQuat
-        : public core::LocalTask<core::TaskInput_OnModification, core::TaskInput_OnTaskValidation>
+        : public core::LocalTask<RigidFromPosQuat>
+        , public core::TaskInput<core::TaskInput_OnModification, core::TaskInput_OnTaskValidation>
     {
     public:
         Task_RigidFromPosQuat(const core::BaseInitTask & init)
-            : LocalTaskType(init)
-        {
-            m_owner = dynamic_cast<RigidFromPosQuat *>(init.m_owner);
-        }
+        : LocalTaskType(init)
+        {}
 
         void on_modification(core::TaskEvent_Modification *) override {
             Rigid3dTypes & r = m_owner->d_rigid.beginEdit();
@@ -36,9 +35,6 @@ public:
         void on_validation(core::TaskEvent_TaskValidation * ev) override {
             on_modification(nullptr);
         }
-
-    private:
-        RigidFromPosQuat* m_owner;
     };
 
     Task_RigidFromPosQuat m_task;

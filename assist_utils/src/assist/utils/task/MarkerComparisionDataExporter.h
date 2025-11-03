@@ -31,18 +31,16 @@ public:
     std::ofstream* outfileMarkersProcess;
     std::ofstream* outfileMarkerErrors;
 
-    class Task_SaveData : public core::LocalTask<core::TaskInput_OnAnySignal, core::TaskInput_OnTaskValidation> {
+    class Task_SaveData
+            : public core::LocalTask<MarkerComparisionDataExporter>
+            , public core::TaskInput<core::TaskInput_OnAnySignal, core::TaskInput_OnTaskValidation> {
     public:
-        Task_SaveData(const core::BaseInitTask& init) : LocalTaskType(init) {
-            m_owner = dynamic_cast<MarkerComparisionDataExporter*>(init.m_owner);
-        }
+        Task_SaveData(const core::BaseInitTask& init) : LocalTaskType(init) {}
 
         void on_signal() override { saveData(); }
         void on_validation(core::TaskEvent_TaskValidation*) override { saveData(); }
 
     private:
-        MarkerComparisionDataExporter* m_owner;
-
         void saveData() {
             auto& owner = m_owner;
 

@@ -16,14 +16,13 @@ public:
 
     // Internal task class
     class Task_QuatProduct
-        : public core::LocalTask<core::TaskInput_OnModification, core::TaskInput_OnTaskValidation>
+        : public core::LocalTask<QuatProduct>
+        , public core::TaskInput<core::TaskInput_OnModification, core::TaskInput_OnTaskValidation>
     {
     public:
         Task_QuatProduct(const core::BaseInitTask & init)
-            : LocalTaskType(init)
-        {
-            m_owner = dynamic_cast<QuatProduct *>(init.m_owner);
-        }
+        : LocalTaskType(init)
+        {}
 
         void on_modification(core::TaskEvent_Modification *) override {
             Quat & q = m_owner->d_quat_out.beginEdit();
@@ -34,9 +33,6 @@ public:
         void on_validation(core::TaskEvent_TaskValidation * ev) override {
             on_modification(nullptr);
         }
-
-    private:
-        QuatProduct* m_owner;
     };
 
     Task_QuatProduct m_task;

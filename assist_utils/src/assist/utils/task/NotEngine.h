@@ -15,12 +15,11 @@ public:
     core::DataLinkIn<bool>  d_input;
     core::DataLinkOut<bool> d_output;
 
-    class Task_Not : public core::LocalTask<core::TaskInput_OnModification, core::TaskInput_OnTaskValidation> {
+    class Task_Not : public core::LocalTask<NotEngine>
+                   , public core::TaskInput<core::TaskInput_OnModification, core::TaskInput_OnTaskValidation> {
     public:
         Task_Not(const core::BaseInitTask & init)
-        : LocalTaskType(init) {
-            m_owner = dynamic_cast<NotEngine*>(init.m_owner);
-        }
+        : LocalTaskType(init) {}
 
         void on_modification(core::TaskEvent_Modification* ) override {
             bool val = m_owner->d_input.getValue();
@@ -30,9 +29,6 @@ public:
         void on_validation(core::TaskEvent_TaskValidation* ) override {
             on_modification(nullptr);
         }
-
-    private:
-        NotEngine* m_owner;
     };
 
     Task_Not m_task;
@@ -58,12 +54,11 @@ class InOutEngine : public core::TaskNode {
 public:
     core::DataLinkInOut<bool> d_inout;
 
-    class Task_Propagate : public core::LocalTask<core::TaskInput_OnModification, core::TaskInput_OnTaskValidation> {
+    class Task_Propagate : public core::LocalTask<InOutEngine>
+                         , public core::TaskInput<core::TaskInput_OnModification, core::TaskInput_OnTaskValidation> {
     public:
         Task_Propagate(const core::BaseInitTask & init)
-        : LocalTaskType(init) {
-            m_owner = dynamic_cast<InOutEngine*>(init.m_owner);
-        }
+        : LocalTaskType(init) {}
 
         void on_modification(core::TaskEvent_Modification* ) override {
             bool val = m_owner->d_inout.getValue();
@@ -73,16 +68,13 @@ public:
         void on_validation(core::TaskEvent_TaskValidation* ) override {
             on_modification(nullptr);
         }
-
-    private:
-        InOutEngine* m_owner;
     };
 
     Task_Propagate m_task;
 
     InOutEngine()
-        : d_inout(initLink(&d_inout, "inout", "InOut boolean value"))
-        , m_task(_init("PropagateTask", "Propagate boolean value"))
+    : d_inout(initLink(&d_inout, "inout", "InOut boolean value"))
+    , m_task(_init("PropagateTask", "Propagate boolean value"))
     {
         m_task.addRequirements(core::TaskRequirement_Connected::create({&d_inout}));
         m_task.addInputModification({&d_inout});
@@ -99,21 +91,17 @@ public:
 class PrintSignal : public core::TaskNode {
 public:
 
-    class Task_PrintSignal : public core::LocalTask<core::TaskInput_OnAnySignal> {
+    class Task_PrintSignal : public core::LocalTask<PrintSignal>
+                           , public core::TaskInput<core::TaskInput_OnAnySignal> {
     public:
         Task_PrintSignal(const core::BaseInitTask & init)
-        : LocalTaskType(init) {
-            m_owner = dynamic_cast<PrintSignal*>(init.m_owner);
-        }
+        : LocalTaskType(init) {}
 
         void on_signal() override {
             std::cout << "PRINT SIGNAL: "
                       << "signal triggered" // simplified
                       << std::endl;
         }
-
-    private:
-        PrintSignal* m_owner;
     };
 
     Task_PrintSignal m_task;
