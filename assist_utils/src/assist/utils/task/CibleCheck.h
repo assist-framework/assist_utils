@@ -19,33 +19,29 @@ public:
     // =====================================================
     // Task: Check if cible is within threshold of target
     // =====================================================
-    class Task_Check
-        : public core::LocalTask<core::TaskInput_OnModification, core::TaskInput_OnTaskValidation> {
+    class Task_Check : public core::LocalTask<CibleCheck>,
+                       public core::TaskInput<core::TaskInput_OnModification, core::TaskInput_OnTaskValidation> {
     public:
         Task_Check(const core::BaseInitTask& init)
-            : LocalTaskType(init) {
-            m_owner = dynamic_cast<CibleCheck*>(init.m_owner);
-        }
+        : LocalTaskType(init) {}
 
         void on_modification(core::TaskEvent_Modification*) override { execute(); }
         void on_validation(core::TaskEvent_TaskValidation*) override { execute(); }
 
     private:
         void execute() {
-            if (!m_owner->m_status) {
-                const auto& cible = m_owner->d_cible.getValue();
-                const auto& target = m_owner->d_target.getValue();
+            if (!owner()->m_status) {
+                const auto& cible = owner()->d_cible.getValue();
+                const auto& target = owner()->d_target.getValue();
                 double diff = (cible[0] - target).norm();
 
-                m_owner->m_status = (diff <= m_owner->d_threshold.getValue()) &&
-                                    m_owner->d_skinTrajDone.getValue();
+                owner()->m_status = (diff <= owner()->d_threshold.getValue()) &&
+                                    owner()->d_skinTrajDone.getValue();
 
-                m_owner->d_difference.setValue(diff);
-                m_owner->d_switch.setValue(m_owner->m_status);
+                owner()->d_difference.setValue(diff);
+                owner()->d_switch.setValue(owner()->m_status);
             }
         }
-
-        CibleCheck* m_owner = nullptr;
     };
 
     Task_Check m_task_check;

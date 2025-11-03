@@ -23,21 +23,17 @@ public:
     // =====================================================
     // Task: Add element
     // =====================================================
-    class Task_Add : public core::LocalTask<core::TaskInput_OnAnySignal> {
+    class Task_Add : public core::LocalTask<AddToVector<T>>,
+                     public core::TaskInput<core::TaskInput_OnAnySignal> {
     public:
         Task_Add(const core::BaseInitTask& init)
-        : LocalTaskType(init) {
-            m_owner = dynamic_cast<AddToVector*>(init.m_owner);
-        }
+        : LocalTaskType(init) {}
 
         void on_signal() override {
-            auto& vec = m_owner->d_outVec.beginEdit();
-            vec.push_back(m_owner->d_inElem.getValue());
-            m_owner->d_outVec.endEdit();
+            auto& vec = owner()->d_outVec.beginEdit();
+            vec.push_back(owner()->d_inElem.getValue());
+            owner()->d_outVec.endEdit();
         }
-
-    private:
-        AddToVector* m_owner = nullptr;
     };
 
     // =====================================================

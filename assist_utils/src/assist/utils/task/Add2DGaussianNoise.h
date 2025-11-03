@@ -18,32 +18,29 @@ public:
     core::Params<Vec2f> d_bias;
     core::Params<Vec2f> d_std;
 
-    class Task_AddNoise : public core::LocalTask<core::TaskInput_OnModification, core::TaskInput_OnTaskValidation> {
+    class Task_AddNoise : public core::LocalTask<Add2DGaussianNoise>,
+                          public core::TaskInput<core::TaskInput_OnModification, core::TaskInput_OnTaskValidation> {
     public:
         Task_AddNoise(const core::BaseInitTask& init)
-        : LocalTaskType(init) {
-            m_owner = dynamic_cast<Add2DGaussianNoise*>(init.m_owner);
-        }
+        : LocalTaskType(init) {}
 
         void on_modification(core::TaskEvent_Modification*) override {
-            auto& owner = m_owner;
+            m_distribution_x = std::normal_distribution<double>(owner()->d_bias.getValue()[0], owner()->d_std.getValue()[0]);
+            m_distribution_y = std::normal_distribution<double>(owner()->d_bias.getValue()[1], owner()->d_std.getValue()[1]);
 
-            m_distribution_x = std::normal_distribution<double>(owner->d_bias.getValue()[0], owner->d_std.getValue()[0]);
-            m_distribution_y = std::normal_distribution<double>(owner->d_bias.getValue()[1], owner->d_std.getValue()[1]);
-
-            if (owner->d_updateNoise.getValue() || owner->d_input.getValue().size() != m_noise.size()) {
-                m_noise.resize(owner->d_input.getValue().size());
+            if (owner()->d_updateNoise.getValue() || owner()->d_input.getValue().size() != m_noise.size()) {
+                m_noise.resize(owner()->d_input.getValue().size());
                 for (unsigned i = 0; i < m_noise.size(); ++i) {
                     m_noise[i] = Vec2i(std::round(m_distribution_x(m_generator)), std::round(m_distribution_y(m_generator)));
                 }
             }
 
-            auto& output = owner->d_output.beginEdit();
-            output.resize(owner->d_input.getValue().size());
+            auto& output = owner()->d_output.beginEdit();
+            output.resize(owner()->d_input.getValue().size());
             for (unsigned i = 0; i < output.size(); ++i) {
-                output[i] = m_noise[i] + owner->d_input.getValue()[i];
+                output[i] = m_noise[i] + owner()->d_input.getValue()[i];
             }
-            owner->d_output.endEdit();
+            owner()->d_output.endEdit();
         }
 
         void on_validation(core::TaskEvent_TaskValidation* ev) override {
@@ -51,7 +48,6 @@ public:
         }
 
     private:
-        Add2DGaussianNoise* m_owner;
         std::random_device m_generator;
         std::normal_distribution<double> m_distribution_x;
         std::normal_distribution<double> m_distribution_y;
