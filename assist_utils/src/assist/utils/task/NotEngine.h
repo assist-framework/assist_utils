@@ -13,6 +13,7 @@ namespace assist::utils {
 class NotEngine : public core::TaskNode {
 public:
     core::DataLinkIn<bool>  d_input;
+    core::DataLinkIn<bool>  d_test;
     core::DataLinkOut<bool> d_output;
 
     class Task_Not : public core::LocalTask<NotEngine>
@@ -36,10 +37,11 @@ public:
     NotEngine()
         : d_input(initLink(&d_input, "input", "Boolean input"))
         , d_output(initLink(&d_output, "output", "Inverted boolean output"))
+        , d_test(initLink(&d_test, "test", "Inverted boolean output"))
         , m_task(_init("NotTask", "Invert input boolean"))
     {
         m_task.addRequirements(core::TaskRequirement_Connected::create({&d_input,&d_output}));
-        m_task.addInputModification({&d_input});
+        m_task.addInputModification({&d_input,&d_test});
     }
 
     static const char * description() {
