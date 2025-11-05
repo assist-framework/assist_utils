@@ -16,6 +16,7 @@ public:
     // Internal task class
     class Task_TextFileToString
         : public core::LocalTask<TextFileToString>
+        , public core::TaskRequirement<core::TaskRequirement_Connected>
         , public core::TaskInput<core::TaskInput_OnModification, core::TaskInput_OnTaskValidation>
     {
     public:
@@ -40,7 +41,7 @@ public:
     , d_string(initDataOut(&d_string, "script", "Output string containing file text"))
     , m_task(_init("TextFileToString", "Convert a TextFile input to a string output"))
     {
-        m_task.addRequirements(core::TaskRequirement_Connected::create({&d_texfile}));
+        m_task.addRequirementsConnected({&d_texfile});
         m_task.addInputModification({&d_texfile});
     }
 

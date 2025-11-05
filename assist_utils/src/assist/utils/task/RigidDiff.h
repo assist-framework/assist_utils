@@ -22,6 +22,7 @@ public:
     // -----------------------------------------------
     class Task_RigidDiff
         : public core::LocalTask<RigidDiff>
+        , public core::TaskRequirement<core::TaskRequirement_Connected>
         , public core::TaskInput<core::TaskInput_OnModification, core::TaskInput_OnTaskValidation> {
     public:
         Task_RigidDiff(const core::BaseInitTask & init)
@@ -61,7 +62,7 @@ public:
     , d_angle_diff(initLink(&d_angle_diff, "angle_diff", "Angular difference in radians"))
     , m_task(_init("Compute", "Compute rigid transformation difference")) {
 
-        m_task.addRequirements(core::TaskRequirement_Connected::create({&d_rigid_in_A, &d_rigid_in_B, &d_pos_diff, &d_angle_diff}));
+        m_task.addRequirementsConnected({&d_rigid_in_A, &d_rigid_in_B, &d_pos_diff, &d_angle_diff});
 
         m_task.addInputModification({&d_rigid_in_A, &d_rigid_in_B});
     }

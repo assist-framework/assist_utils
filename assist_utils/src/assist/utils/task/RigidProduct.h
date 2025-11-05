@@ -19,6 +19,7 @@ public:
     // Internal task class
     class Task_RigidProduct
         : public core::LocalTask<RigidProduct>
+        , public core::TaskRequirement<core::TaskRequirement_Connected>
         , public core::TaskInput<core::TaskInput_OnModification, core::TaskInput_OnTaskValidation>
     {
     public:
@@ -63,7 +64,7 @@ public:
     , d_rigid_out(initLink(&d_rigid_out, "rigid_out", "Output rigid body after multiplication"))
     , m_task(_init("Compute", "Compute the product of two rigid bodies, optionally inverting inputs"))
     {
-        m_task.addRequirements(core::TaskRequirement_Connected::create({&d_rigid_in_A, &d_rigid_in_B, &d_rigid_out}));
+        m_task.addRequirementsConnected({&d_rigid_in_A, &d_rigid_in_B, &d_rigid_out});
         m_task.addInputModification({&d_rigid_in_A, &d_rigid_in_B});
     }
 

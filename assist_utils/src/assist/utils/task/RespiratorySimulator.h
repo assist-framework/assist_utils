@@ -22,6 +22,7 @@ public:
     // Internal task class
     class Task_RespiratorySimulator
         : public core::LocalTask<RespiratorySimulator>
+        , public core::TaskRequirement<core::TaskRequirement_Connected>
         , public core::TaskInput<core::TaskInput_OnAnySignal, core::TaskInput_OnTaskValidation>
     {
     public:
@@ -66,7 +67,7 @@ public:
     , d_start(initLink(&d_start, "start", "Enable or disable simulation"))
     , m_task(_init("Compute", "Simulate respiratory motion on marker positions"))
     {
-        m_task.addRequirements(core::TaskRequirement_Connected::create({&d_markers, &d_markersOut, &d_amplitude, &d_dx, &d_start}));
+        m_task.addRequirementsConnected({&d_markers, &d_markersOut, &d_amplitude, &d_dx, &d_start});
 
         // Triggered by any signal, formerly d_scheduler
     }

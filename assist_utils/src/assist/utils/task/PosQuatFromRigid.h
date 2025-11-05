@@ -18,6 +18,7 @@ public:
     // Internal task class
     class Task_PosQuatFromRigid
         : public core::LocalTask<PosQuatFromRigid>
+        , public core::TaskRequirement<core::TaskRequirement_Connected>
         , public core::TaskInput<core::TaskInput_OnModification, core::TaskInput_OnTaskValidation>
     {
     public:
@@ -44,7 +45,7 @@ public:
     , m_task(_init("Compute", "Compute position and quaternion from rigid input"))
     {
         // Task requirements
-        m_task.addRequirements(core::TaskRequirement_Connected::create({&d_rigid, &d_position, &d_quat}));
+        m_task.addRequirementsConnected({&d_rigid, &d_position, &d_quat});
 
         // Inputs for triggering the task
         m_task.addInputModification({&d_rigid});

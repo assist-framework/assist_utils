@@ -19,6 +19,7 @@ public:
     core::Params<Vec2f> d_std;
 
     class Task_AddNoise : public core::LocalTask<Add2DGaussianNoise>,
+                          public core::TaskRequirement<core::TaskRequirement_Connected>,
                           public core::TaskInput<core::TaskInput_OnModification, core::TaskInput_OnTaskValidation> {
     public:
         Task_AddNoise(const core::BaseInitTask& init)
@@ -64,7 +65,7 @@ public:
     , d_std(initParams(&d_std, Vec2f(1,1), "std", "Standard deviation of Gaussian noise in x and y"))
     , m_task(_init("Compute", "Add Gaussian noise to 2D points"))
     {
-        m_task.addRequirements(core::TaskRequirement_Connected::create({&d_input,&d_output}));
+        m_task.addRequirementsConnected({&d_input,&d_output});
     }
 
     static const char* description() {

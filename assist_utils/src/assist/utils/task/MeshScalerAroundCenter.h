@@ -18,6 +18,7 @@ public:
 
     class Task_ScaleMesh
             : public core::LocalTask<MeshScalerAroundCenter>
+            , public core::TaskRequirement<core::TaskRequirement_Connected>
             , public core::TaskInput<core::TaskInput_OnModification, core::TaskInput_OnTaskValidation> {
     public:
         Task_ScaleMesh(const core::BaseInitTask& init)
@@ -62,7 +63,7 @@ public:
         , d_scale(initLink(&d_scale, "scale", "Scaling factor"))
         , m_task(_init("Scale", "Scale mesh around its bounding box center"))
     {
-        m_task.addRequirements(core::TaskRequirement_Connected::create({&d_sourceMesh, &d_MeshToScale, &d_MeshScaled, &d_scale}));
+        m_task.addRequirementsConnected({&d_sourceMesh, &d_MeshToScale, &d_MeshScaled, &d_scale});
         m_task.addInputModification({&d_sourceMesh, &d_MeshToScale});
     }
 

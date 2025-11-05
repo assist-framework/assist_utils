@@ -18,6 +18,7 @@ public:
 
     class Task_ComputeBase
             : public core::LocalTask<VectorToOrthonormalBasis>
+            , public core::TaskRequirement<core::TaskRequirement_Connected>
             , public core::TaskInput<core::TaskInput_OnModification, core::TaskInput_OnTaskValidation> {
     public:
         Task_ComputeBase(const core::BaseInitTask& init)
@@ -70,7 +71,7 @@ public:
     , d_debugPoints(initLink(&d_debugPoints, "debugPoints", "Optional output for visualization of input points"))
     , m_task(_init("ComputeBase", "Compute an orthonormal basis from two input points"))
     {
-        m_task.addRequirements(core::TaskRequirement_Connected::create({&d_inPoints, &d_outRigid}));
+        m_task.addRequirementsConnected({&d_inPoints, &d_outRigid});
     }
 
     static const char* description() {

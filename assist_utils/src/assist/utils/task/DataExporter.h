@@ -38,6 +38,7 @@ public:
 
     class Task_SaveData
             : public core::LocalTask<DataExporter>
+            , public core::TaskRequirement<>
             , public core::TaskInput<core::TaskInput_OnAnySignal, core::TaskInput_OnTaskValidation> {
     public:
         Task_SaveData(const core::BaseInitTask& init) : LocalTaskType(init) {}

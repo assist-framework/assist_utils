@@ -18,6 +18,7 @@ public:
 
     class Task_Compute
             : public core::LocalTask<MeshTransformationCalculation>
+            , public core::TaskRequirement<core::TaskRequirement_Connected>
             , public core::TaskInput<core::TaskInput_OnModification, core::TaskInput_OnTaskValidation> {
     public:
         Task_Compute(const core::BaseInitTask& init)
@@ -152,9 +153,9 @@ public:
         , d_rotation(initLink(&d_rotation, "rotation", "Computed rotation"))
         , d_transformationMatrix(initLink(&d_transformationMatrix, "transformationMatrix", "Computed 4x4 transformation"))
     {
-        m_task_compute.addRequirements(core::TaskRequirement_Connected::create({
+        m_task_compute.addRequirementsConnected({
             &d_mesh1, &d_mesh2, &d_translation, &d_rotation, &d_transformationMatrix
-        }));
+        });
         m_task_compute.addInputModification({ &d_mesh1, &d_mesh2 });
     }
 };

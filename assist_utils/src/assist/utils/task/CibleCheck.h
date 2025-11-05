@@ -20,6 +20,7 @@ public:
     // Task: Check if cible is within threshold of target
     // =====================================================
     class Task_Check : public core::LocalTask<CibleCheck>,
+                       public core::TaskRequirement<core::TaskRequirement_Connected>,
                        public core::TaskInput<core::TaskInput_OnModification, core::TaskInput_OnTaskValidation> {
     public:
         Task_Check(const core::BaseInitTask& init)
@@ -58,9 +59,7 @@ public:
         , d_switch(initLink(&d_switch, "switch", "True if within threshold"))
         , m_task_check(_init("Check", "Check if first cible point is within threshold of target"))
     {
-        m_task_check.addRequirements(core::TaskRequirement_Connected::create({
-            &d_cible, &d_target, &d_difference, &d_switch, &d_threshold, &d_skinTrajDone
-        }));
+        m_task_check.addRequirementsConnected({&d_cible, &d_target, &d_difference, &d_switch, &d_threshold, &d_skinTrajDone});
         m_task_check.addInputModification({ &d_cible, &d_target });
     }
 

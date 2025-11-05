@@ -16,6 +16,7 @@ public:
 
     class Task_CentroidCalculation
             : public core::LocalTask<CentroidCalculation>
+            , public core::TaskRequirement<core::TaskRequirement_Connected>
             , public core::TaskInput<core::TaskInput_OnModification, core::TaskInput_OnTaskValidation> {
     public:
         Task_CentroidCalculation(const core::BaseInitTask &init)
@@ -50,7 +51,7 @@ public:
     , d_centroid(initLink(&d_centroid, "centroid", "Computed centroid as rigid transform"))
     , m_task(_init("computeCentroid", "Compute centroid of a set of 3D points"))
     {
-        m_task.addRequirements(core::TaskRequirement_Connected::create({&d_mesh, &d_centroid}));
+        m_task.addRequirementsConnected({&d_mesh, &d_centroid});
         m_task.addInputModification({&d_mesh});
     }
 

@@ -16,6 +16,7 @@ public:
 
     // Internal task class
     class Task_QuatFromEuler : public core::LocalTask<QuatFromEuler>
+                             , public core::TaskRequirement<core::TaskRequirement_Connected>
                              , public core::TaskInput<core::TaskInput_OnModification, core::TaskInput_OnTaskValidation>
     {
     public:
@@ -49,7 +50,7 @@ public:
     , m_task(_init("Compute", "Compute quaternion from input Euler angles"))
     {
         // Task requirements
-        m_task.addRequirements(core::TaskRequirement_Connected::create({&d_euler, &d_quat}));
+        m_task.addRequirementsConnected({&d_euler, &d_quat});
 
         // Inputs that trigger the task
         m_task.addInputModification({&d_euler});

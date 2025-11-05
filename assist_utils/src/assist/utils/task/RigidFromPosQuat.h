@@ -18,6 +18,7 @@ public:
     // Internal task class
     class Task_RigidFromPosQuat
         : public core::LocalTask<RigidFromPosQuat>
+        , public core::TaskRequirement<core::TaskRequirement_Connected>
         , public core::TaskInput<core::TaskInput_OnModification, core::TaskInput_OnTaskValidation>
     {
     public:
@@ -45,7 +46,7 @@ public:
     , d_rigid(initLink(&d_rigid, "rigid", "Output rigid body composed from position and quaternion"))
     , m_task(_init("Compute", "Create a Rigid3d from position and quaternion inputs"))
     {
-        m_task.addRequirements(core::TaskRequirement_Connected::create({&d_position, &d_quat, &d_rigid}));
+        m_task.addRequirementsConnected({&d_position, &d_quat, &d_rigid});
         m_task.addInputModification({&d_position, &d_quat});
     }
 

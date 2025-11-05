@@ -24,6 +24,7 @@ public:
     // Task: Add element
     // =====================================================
     class Task_Add : public core::LocalTask<AddToVector<T>>,
+                     public core::TaskRequirement<core::TaskRequirement_Connected>,
                      public core::TaskInput<core::TaskInput_OnAnySignal> {
     public:
         Task_Add(const core::BaseInitTask& init)
@@ -40,6 +41,7 @@ public:
     // Task: Clear vector
     // =====================================================
     class Task_Clear : public core::LocalTask<AddToVector<T>>
+                     , public core::TaskRequirement<core::TaskRequirement_Connected>
                      , public core::TaskInput<core::TaskInput_OnAnySignal> {
     public:
         Task_Clear(const core::BaseInitTask& init)
@@ -59,6 +61,7 @@ public:
     // =====================================================
     class Task_ClearAndAdd
             : public core::LocalTask<AddToVector<T>>
+            , public core::TaskRequirement<core::TaskRequirement_Connected>
             , public core::TaskInput<core::TaskInput_OnAnySignal> {
     public:
         Task_ClearAndAdd(const core::BaseInitTask& init)
@@ -91,17 +94,9 @@ public:
     , m_task_clear(_init("clear", "Clear all elements from the output vector"))
     , m_task_clear_and_add(_init("clear_and_add", "Clear output vector then add input element")) {
 
-        m_task_add.addRequirements(core::TaskRequirement_Connected::create({
-            &d_outVec, &d_inElem
-        }));
-
-        m_task_clear.addRequirements(core::TaskRequirement_Connected::create({
-            &d_outVec
-        }));
-
-        m_task_clear_and_add.addRequirements(core::TaskRequirement_Connected::create({
-            &d_outVec, &d_inElem
-        }));
+        m_task_add.addRequirementsConnected({&d_outVec, &d_inElem});
+        m_task_clear.addRequirementsConnected({&d_outVec});
+        m_task_clear_and_add.addRequirementsConnected({&d_outVec, &d_inElem});
     }
 
     // =====================================================

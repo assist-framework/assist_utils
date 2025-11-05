@@ -19,6 +19,7 @@ public:
     // Internal task class
     class Task_RigidTransformCalculate
         : public core::LocalTask<RigidTransformCalculate>
+        , public core::TaskRequirement<core::TaskRequirement_Connected>
         , public core::TaskInput<core::TaskInput_OnModification, core::TaskInput_OnTaskValidation>
     {
     public:
@@ -51,7 +52,7 @@ public:
     , d_rigidOut(initLink(&d_rigidOut, "rigidOut", "Output rigid body representing the transform from rigid1 to rigid2"))
     , m_task(_init("Compute", "Compute the relative transform between two rigid bodies"))
     {
-        m_task.addRequirements(core::TaskRequirement_Connected::create({&d_rigid1, &d_rigid2, &d_rigidOut}));
+        m_task.addRequirementsConnected({&d_rigid1, &d_rigid2, &d_rigidOut});
         m_task.addInputModification({&d_rigid1, &d_rigid2});
     }
 

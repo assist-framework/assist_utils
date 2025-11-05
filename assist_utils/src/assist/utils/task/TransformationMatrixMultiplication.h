@@ -16,6 +16,7 @@ public:
 
     class Task_TransformationMatrixMultiplication
             : public core::LocalTask<TransformationMatrixMultiplication>
+            , public core::TaskRequirement<core::TaskRequirement_Connected>
             , public core::TaskInput<core::TaskInput_OnModification, core::TaskInput_OnTaskValidation> {
     public:
         Task_TransformationMatrixMultiplication(const core::BaseInitTask& init)
@@ -51,7 +52,7 @@ public:
     , d_transformationMatrixOut(initLink(&d_transformationMatrixOut, "transformationMatrixOut", "Resulting transformation matrix after multiplication"))
     , m_task(_init("Compute", "Multiply two 4x4 transformation matrices"))
     {
-        m_task.addRequirements(core::TaskRequirement_Connected::create({&d_transformationMatrix1, &d_transformationMatrix2, &d_transformationMatrixOut}));
+        m_task.addRequirementsConnected({&d_transformationMatrix1, &d_transformationMatrix2, &d_transformationMatrixOut});
     }
 
     static const char* description() {

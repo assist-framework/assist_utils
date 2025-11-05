@@ -33,6 +33,7 @@ public:
     // =====================================================
     class Task_Compute
         : public core::LocalTask<MeshDifferencesLiver>
+        , public core::TaskRequirement<core::TaskRequirement_Connected>
         , public core::TaskInput<core::TaskInput_OnModification, core::TaskInput_OnTaskValidation> {
     public:
         Task_Compute(const core::BaseInitTask& init)
@@ -113,11 +114,11 @@ public:
     , d_FilePath(initLink(&d_FilePath, "filePath", "Path to output file"))
     , m_task_compute(_init("Compute", "Compute liver and surface differences"))
     {
-        m_task_compute.addRequirements(core::TaskRequirement_Connected::create({
+        m_task_compute.addRequirementsConnected({
             &d_Surface_1, &d_Surface_2, &d_averageSurfaceDifferences,
             &d_Liver_1, &d_Liver_2, &d_averageVolumeDifferences,
             &d_FilePath, &d_MaxInspiration, &d_MaxExpiration
-        }));
+        });
 
         m_task_compute.addInputModification({ &d_Surface_1, &d_Surface_2, &d_Liver_1, &d_Liver_2 });
     }

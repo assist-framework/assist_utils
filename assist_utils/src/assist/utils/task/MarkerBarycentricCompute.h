@@ -16,6 +16,7 @@ public:
     core::DataLinkOut<std::vector<double>> d_baryCoord;
 
     class Task_MarkerBarycentricCompute : public core::LocalTask<MarkerBarycentricCompute>,
+                                          public core::TaskRequirement<core::TaskRequirement_Connected>,
                                           public core::TaskInput<core::TaskInput_OnModification, core::TaskInput_OnTaskValidation> {
     public:
         Task_MarkerBarycentricCompute(const core::BaseInitTask &init)
@@ -51,7 +52,7 @@ public:
         , d_baryCoord(initLink(&d_baryCoord, "baryCoord", "Computed barycentric coordinates"))
         , m_task(_init("Compute", "Compute barycentric coordinates of markers"))
     {
-        m_task.addRequirements(core::TaskRequirement_Connected::create({&d_marker, &d_markerInhale, &d_markerExhale, &d_baryCoord}));
+        m_task.addRequirementsConnected({&d_marker, &d_markerInhale, &d_markerExhale, &d_baryCoord});
         m_task.addInputModification({&d_marker});
     }
 

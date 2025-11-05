@@ -22,6 +22,7 @@ public:
     core::DataLinkOut<std::vector<Vec2i>> d_markersOut_Sorted;
 
     class Task_SortMarkers : public core::LocalTask<MarkersSorting>
+                           , public core::TaskRequirement<core::TaskRequirement_Connected>
                            , public core::TaskInput<core::TaskInput_OnModification, core::TaskInput_OnTaskValidation> {
     public:
         Task_SortMarkers(const core::BaseInitTask& init)
@@ -62,7 +63,7 @@ public:
     , d_markersOut_Sorted(initLink(&d_markersOut_Sorted, "markersOut_Sorted", "Sorted output markers"))
     , m_task(_init("Sort", "Sort markers based on the index vector"))
     {
-        m_task.addRequirements(core::TaskRequirement_Connected::create({&d_markersIn_Index, &d_markersIn_ToSort, &d_markersOut_Sorted}));
+        m_task.addRequirementsConnected({&d_markersIn_Index, &d_markersIn_ToSort, &d_markersOut_Sorted});
     }
 
     static const char* description() {

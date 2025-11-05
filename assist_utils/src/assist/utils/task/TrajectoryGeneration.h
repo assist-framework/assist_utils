@@ -28,6 +28,7 @@ public:
     // Internal task class
     class Task_TrajectoryGeneration
         : public core::LocalTask<TrajectoryGeneration>
+        , public core::TaskRequirement<core::TaskRequirement_Connected>
         , public core::TaskInput<core::TaskInput_OnModification, core::TaskInput_OnTaskValidation>
     {
     public:
@@ -56,10 +57,10 @@ public:
     , d_tumorsPoints(initLink(&d_tumorsPoints, "tumorsPoints", "Generated tumor points"))
     , m_task(_init("Compute", "Generate tumor points along a cone trajectory"))
     {
-        m_task.addRequirements(core::TaskRequirement_Connected::create({
+        m_task.addRequirementsConnected({
             &d_SkinStart, &d_LiverStart, &d_tumorCount,
             &d_distance, &d_tumorsPoints, &d_angle, &d_tumorListFile
-        }));
+        });
 
         m_task.addInputModification({&d_SkinStart, &d_LiverStart, &d_distance, &d_angle, &d_tumorCount});
     }

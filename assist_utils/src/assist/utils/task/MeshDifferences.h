@@ -21,6 +21,7 @@ public:
     // Task 1 : Compute average differences between two meshes
     // =====================================================
     class Task_Compute : public core::LocalTask<MeshDifferences>
+                       , public core::TaskRequirement<core::TaskRequirement_Connected>
                        , public core::TaskInput<core::TaskInput_OnModification, core::TaskInput_OnTaskValidation> {
     public:
         Task_Compute(const core::BaseInitTask& init)
@@ -54,6 +55,7 @@ public:
     // Task 2 : Compute distance between first vertex and target point
     // =====================================================
     class Task_Compute2 : public core::LocalTask<MeshDifferences>
+                        , public core::TaskRequirement<core::TaskRequirement_Connected>
                         , public core::TaskInput<core::TaskInput_OnModification, core::TaskInput_OnTaskValidation> {
     public:
         Task_Compute2(const core::BaseInitTask& init)
@@ -93,10 +95,10 @@ public:
     , m_task_compute(_init("Compute", "Compute average positional differences between two meshes"))
     , m_task_compute2(_init("Compute2", "Compute distance between first vertex of mesh and target point"))
     {
-        m_task_compute.addRequirements(core::TaskRequirement_Connected::create({&d_mesh1, &d_mesh2, &d_averageDifferences}));
+        m_task_compute.addRequirementsConnected({&d_mesh1, &d_mesh2, &d_averageDifferences});
         m_task_compute.addInputModification({&d_mesh1, &d_mesh2});
 
-        m_task_compute2.addRequirements(core::TaskRequirement_Connected::create({&d_mesh1, &d_cible, &d_ErrorTipCible}));
+        m_task_compute2.addRequirementsConnected({&d_mesh1, &d_cible, &d_ErrorTipCible});
         m_task_compute2.addInputModification({ &d_mesh1, &d_cible });
     }
 

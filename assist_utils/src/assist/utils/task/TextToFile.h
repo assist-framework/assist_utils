@@ -15,6 +15,7 @@ public:
     // Internal task class
     class Task_TextToFile
         : public core::LocalTask<TextToFile>
+        , public core::TaskRequirement<core::TaskRequirement_Connected>
         , public core::TaskInput<core::TaskInput_OnAnySignal, core::TaskInput_OnTaskValidation>
     {
     public:
@@ -41,7 +42,7 @@ public:
     , d_in(initLink(&d_in, "script", "Input numeric value to convert to text"))
     , m_task(_init("TextToFile", "Convert a numeric input to a TextFile output upon receiving any signal"))
     {
-        m_task.addRequirements(core::TaskRequirement_Connected::create({&d_textfile, &d_in}));
+        m_task.addRequirementsConnected({&d_textfile, &d_in});
         // Triggered by any signal, formerly d_signal
     }
 

@@ -17,6 +17,7 @@ public:
     // Internal task class
     class Task_QuatProduct
         : public core::LocalTask<QuatProduct>
+        , public core::TaskRequirement<core::TaskRequirement_Connected>
         , public core::TaskInput<core::TaskInput_OnModification, core::TaskInput_OnTaskValidation>
     {
     public:
@@ -43,7 +44,7 @@ public:
     , d_quat_out(initLink(&d_quat_out, "quat_out", "Output quaternion product"))
     , m_task(_init("Compute", "Compute the quaternion product of two input quaternions"))
     {
-        m_task.addRequirements(core::TaskRequirement_Connected::create({&d_quat_in_A, &d_quat_in_B, &d_quat_out}));
+        m_task.addRequirementsConnected({&d_quat_in_A, &d_quat_in_B, &d_quat_out});
         m_task.addInputModification({&d_quat_in_A, &d_quat_in_B});
     }
 

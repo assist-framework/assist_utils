@@ -22,6 +22,7 @@ public:
     // Task: Initialize relative positions
     // =====================================================
     class Task_Initialize : public core::LocalTask<MarkersMoveWithRigid>
+                          , public core::TaskRequirement<core::TaskRequirement_Connected>
                           , public core::TaskInput<core::TaskInput_OnModification, core::TaskInput_OnTaskValidation> {
     public:
         Task_Initialize(const core::BaseInitTask& init)
@@ -53,6 +54,7 @@ public:
     // Task: Move markers with current rigid pose
     // =====================================================
     class Task_MoveMarkers : public core::LocalTask<MarkersMoveWithRigid>
+                           , public core::TaskRequirement<core::TaskRequirement_Connected>
                            , public core::TaskInput<core::TaskInput_OnModification, core::TaskInput_OnTaskValidation> {
     public:
         Task_MoveMarkers(const core::BaseInitTask& init)
@@ -97,14 +99,10 @@ public:
         , m_task_initialize(_init("Initialize", "Compute relative positions for markers"))
         , m_task_move(_init("MoveMarkers", "Update marker positions with current rigid pose"))
     {
-        m_task_initialize.addRequirements(core::TaskRequirement_Connected::create({
-            &d_markersIn, &d_RobotEEFInit, &d_init
-        }));
+        m_task_initialize.addRequirementsConnected({&d_markersIn, &d_RobotEEFInit, &d_init});
         m_task_initialize.addInputModification({ &d_init });
 
-        m_task_move.addRequirements(core::TaskRequirement_Connected::create({
-            &d_markersIn, &d_RobotEEF, &d_markersOut
-        }));
+        m_task_move.addRequirementsConnected({&d_markersIn, &d_RobotEEF, &d_markersOut});
         m_task_move.addInputModification({ &d_RobotEEF });
     }
 

@@ -17,6 +17,7 @@ public:
     core::DataLinkOut<bool> d_output;
 
     class Task_Not : public core::LocalTask<NotEngine>
+                   , public core::TaskRequirement<core::TaskRequirement_Connected>
                    , public core::TaskInput<core::TaskInput_OnModification, core::TaskInput_OnTaskValidation> {
     public:
         Task_Not(const core::BaseInitTask & init)
@@ -40,7 +41,7 @@ public:
         , d_test(initLink(&d_test, "test", "Inverted boolean output"))
         , m_task(_init("NotTask", "Invert input boolean"))
     {
-        m_task.addRequirements(core::TaskRequirement_Connected::create({&d_input,&d_output}));
+        m_task.addRequirementsConnected({&d_input,&d_output});
         m_task.addInputModification({&d_input,&d_test});
     }
 
@@ -57,6 +58,7 @@ public:
     core::DataLinkInOut<bool> d_inout;
 
     class Task_Propagate : public core::LocalTask<InOutEngine>
+                         , public core::TaskRequirement<core::TaskRequirement_Connected>
                          , public core::TaskInput<core::TaskInput_OnModification, core::TaskInput_OnTaskValidation> {
     public:
         Task_Propagate(const core::BaseInitTask & init)
@@ -78,7 +80,7 @@ public:
     : d_inout(initLink(&d_inout, "inout", "InOut boolean value"))
     , m_task(_init("PropagateTask", "Propagate boolean value"))
     {
-        m_task.addRequirements(core::TaskRequirement_Connected::create({&d_inout}));
+        m_task.addRequirementsConnected({&d_inout});
         m_task.addInputModification({&d_inout});
     }
 
@@ -94,6 +96,7 @@ class PrintSignal : public core::TaskNode {
 public:
 
     class Task_PrintSignal : public core::LocalTask<PrintSignal>
+                           , public core::TaskRequirement<>
                            , public core::TaskInput<core::TaskInput_OnAnySignal> {
     public:
         Task_PrintSignal(const core::BaseInitTask & init)

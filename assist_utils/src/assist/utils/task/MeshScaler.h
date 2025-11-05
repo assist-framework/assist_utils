@@ -22,6 +22,7 @@ public:
     // Task: Scale by Hausdorff distance
     // =====================================================
     class Task_ScaleByHausdorffDistance : public core::LocalTask<MeshScaler>
+                                        , public core::TaskRequirement<core::TaskRequirement_Connected>
                                         , public core::TaskInput<core::TaskInput_OnModification, core::TaskInput_OnTaskValidation> {
     public:
         Task_ScaleByHausdorffDistance(const core::BaseInitTask& init)
@@ -48,6 +49,7 @@ public:
     // Task: Manual scale
     // =====================================================
     class Task_ScaleManual : public core::LocalTask<MeshScaler>
+                           , public core::TaskRequirement<core::TaskRequirement_Connected>
                            , public core::TaskInput<core::TaskInput_OnModification, core::TaskInput_OnTaskValidation> {
     public:
         Task_ScaleManual(const core::BaseInitTask& init)
@@ -90,15 +92,11 @@ public:
         , m_task_manual(_init("ScaleManual", "Apply manual scaling factor to source mesh"))
     {
         // Hausdorff scaling task
-        m_task_hausdorff.addRequirements(core::TaskRequirement_Connected::create({
-            &d_sourceMesh, &d_sourceMeshScaled, &d_targetMesh, &d_distance
-        }));
+        m_task_hausdorff.addRequirementsConnected({&d_sourceMesh, &d_sourceMeshScaled, &d_targetMesh, &d_distance});
         m_task_hausdorff.addInputModification({ &d_distance });
 
         // Manual scaling task
-        m_task_manual.addRequirements(core::TaskRequirement_Connected::create({
-            &d_sourceMesh, &d_sourceMeshScaled
-        }));
+        m_task_manual.addRequirementsConnected({&d_sourceMesh, &d_sourceMeshScaled});
         m_task_manual.addInputModification({ &d_sourceMesh });
     }
 

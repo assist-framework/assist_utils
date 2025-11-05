@@ -18,6 +18,7 @@ public:
     // Task: Get Marker Positions to Track
     // =====================================================
     class Task_GetMarkerPosToTrack : public core::LocalTask<MarkersPosRecord>
+                                   , public core::TaskRequirement<core::TaskRequirement_Connected>
                                    , public core::TaskInput<core::TaskInput_OnModification, core::TaskInput_OnTaskValidation> {
     public:
         Task_GetMarkerPosToTrack(const core::BaseInitTask& init)
@@ -53,10 +54,7 @@ public:
     , d_markersPosToTrack(initLink(&d_markersPosToTrack, "markersPosToTrack", "Positions to track"))
     , m_task_getMarkerPosToTrack(_init("getMarkerPosToTrack", "Copy confirmed marker positions to tracking vector"))
     {
-        m_task_getMarkerPosToTrack.addRequirements(core::TaskRequirement_Connected::create({
-            &d_confirmMarkerPos, &d_currentMarkersPos, &d_markersPosToTrack
-        }));
-
+        m_task_getMarkerPosToTrack.addRequirementsConnected({&d_confirmMarkerPos, &d_currentMarkersPos, &d_markersPosToTrack});
         m_task_getMarkerPosToTrack.addInputModification({ &d_confirmMarkerPos });
     }
 

@@ -17,6 +17,7 @@ public:
     // Task: Apply rigid transform to mesh
     // =====================================================
     class Task_Transform : public core::LocalTask<MeshTransformWithRigid>
+                         , public core::TaskRequirement<core::TaskRequirement_Connected>
                          , public core::TaskInput<core::TaskInput_OnModification, core::TaskInput_OnTaskValidation> {
     public:
         Task_Transform(const core::BaseInitTask& init)
@@ -64,9 +65,7 @@ public:
         , d_mesh2(initLink(&d_mesh2, "meshOut", "Transformed output mesh"))
         , m_task_transform(_init("Transform", "Apply rigid transformation to input mesh"))
     {
-        m_task_transform.addRequirements(core::TaskRequirement_Connected::create({
-            &d_mesh1, &d_rigid, &d_mesh2
-        }));
+        m_task_transform.addRequirementsConnected({&d_mesh1, &d_rigid, &d_mesh2});
         m_task_transform.addInputModification({ &d_mesh1, &d_rigid });
     }
 

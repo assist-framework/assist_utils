@@ -18,6 +18,7 @@ public:
     // Task: Compute markers by barycentric interpolation
     // =====================================================
     class Task_CalculatePoint : public core::LocalTask<MarkerCompute>
+                              , public core::TaskRequirement<core::TaskRequirement_Connected>
                               , public core::TaskInput<core::TaskInput_OnModification, core::TaskInput_OnTaskValidation> {
     public:
         Task_CalculatePoint(const core::BaseInitTask& init)
@@ -57,9 +58,7 @@ public:
     , d_markerDirect(initLink(&d_markerDirect, "markerDirect", "Interpolated marker positions"))
     , m_task_calculatePoint(_init("CalculatePoint", "Compute interpolated marker positions using barycentric coordinates"))
     {
-        m_task_calculatePoint.addRequirements(core::TaskRequirement_Connected::create({
-            &d_markerDirect, &d_markerInhale, &d_markerExhale, &d_baryCoordIn
-        }));
+        m_task_calculatePoint.addRequirementsConnected({&d_markerDirect, &d_markerInhale, &d_markerExhale, &d_baryCoordIn});
         m_task_calculatePoint.addInputModification({ &d_baryCoordIn });
     }
 

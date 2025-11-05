@@ -32,6 +32,7 @@ public:
 
     class Task_SaveData
             : public core::LocalTask<DataExporterDirect>
+            , public core::TaskRequirement<core::TaskRequirement_Connected>
             , public core::TaskInput<core::TaskInput_OnAnySignal, core::TaskInput_OnTaskValidation> {
     public:
         Task_SaveData(const core::BaseInitTask& init)
@@ -97,9 +98,9 @@ public:
         , d_needle(initLink(&d_needle, "needle", "Needle rigid transforms"))
         , m_task(_init("save", "Save data and angles to files"))
     {
-        m_task.addRequirements(core::TaskRequirement_Connected::create({
+        m_task.addRequirementsConnected({
             &d_FilePath, &d_FilePathAngular, &d_dataBlock1, &d_dataBlock2, &d_tangeant, &d_needle
-        }));
+        });
     }
 
     virtual void init() override {

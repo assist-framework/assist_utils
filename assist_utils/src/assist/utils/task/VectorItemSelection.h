@@ -19,6 +19,7 @@ public:
     // --- Internal task for single element selection ---
     class Task_SelectElem
             : public core::LocalTask<VectorItemSelection<T>>
+            , public core::TaskRequirement<core::TaskRequirement_Connected>
             , public core::TaskInput<core::TaskInput_OnModification, core::TaskInput_OnTaskValidation> {
     public:
         Task_SelectElem(const core::BaseInitTask& init)
@@ -38,6 +39,7 @@ public:
     // --- Internal task for vector selection ---
     class Task_SelectVec
             : public core::LocalTask<VectorItemSelection<T>>
+            , public core::TaskRequirement<core::TaskRequirement_Connected>
             , public core::TaskInput<core::TaskInput_OnModification, core::TaskInput_OnTaskValidation> {
     public:
         Task_SelectVec(const core::BaseInitTask& init)
@@ -68,8 +70,8 @@ public:
     , m_task_selectVec(_init("selectVec", "Select a single element as a vector from input vector"))
     {
         // Connect requirements
-        m_task_select.addRequirements(core::TaskRequirement_Connected::create({&d_inVec,&d_outElem}));
-        m_task_selectVec.addRequirements(core::TaskRequirement_Connected::create({&d_inVec,&d_outElemVec}));
+        m_task_select.addRequirementsConnected({&d_inVec,&d_outElem});
+        m_task_selectVec.addRequirementsConnected({&d_inVec,&d_outElemVec});
     }
 
     static const char* description() {
