@@ -4,7 +4,7 @@
 #include <assist/core/model/nodes/TaskNode.h>
 #include <assist/core/type/Quat.h>
 #include <assist/core/type/RigidTypes.h>
-#include <assist/core/model/tasks/TaskPolicy.h>
+#include <assist/core/model/tasks/TaskRequirements.h>
 #include <limits>
 
 namespace assist::utils {

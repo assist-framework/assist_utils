@@ -1,7 +1,7 @@
 #pragma once
 #include <assist/core/model/Base.h>
 #include <assist/core/model/nodes/TaskNode.h>
-#include <assist/core/model/tasks/TaskPolicy.h>
+#include <assist/core/model/tasks/TaskRequirements.h>
 #include <assist/core/helper/Scheduler.h>
 #include <iostream>
 

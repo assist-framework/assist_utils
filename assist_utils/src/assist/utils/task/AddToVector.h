@@ -7,7 +7,7 @@
 #include <assist/core/model/nodes/DataNode.h>
 #include <assist/core/model/nodes/TaskNode.h>
 #include <assist/core/model/tasks/TaskEvent.h>
-#include <assist/core/model/tasks/TaskPolicy.h>
+#include <assist/core/model/tasks/TaskRequirements.h>
 #include <assist/core/factory/ClassEntry.h>
 
 #include <assist/core/components/RTScheduler.h>
