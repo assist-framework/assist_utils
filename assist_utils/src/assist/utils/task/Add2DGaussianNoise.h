@@ -25,7 +25,7 @@ public:
         Task_AddNoise(const core::BaseInitTask& init)
         : LocalTaskType(init) {}
 
-        void on_modification(core::TaskEvent_Modification*) override {
+        void on_modification() override {
             m_distribution_x = std::normal_distribution<double>(owner()->d_bias.getValue()[0], owner()->d_std.getValue()[0]);
             m_distribution_y = std::normal_distribution<double>(owner()->d_bias.getValue()[1], owner()->d_std.getValue()[1]);
 
@@ -44,8 +44,8 @@ public:
             owner()->d_output.endEdit();
         }
 
-        void on_validation(core::TaskEvent_TaskValidation* ev) override {
-            on_modification(nullptr);
+        void on_validation() override {
+            on_modification();
         }
 
     private:
