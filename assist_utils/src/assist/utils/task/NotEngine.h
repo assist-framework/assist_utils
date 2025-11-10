@@ -77,7 +77,7 @@ public:
     Task_Propagate m_task;
 
     InOutEngine()
-    : d_inout(initLink(&d_inout, "inout", "InOut boolean value"))
+    : d_inout(_init("inout", "InOut boolean value"))
     , m_task(_init("PropagateTask", "Propagate boolean value"))
     {
         m_task.addRequirementsConnected({&d_inout});
