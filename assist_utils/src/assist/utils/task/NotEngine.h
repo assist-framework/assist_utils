@@ -1,4 +1,5 @@
 #pragma once
+#include "assist/core/model/links/DataLinks.h"
 #include <assist/core/model/Base.h>
 #include <assist/core/model/nodes/TaskNode.h>
 #include <assist/core/model/tasks/TaskRequirements.h>
@@ -56,6 +57,7 @@ public:
 class InOutEngine : public core::TaskNode {
 public:
     core::DataLinkInOut<bool> d_inout;
+    core::DataListInput<bool> d_list;
 
     class Task_Propagate : public core::LocalTask<InOutEngine>
                          , public core::TaskRequirement<core::TaskRequirement_Connected>
@@ -77,7 +79,8 @@ public:
     Task_Propagate m_task;
 
     InOutEngine()
-    : d_inout(_init("inout", "InOut boolean value"))
+    : d_inout(initLink(&d_inout, "inout", "InOut boolean value"))
+    , d_list(initLink(&d_list, "list","a list"))
     , m_task(_init("PropagateTask", "Propagate boolean value"))
     {
         m_task.addRequirementsConnected({&d_inout});
