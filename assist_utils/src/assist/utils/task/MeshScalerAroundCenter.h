@@ -67,7 +67,7 @@ public:
         m_task.addInputModification({&d_sourceMesh, &d_MeshToScale});
     }
 
-    static const char* description() {
+    const char * getHelp() const override {
         return "Scales a mesh around the center of a source mesh's bounding box.";
     }
 

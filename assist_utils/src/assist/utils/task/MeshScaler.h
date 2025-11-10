@@ -136,7 +136,7 @@ public:
     // =====================================================
     // Description
     // =====================================================
-    static const char* description() {
+    const char * getHelp() const override {
         return R"md(
 Scales a 3D mesh either manually by a factor or automatically to match a target mesh using Hausdorff distance.
 

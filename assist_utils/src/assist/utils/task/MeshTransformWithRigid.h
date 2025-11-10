@@ -72,7 +72,7 @@ public:
     // =====================================================
     // Description
     // =====================================================
-    static const char* description() {
+    const char * getHelp() const override {
         return R"md(
 Applies a rigid transformation to an input mesh.
 

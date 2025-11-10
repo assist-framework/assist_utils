@@ -55,7 +55,7 @@ public:
         m_task.addInputModification({&d_mesh});
     }
 
-    static const char* description() {
+    const char * getHelp() const override {
         return "Computes the centroid of a set of 3D points and returns it as a rigid transform.";
     }
 };

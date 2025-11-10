@@ -109,7 +109,7 @@ public:
     , m_task(_init("save", "Export marker comparison data when triggered"))
     {}
 
-    static const char* description() {
+    const char * getHelp() const override {
         return "Exports clicked vs processed marker positions and computes per-marker errors.";
     }
 

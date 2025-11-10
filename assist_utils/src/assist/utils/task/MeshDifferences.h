@@ -105,7 +105,7 @@ public:
     // =====================================================
     // Description
     // =====================================================
-    static const char* description() {
+    const char * getHelp() const override {
         return R"md(
 Computes positional differences between two 3D meshes and the distance to a target point.
 

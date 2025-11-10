@@ -46,7 +46,7 @@ public:
         // Triggered by any signal, formerly d_signal
     }
 
-    static const char* description() {
+    const char * getHelp() const override {
         return "TextToFile task node: converts a double input into a TextFile output when triggered by any signal.";
     }
 };

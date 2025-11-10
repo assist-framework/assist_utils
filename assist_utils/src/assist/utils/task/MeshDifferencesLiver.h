@@ -146,7 +146,7 @@ public:
     // =====================================================
     // Description
     // =====================================================
-    static const char* description() {
+    const char * getHelp() const override {
         return R"md(
 Computes average differences between liver surfaces and volumes for respiratory cycles.
 Records results to file when cycles complete.

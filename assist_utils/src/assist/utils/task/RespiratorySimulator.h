@@ -78,7 +78,7 @@ public:
         dx = d_dx.isConnected() ? d_dx.getValue() : 0.0;
     }
 
-    static const char* description() {
+    const char * getHelp() const override {
         return "RespiratorySimulator task node: simulates respiratory motion on input markers based on amplitude and dx, triggered by scheduler signals.";
     }
 

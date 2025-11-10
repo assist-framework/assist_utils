@@ -164,7 +164,7 @@ public:
         return out;
     }
 
-    static const char* description() {
+    const char * getHelp() const override {
         return "TrajectoryGeneration task node: generates tumor points along a cone-shaped trajectory from skin to liver start points, optionally saving to file.";
     }
 };

@@ -109,7 +109,7 @@ public:
     // =====================================================
     // Description
     // =====================================================
-    static const char* description() {
+    const char * getHelp() const override {
         return R"md(
 Computes relative positions of markers based on initial rigid pose,
 then updates marker positions according to the current rigid pose of the robot's end-effector.

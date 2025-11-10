@@ -68,7 +68,7 @@ public:
         m_task.addInputModification({&d_rigid_in_A, &d_rigid_in_B});
     }
 
-    static const char* description() {
+    const char * getHelp() const override {
         return "RigidProduct task node: multiplies two Rigid3d inputs to produce an output, with optional inversion of each input.";
     }
 };

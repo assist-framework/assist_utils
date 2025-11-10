@@ -158,6 +158,10 @@ public:
         });
         m_task_compute.addInputModification({ &d_mesh1, &d_mesh2 });
     }
+
+    const char * getHelp() const override {
+        return "MeshTransformationCalculation";
+    }
 };
 
 } // namespace assist::utils

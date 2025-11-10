@@ -132,7 +132,7 @@ public:
         }
     }
 
-    static const char* description() {
+    const char * getHelp() const override {
         return "Exports 3D tip positions, needle orientations, and errors to files when triggered by a scheduler signal.";
     }
 

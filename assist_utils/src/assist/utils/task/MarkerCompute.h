@@ -65,7 +65,7 @@ public:
     // =====================================================
     // Description
     // =====================================================
-    static const char* description() {
+    const char * getHelp() const override {
         return R"md(
 Computes interpolated marker positions between inhale and exhale positions using barycentric coefficients.
 

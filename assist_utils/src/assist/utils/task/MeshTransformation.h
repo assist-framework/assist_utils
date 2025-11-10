@@ -86,7 +86,7 @@ public:
     // =====================================================
     // Description
     // =====================================================
-    static const char* description() {
+    const char * getHelp() const override {
         return R"md(
 Applies a 4x4 transformation matrix to each vertex of the input mesh.
 

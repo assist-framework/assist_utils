@@ -68,7 +68,7 @@ public:
         m_task.addRequirementsConnected({&d_input,&d_output});
     }
 
-    static const char* description() {
+    const char * getHelp() const override {
         return "Add2DGaussianNoise: adds Gaussian noise to a vector of 2D points with configurable mean and standard deviation.";
     }
 };

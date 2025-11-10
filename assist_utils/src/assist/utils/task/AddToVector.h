@@ -102,7 +102,7 @@ public:
     // =====================================================
     // Description
     // =====================================================
-    static const char* description() {
+    const char * getHelp() const override {
         return R"md(
 Implements three independent tasks to manipulate a vector:
 

@@ -70,7 +70,7 @@ public:
     // -----------------------------------------------
     // Description
     // -----------------------------------------------
-    static const char * description() {
+    const char * getHelp() const override {
         return R"md(
 Computes the positional and angular difference between two rigid body transformations.
 

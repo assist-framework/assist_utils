@@ -61,7 +61,7 @@ public:
     // =====================================================
     // Description
     // =====================================================
-    static const char* description() {
+    const char * getHelp() const override {
         return R"md(
 Records marker positions when confirmation signal is received.
 

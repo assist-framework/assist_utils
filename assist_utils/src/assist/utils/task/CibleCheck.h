@@ -70,7 +70,7 @@ public:
     // =====================================================
     // Description
     // =====================================================
-    static const char* description() {
+    const char * getHelp() const override {
         return R"md(
 Checks if the first point of `cible` is within `threshold` distance from `target`.
 

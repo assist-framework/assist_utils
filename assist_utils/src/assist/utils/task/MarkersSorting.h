@@ -66,7 +66,7 @@ public:
         m_task.addRequirementsConnected({&d_markersIn_Index, &d_markersIn_ToSort, &d_markersOut_Sorted});
     }
 
-    static const char* description() {
+    const char * getHelp() const override {
         return "MarkersSorting: sorts a vector of markers based on the provided index vector.";
     }
 };

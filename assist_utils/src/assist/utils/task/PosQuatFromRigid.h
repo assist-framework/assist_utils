@@ -51,7 +51,7 @@ public:
         m_task.addInputModification({&d_rigid});
     }
 
-    static const char* description() {
+    const char * getHelp() const override {
         return "PosQuatFromRigid task node: extracts the position and quaternion from a Rigid3d input.";
     }
 };

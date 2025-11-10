@@ -74,7 +74,7 @@ public:
         m_task_selectVec.addRequirementsConnected({&d_inVec,&d_outElemVec});
     }
 
-    static const char* description() {
+    const char * getHelp() const override {
         return "VectorItemSelection: selects a single element or a single-element vector from an input vector based on the specified index.";
     }
 };

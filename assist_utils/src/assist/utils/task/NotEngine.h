@@ -38,15 +38,15 @@ public:
 
     NotEngine()
         : d_input(initLink(&d_input, "input", "Boolean input"))
-        , d_output(initLink(&d_output, "output", "Inverted boolean output"))
         , d_test(initLink(&d_test, "test", "Inverted boolean output"))
+        , d_output(initLink(&d_output, "output", "Inverted boolean output"))
         , m_task(_init("NotTask", "Invert input boolean"))
     {
         m_task.addRequirementsConnected({&d_input,&d_output});
         m_task.addInputModification({&d_input,&d_test});
     }
 
-    static const char * description() {
+    const char * getHelp() const override {
         return "NotEngine: Inverts a boolean input and outputs the result.";
     }
 };
@@ -87,7 +87,7 @@ public:
         m_task.addInputModification({&d_inout});
     }
 
-    static const char * description() {
+    const char * getHelp() const override {
         return "InOutEngine: Propagates a boolean InOut value.";
     }
 };
@@ -119,7 +119,7 @@ public:
     {
     }
 
-    static const char * description() {
+    const char * getHelp() const override {
         return "PrintSignal: prints a message when any signal is received.";
     }
 };

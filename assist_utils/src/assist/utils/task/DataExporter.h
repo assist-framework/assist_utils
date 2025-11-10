@@ -121,7 +121,7 @@ public:
     , m_task(_init("save", "Export data to files when triggered"))
     {}
 
-    static const char* description() {
+    const char * getHelp() const override {
         return "DataExporter: exports position, angular, stress, and marker difference data to files when triggered.";
     }
 
