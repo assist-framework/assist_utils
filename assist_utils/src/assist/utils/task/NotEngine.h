@@ -12,7 +12,7 @@ namespace assist::utils {
 // NotEngine: inverts a boolean value
 //--------------------
 class NotEngine : public core::SimpleTaskNode
-                , public core::TaskRequirement<core::TaskRequirement_Connected>
+                , public core::TaskRequirement<core::TaskRequirement_Connected/*,core::TaskRequirement_DataValid*/>
                 , public core::TaskInput<core::TaskInput_OnModification, core::TaskInput_OnTaskValidation>
 {
 public:
@@ -26,6 +26,7 @@ public:
         , d_output(_init("output", "Inverted boolean output"))
     {
         addRequirementsConnected({&d_input,&d_output});
+        // addRequirementsDataValid({&d_input});
         addInputModification({&d_input,&d_test});
     }
 
