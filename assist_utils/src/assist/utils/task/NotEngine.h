@@ -83,7 +83,6 @@ public:
     , d_list(initLink(&d_list, "list","a list"))
     , m_task(_init("PropagateTask", "Propagate boolean value"))
     {
-        m_task.addRequirementsConnected({&d_inout});
         m_task.addInputModification({&d_inout});
     }
 
