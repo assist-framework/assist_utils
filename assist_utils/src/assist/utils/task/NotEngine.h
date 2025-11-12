@@ -1,7 +1,7 @@
 #pragma once
 #include "assist/core/model/links/DataLinks.h"
 #include <assist/core/model/Base.h>
-#include <assist/core/model/nodes/TaskNode.h>
+#include <assist/core/model/nodes/SimpleTaskNode.h>
 #include <assist/core/model/tasks/TaskRequirements.h>
 #include <assist/core/helper/Scheduler.h>
 #include <iostream>
@@ -11,44 +11,37 @@ namespace assist::utils {
 //--------------------
 // NotEngine: inverts a boolean value
 //--------------------
-class NotEngine : public core::TaskNode {
+class NotEngine : public core::SimpleTaskNode
+                , public core::TaskRequirement<core::TaskRequirement_Connected>
+                , public core::TaskInput<core::TaskInput_OnModification, core::TaskInput_OnTaskValidation>
+{
 public:
     core::DataLinkIn<bool>  d_input;
     core::DataLinkIn<bool>  d_test;
     core::DataLinkOut<bool> d_output;
 
-    class Task_Not : public core::LocalTask<NotEngine>
-                   , public core::TaskRequirement<core::TaskRequirement_Connected>
-                   , public core::TaskInput<core::TaskInput_OnModification, core::TaskInput_OnTaskValidation> {
-    public:
-        Task_Not(const core::BaseInitTask & init)
-        : LocalTaskType(init) {}
-
-        void on_modification(core::TaskEvent_Modification* ) override {
-            bool val = m_owner->d_input.getValue();
-            m_owner->d_output.setValue(!val);
-        }
-
-        void on_validation(core::TaskEvent_TaskValidation* ) override {
-            on_modification(nullptr);
-        }
-    };
-
-    Task_Not m_task;
-
     NotEngine()
-        : d_input(initLink(&d_input, "input", "Boolean input"))
-        , d_test(initLink(&d_test, "test", "Inverted boolean output"))
-        , d_output(initLink(&d_output, "output", "Inverted boolean output"))
-        , m_task(_init("NotTask", "Invert input boolean"))
+        : d_input(_init("input", "Boolean input"))
+        , d_test(_init("test", "Inverted boolean output"))
+        , d_output(_init("output", "Inverted boolean output"))
     {
-        m_task.addRequirementsConnected({&d_input,&d_output});
-        m_task.addInputModification({&d_input,&d_test});
+        addRequirementsConnected({&d_input,&d_output});
+        addInputModification({&d_input,&d_test});
+    }
+
+    void on_modification(core::TaskEvent_Modification* ) override {
+        bool val = d_input.getValue();
+        d_output.setValue(!val);
+    }
+
+    void on_validation(core::TaskEvent_TaskValidation* ) override {
+        on_modification(nullptr);
     }
 
     const char * getHelp() const override {
         return "NotEngine: Inverts a boolean input and outputs the result.";
     }
+
 };
 
 //--------------------
