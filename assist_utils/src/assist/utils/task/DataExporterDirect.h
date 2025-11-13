@@ -39,7 +39,7 @@ public:
         : LocalTaskType(init)
         {}
 
-        void on_signal() override {
+        void on_any_signal() override {
             save();
         }
 

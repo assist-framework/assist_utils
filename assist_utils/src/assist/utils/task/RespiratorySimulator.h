@@ -30,7 +30,7 @@ public:
             : LocalTaskType(init)
         {}
 
-        void on_signal() override {
+        void on_any_signal() override {
             if (!m_owner->d_start.getValue()) return;
 
             std::vector<Vec3d> & markersOut = m_owner->d_markersOut.beginEdit();
@@ -53,7 +53,7 @@ public:
         }
 
         void on_validation(core::TaskEvent_TaskValidation * ev) override {
-            on_signal();
+            on_any_signal();
         }
     };
 

@@ -30,7 +30,7 @@ public:
         Task_Add(const core::BaseInitTask& init)
         : core::LocalTask<AddToVector<T>>(init) {}
 
-        void on_signal() override {
+        void on_any_signal() override {
             auto& vec = this->owner()->d_outVec.beginEdit();
             vec.push_back(this->owner()->d_inElem.getValue());
             this->owner()->d_outVec.endEdit();
@@ -47,7 +47,7 @@ public:
         Task_Clear(const core::BaseInitTask& init)
         : core::LocalTask<AddToVector<T>>(init) {}
 
-        void on_signal() override {
+        void on_any_signal() override {
             this->owner()->d_outVec.beginEdit().clear();
             this->owner()->d_outVec.endEdit();
         }
@@ -67,7 +67,7 @@ public:
         Task_ClearAndAdd(const core::BaseInitTask& init)
         : core::LocalTask<AddToVector<T>>(init) {}
 
-        void on_signal() override {
+        void on_any_signal() override {
             // Clear
             this->owner()->d_outVec.beginEdit().clear();
             this->owner()->d_outVec.endEdit();

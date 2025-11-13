@@ -23,7 +23,7 @@ public:
             : LocalTaskType(init)
         {}
 
-        void on_signal() override {
+        void on_any_signal() override {
             m_owner->d_textfile.beginEdit().setText(std::to_string(m_owner->d_in.getValue()));
             m_owner->d_textfile.endEdit();
 
@@ -31,7 +31,7 @@ public:
         }
 
         void on_validation(core::TaskEvent_TaskValidation * ev) override {
-            on_signal();
+            on_any_signal();
         }
     };
 

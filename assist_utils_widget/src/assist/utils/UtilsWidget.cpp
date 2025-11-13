@@ -1,4 +1,4 @@
-#include <assist/inverse_simulation/UtilsWidget.h>
+#include <assist/utils/UtilsWidget.h>
 #include <assist/visual/widget/WidgetFactory.h>
 #include <assist/core/components/RTScheduler.h>
 

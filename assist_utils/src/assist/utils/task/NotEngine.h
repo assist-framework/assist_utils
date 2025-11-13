@@ -101,7 +101,7 @@ public:
         Task_PrintSignal(const core::BaseInitTask & init)
         : LocalTaskType(init) {}
 
-        void on_signal() override {
+        void on_any_signal() override {
             std::cout << "PRINT SIGNAL: "
                       << "signal triggered" // simplified
                       << std::endl;

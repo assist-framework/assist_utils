@@ -43,7 +43,7 @@ public:
     public:
         Task_SaveData(const core::BaseInitTask& init) : LocalTaskType(init) {}
 
-        void on_signal() override {
+        void on_any_signal() override {
             saveData();
         }
 
