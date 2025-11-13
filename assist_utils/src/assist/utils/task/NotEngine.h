@@ -1,5 +1,8 @@
 #pragma once
+#include "assist/core/components/RTScheduler.h"
 #include "assist/core/model/links/DataLinks.h"
+#include "assist/core/model/tasks/TaskEvent.h"
+#include "assist/core/model/tasks/TaskInputs.h"
 #include <assist/core/model/Base.h>
 #include <assist/core/model/nodes/SimpleTaskNode.h>
 #include <assist/core/model/tasks/TaskRequirements.h>
@@ -105,10 +108,26 @@ public:
         }
     };
 
+    class Task_PrintSingleSignal : public core::LocalTask<PrintSignal>
+                           , public core::TaskRequirement<>
+                           , public core::TaskInput<core::TaskInput_OnSignal<core::RTEvent>> {
+    public:
+        Task_PrintSingleSignal(const core::BaseInitTask & init)
+        : LocalTaskType(init) {}
+
+        void on_signal(core::RTEvent*) override {
+            std::cout << "PRINT RT SIGNAL: "
+                      << "signal triggered" // simplified
+                      << std::endl;
+        }
+    };
+
     Task_PrintSignal m_task;
+    Task_PrintSingleSignal m_task2;
 
     PrintSignal()
     : m_task(_init("PrintSignalTask", "Print a received signal"))
+    , m_task2(_init("PrintSingleSignalTask", "Print a specific received signal"))
     {
     }
 
