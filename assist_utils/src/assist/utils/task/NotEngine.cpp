@@ -3,9 +3,9 @@
 
 namespace assist::utils {
 
-int NotEngineClass = core::RegisterObject("NotEngine")
-.add_node<NotEngine>()
-.add_task<PrintSignal>()
-.add_task<InOutEngine>();
+int NotEngineClass = core::RegisterObject()
+.add_node<NotEngine>("NotEngine: Inverts a boolean input and outputs the result.")
+.add_task<PrintSignal>("PrintSignal: prints a message when any signal is received.")
+.add_task<InOutEngine>("InOutEngine: Propagates a boolean InOut value.");
 
 }

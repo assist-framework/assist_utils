@@ -45,9 +45,6 @@ public:
         m_task.addInputModification({&d_texfile});
     }
 
-    const char * getHelp() const override {
-        return "TextFileToString task node: converts a TextFile input into a std::string output.";
-    }
 };
 
 }

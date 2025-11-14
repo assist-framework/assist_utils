@@ -3,8 +3,8 @@
 
 namespace assist::utils {
 
-int QuatFromEulerClass = core::RegisterObject("QuatFromEuler")
-.add_task<QuatFromEuler>();
+int QuatFromEulerClass = core::RegisterObject()
+.add_task<QuatFromEuler>("QuatFromEuler task node: converts a Vec3d of Euler angles (degrees) into a quaternion output.");
 
 }
 

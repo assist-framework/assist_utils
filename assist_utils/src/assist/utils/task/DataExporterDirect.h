@@ -132,10 +132,6 @@ public:
         }
     }
 
-    const char * getHelp() const override {
-        return "Exports 3D tip positions, needle orientations, and errors to files when triggered by a scheduler signal.";
-    }
-
 private:
     std::vector<Vec3d> m_dataBlock1;
     Vec3d m_dataBlock2;

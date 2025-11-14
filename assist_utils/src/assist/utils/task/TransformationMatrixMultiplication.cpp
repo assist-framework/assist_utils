@@ -3,8 +3,8 @@
 
 namespace assist::utils {
 
-int TransformationMatrixMultiplicationClass = core::RegisterObject("TransformationMatrixMultiplication")
-.add_task<TransformationMatrixMultiplication>();
+int TransformationMatrixMultiplicationClass = core::RegisterObject()
+.add_task<TransformationMatrixMultiplication>("TransformationMatrixMultiplication: multiplies two 4x4 matrices and outputs the resulting matrix.");
 
 }
 

@@ -58,22 +58,6 @@ public:
         m_task_getMarkerPosToTrack.addInputModification({ &d_confirmMarkerPos });
     }
 
-    // =====================================================
-    // Description
-    // =====================================================
-    const char * getHelp() const override {
-        return R"md(
-Records marker positions when confirmation signal is received.
-
-**Inputs**
-- `confirmMarkerPos`: Boolean flag to confirm copying.
-- `currentMarkerPos`: Current positions of all markers.
-
-**Outputs**
-- `markersPosToTrack`: Vector of marker positions to track.
-)md";
-    }
-
 private:
     size_t m_markerSize = 0;
 };

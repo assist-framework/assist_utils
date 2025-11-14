@@ -67,22 +67,6 @@ public:
         m_task.addInputModification({&d_rigid_in_A, &d_rigid_in_B});
     }
 
-    // -----------------------------------------------
-    // Description
-    // -----------------------------------------------
-    const char * getHelp() const override {
-        return R"md(
-Computes the positional and angular difference between two rigid body transformations.
-
-**Inputs**
-- `in_A`, `in_B`: The two rigid transformations to compare.
-
-**Outputs**
-- `pos_diff`: Euclidean distance between the centers.
-- `angle_diff`: Angular difference (in radians) between the orientations.
-)md";
-    }
-
 };
 
 }

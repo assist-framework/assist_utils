@@ -3,8 +3,8 @@
 
 namespace assist::utils {
 
-int MarkerBarycentricComputeClass = core::RegisterObject("MarkerBarycentricCompute")
-.add_task<MarkerBarycentricCompute>();
+int MarkerBarycentricComputeClass = core::RegisterObject()
+.add_task<MarkerBarycentricCompute>("Computes barycentric coordinates of markers relative to inhale and exhale marker sets.");
 
 }
 

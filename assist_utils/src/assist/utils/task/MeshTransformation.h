@@ -83,21 +83,6 @@ public:
         return Eigen::Affine3d(mat);
     }
 
-    // =====================================================
-    // Description
-    // =====================================================
-    const char * getHelp() const override {
-        return R"md(
-Applies a 4x4 transformation matrix to each vertex of the input mesh.
-
-**Inputs**
-- `mesh1`: Original mesh to transform.
-- `transformationMatrix`: 4x4 transformation matrix.
-
-**Outputs**
-- `mesh2`: Transformed mesh.
-)md";
-    }
 };
 
 } // namespace assist::utils

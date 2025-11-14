@@ -3,8 +3,8 @@
 
 namespace assist::utils {
 
-int TrajectoryGenerationClass = core::RegisterObject("TrajectoryGeneration")
-.add_task<TrajectoryGeneration>();
+int TrajectoryGenerationClass = core::RegisterObject()
+.add_task<TrajectoryGeneration>("TrajectoryGeneration task node: generates tumor points along a cone-shaped trajectory from skin to liver start points, optionally saving to file.");
 
 }
 

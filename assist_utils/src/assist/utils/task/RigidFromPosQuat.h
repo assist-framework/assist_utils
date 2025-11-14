@@ -50,9 +50,6 @@ public:
         m_task.addInputModification({&d_position, &d_quat});
     }
 
-    const char * getHelp() const override {
-        return "RigidFromPosQuat task node: constructs a Rigid3dTypes object from input position and quaternion.";
-    }
 };
 
 }

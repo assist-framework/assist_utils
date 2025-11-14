@@ -3,8 +3,8 @@
 
 namespace assist::utils {
 
-int VectorToOrthonormalBasisClass = core::RegisterObject("VectorToOrthonormalBasis")
-.add_task<VectorToOrthonormalBasis>();
+int VectorToOrthonormalBasisClass = core::RegisterObject()
+.add_task<VectorToOrthonormalBasis>("VectorToOrthonormalBasis: computes an orthonormal basis from two 3D points and outputs a corresponding Rigid3d.");
 
 
 }

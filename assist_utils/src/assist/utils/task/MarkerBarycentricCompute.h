@@ -56,9 +56,6 @@ public:
         m_task.addInputModification({&d_marker});
     }
 
-    const char * getHelp() const override {
-        return "Computes barycentric coordinates of markers relative to inhale and exhale marker sets.";
-    }
 };
 
 }

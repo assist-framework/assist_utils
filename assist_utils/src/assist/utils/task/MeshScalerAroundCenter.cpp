@@ -3,8 +3,8 @@
 
 namespace assist::utils {
 
-int MeshScalerAroundCenterClass = core::RegisterObject("MeshScalerAroundCenter")
-.add_task<MeshScalerAroundCenter>();
+int MeshScalerAroundCenterClass = core::RegisterObject()
+.add_task<MeshScalerAroundCenter>("Scales a mesh around the center of a source mesh's bounding box.");
 
 }
 

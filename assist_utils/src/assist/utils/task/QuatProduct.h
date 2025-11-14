@@ -48,9 +48,6 @@ public:
         m_task.addInputModification({&d_quat_in_A, &d_quat_in_B});
     }
 
-    const char * getHelp() const override {
-        return "QuatProduct task node: multiplies two quaternions to produce an output quaternion.";
-    }
 };
 
 }

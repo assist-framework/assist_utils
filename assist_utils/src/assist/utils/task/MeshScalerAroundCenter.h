@@ -67,10 +67,6 @@ public:
         m_task.addInputModification({&d_sourceMesh, &d_MeshToScale});
     }
 
-    const char * getHelp() const override {
-        return "Scales a mesh around the center of a source mesh's bounding box.";
-    }
-
 private:
     void CalculateBoundingBox(const std::vector<Vec3d>& vertices, Vec3d& minBounds, Vec3d& maxBounds) {
         double maxVal = std::numeric_limits<double>::max();

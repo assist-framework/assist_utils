@@ -3,8 +3,8 @@
 
 namespace assist::utils {
 
-int RespiratorySimulatorClass = core::RegisterObject("RespiratorySimulator")
-.add_task<RespiratorySimulator>();
+int RespiratorySimulatorClass = core::RegisterObject()
+.add_task<RespiratorySimulator>("RespiratorySimulator task node: simulates respiratory motion on input markers based on amplitude and dx, triggered by scheduler signals.");
 
 }
 

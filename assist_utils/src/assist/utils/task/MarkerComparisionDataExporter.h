@@ -109,10 +109,6 @@ public:
     , m_task(_init("save", "Export marker comparison data when triggered"))
     {}
 
-    const char * getHelp() const override {
-        return "Exports clicked vs processed marker positions and computes per-marker errors.";
-    }
-
 private:
     std::vector<Vec2i> m_MarkersClicked;
     std::vector<Vec2i> m_MarkersProcessed;

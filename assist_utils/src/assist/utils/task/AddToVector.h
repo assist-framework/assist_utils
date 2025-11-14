@@ -99,20 +99,6 @@ public:
         m_task_clear_and_add.addRequirementsConnected({&d_outVec, &d_inElem});
     }
 
-    // =====================================================
-    // Description
-    // =====================================================
-    const char * getHelp() const override {
-        return R"md(
-Implements three independent tasks to manipulate a vector:
-
-- **add**: Appends the current input element to the output vector.
-- **clear**: Removes all elements from the output vector.
-- **clear_and_add**: Clears the output vector, then appends the input element.
-
-This node reacts to generic signals to trigger each operation.
-)md";
-    }
 };
 
 } // namespace assist::utils

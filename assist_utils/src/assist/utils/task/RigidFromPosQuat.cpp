@@ -3,8 +3,8 @@
 
 namespace assist::utils {
 
-int RigidFromPosQuatClass = core::RegisterObject("RigidFromPosQuat")
-.add_task<RigidFromPosQuat>();
+int RigidFromPosQuatClass = core::RegisterObject()
+.add_task<RigidFromPosQuat>("RigidFromPosQuat task node: constructs a Rigid3dTypes object from input position and quaternion.");
 
 }
 

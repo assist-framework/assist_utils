@@ -143,26 +143,6 @@ public:
         }
     }
 
-    // =====================================================
-    // Description
-    // =====================================================
-    const char * getHelp() const override {
-        return R"md(
-Computes average differences between liver surfaces and volumes for respiratory cycles.
-Records results to file when cycles complete.
-
-**Inputs**
-- `Surface_1`, `Surface_2`: Surface meshes.
-- `Liver_1`, `Liver_2`: Liver volume meshes.
-- `Inspiration`, `Expiration`: Flags indicating respiratory cycle.
-- `filePath`: Optional path to save results.
-
-**Outputs**
-- `avgdiffSurface`: Average surface difference.
-- `avgdiffVolumes`: Average volume difference.
-)md";
-    }
-
 private:
     bool m_initialized = false;
     bool m_beginCycle = false;

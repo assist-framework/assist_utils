@@ -102,27 +102,6 @@ public:
         m_task_compute2.addInputModification({ &d_mesh1, &d_cible });
     }
 
-    // =====================================================
-    // Description
-    // =====================================================
-    const char * getHelp() const override {
-        return R"md(
-Computes positional differences between two 3D meshes and the distance to a target point.
-
-**Tasks**
-- **Compute**: Calculates the average vertex-to-vertex distance between two meshes of equal size.
-- **Compute2**: Calculates the distance between the first vertex of the first mesh and a target point.
-
-**Inputs**
-- `mesh1`, `mesh2`: Two 3D meshes represented as lists of points.
-- `cible`: Target point in space.
-
-**Outputs**
-- `avg_diff`: Average positional difference.
-- `error_tip_target`: Distance between the first vertex and target.
-- `size`: Number of vertices in the mesh.
-)md";
-    }
 };
 
 } // namespace assist::utils

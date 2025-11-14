@@ -121,10 +121,6 @@ public:
     , m_task(_init("save", "Export data to files when triggered"))
     {}
 
-    const char * getHelp() const override {
-        return "DataExporter: exports position, angular, stress, and marker difference data to files when triggered.";
-    }
-
 private:
     std::vector<Vec3d> m_dataBlock1;
     Vec3d m_dataBlock2;

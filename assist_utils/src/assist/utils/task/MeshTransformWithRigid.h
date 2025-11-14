@@ -69,21 +69,6 @@ public:
         m_task_transform.addInputModification({ &d_mesh1, &d_rigid });
     }
 
-    // =====================================================
-    // Description
-    // =====================================================
-    const char * getHelp() const override {
-        return R"md(
-Applies a rigid transformation to an input mesh.
-
-**Inputs**
-- `meshIn`: Mesh vertices to transform.
-- `rigid`: Rigid transformation (rotation + translation).
-
-**Outputs**
-- `meshOut`: Transformed mesh vertices.
-)md";
-    }
 };
 
 } // namespace assist::utils

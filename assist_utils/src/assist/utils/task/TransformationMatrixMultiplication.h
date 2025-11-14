@@ -55,9 +55,6 @@ public:
         m_task.addRequirementsConnected({&d_transformationMatrix1, &d_transformationMatrix2, &d_transformationMatrixOut});
     }
 
-    const char * getHelp() const override {
-        return "TransformationMatrixMultiplication: multiplies two 4x4 matrices and outputs the resulting matrix.";
-    }
 };
 
 }

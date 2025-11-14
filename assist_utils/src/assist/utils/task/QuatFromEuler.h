@@ -56,9 +56,6 @@ public:
         m_task.addInputModification({&d_euler});
     }
 
-    const char * getHelp() const override {
-        return "QuatFromEuler task node: converts a Vec3d of Euler angles (degrees) into a quaternion output.";
-    }
 };
 
 }

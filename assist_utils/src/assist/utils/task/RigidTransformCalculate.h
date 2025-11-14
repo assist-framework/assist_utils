@@ -56,9 +56,6 @@ public:
         m_task.addInputModification({&d_rigid1, &d_rigid2});
     }
 
-    const char * getHelp() const override {
-        return "RigidTransformCalculate task node: calculates the relative position and orientation between two Rigid3d inputs.";
-    }
 };
 
 }

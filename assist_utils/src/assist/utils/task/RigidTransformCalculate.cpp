@@ -3,8 +3,8 @@
 
 namespace assist::utils {
 
-int RigidTransformCalculateClass = core::RegisterObject("RigidTransformCalculate")
-.add_task<RigidTransformCalculate>();
+int RigidTransformCalculateClass = core::RegisterObject()
+.add_task<RigidTransformCalculate>("RigidTransformCalculate task node: calculates the relative position and orientation between two Rigid3d inputs.");
 
 }
 

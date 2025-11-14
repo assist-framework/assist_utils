@@ -11,6 +11,11 @@
 
 namespace assist::utils {
 
-int AngleSelectorClass = assist::core::RegisterObject("AngleSelector")
-.add_data<AngleSelector>();
+int AngleSelectorClass = assist::core::RegisterObject()
+.add_data<AngleSelector>(R"(* The `AngleSelector` class extends `Vec3d` to represent a selectable
+                 * 3-dimensional angle vector. It provides custom stream operators for
+                 * importing and exporting angle values, and registers multiple type
+                 * conversions—allowing seamless interoperability with `Vec3d` and
+                 * vector-based angle collections. This makes it suitable for flexible
+                 * angle manipulation within the framework.)");
 }

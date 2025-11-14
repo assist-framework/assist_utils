@@ -11,6 +11,11 @@
 
 namespace assist::utils {
 
-int PointSelectorClass = assist::core::RegisterObject("PointSelector")
-.add_data<PointSelector>();
+int PointSelectorClass = assist::core::RegisterObject()
+.add_data<PointSelector>(R"(* The `PointSelector` class extends `Vec3d` to represent a selectable
+                 * 3-component point. It provides custom stream operators for reading and
+                 * writing point coordinates, and registers multiple type conversions to
+                 * interoperate seamlessly with `Vec3d` and collections of 3D vectors.
+                 * This utility class is intended for flexible point selection and
+                 * manipulation within the Assist framework.)");
 }

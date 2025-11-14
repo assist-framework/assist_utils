@@ -3,7 +3,7 @@
 
 namespace assist::utils {
 
-int TextFileToStringClass = assist::core::RegisterObject("Simple component embedding a DataTerminal. All commands are redirected to python interpretor")
-.add_task<TextFileToString>();
+int TextFileToStringClass = assist::core::RegisterObject()
+.add_task<TextFileToString>("TextFileToString task node: converts a TextFile input into a std::string output.");
 
 }

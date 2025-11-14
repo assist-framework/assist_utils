@@ -3,7 +3,7 @@
 
 namespace assist::utils {
 
-int Add2DGaussianNoise_class = core::RegisterObject("Add2DGaussianNoise")
-.add_task<Add2DGaussianNoise>();
+int Add2DGaussianNoise_class = core::RegisterObject()
+.add_task<Add2DGaussianNoise>("Add2DGaussianNoise: adds Gaussian noise to a vector of 2D points with configurable mean and standard deviation.");
 
 }

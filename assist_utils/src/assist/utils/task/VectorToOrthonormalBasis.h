@@ -73,10 +73,6 @@ public:
     {
         m_task.addRequirementsConnected({&d_inPoints, &d_outRigid});
     }
-
-    const char * getHelp() const override {
-        return "VectorToOrthonormalBasis: computes an orthonormal basis from two 3D points and outputs a corresponding Rigid3d.";
-    }
 };
 
 }

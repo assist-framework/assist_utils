@@ -42,10 +42,6 @@ public:
         on_modification(nullptr);
     }
 
-    const char * getHelp() const override {
-        return "NotEngine: Inverts a boolean input and outputs the result.";
-    }
-
 };
 
 //--------------------
@@ -83,9 +79,6 @@ public:
         m_task.addInputModification({&d_inout});
     }
 
-    const char * getHelp() const override {
-        return "InOutEngine: Propagates a boolean InOut value.";
-    }
 };
 
 //--------------------
@@ -139,9 +132,6 @@ public:
     {
     }
 
-    const char * getHelp() const override {
-        return "PrintSignal: prints a message when any signal is received.";
-    }
 };
 
 } // namespace assist::utils
