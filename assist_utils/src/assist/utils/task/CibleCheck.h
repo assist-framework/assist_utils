@@ -51,12 +51,12 @@ public:
     // Constructor
     // =====================================================
     CibleCheck()
-        : d_cible(initLink(&d_cible, "cible", "Reference points"))
-        , d_target(initLink(&d_target, "target", "Target point"))
-        , d_threshold(initLink(&d_threshold, "threshold", "Distance threshold"))
-        , d_skinTrajDone(initLink(&d_skinTrajDone, "skinTrajDone", "Trajectory completed flag"))
-        , d_difference(initLink(&d_difference, "difference", "Computed difference"))
-        , d_switch(initLink(&d_switch, "switch", "True if within threshold"))
+        : d_cible(_init(&d_cible, "cible", "Reference points"))
+        , d_target(_init(&d_target, "target", "Target point"))
+        , d_threshold(_init(&d_threshold, "threshold", "Distance threshold"))
+        , d_skinTrajDone(_init(&d_skinTrajDone, "skinTrajDone", "Trajectory completed flag"))
+        , d_difference(_init(&d_difference, "difference", "Computed difference"))
+        , d_switch(_init(&d_switch, "switch", "True if within threshold"))
         , m_task_check(_init("Check", "Check if first cible point is within threshold of target"))
     {
         m_task_check.addRequirementsConnected({&d_cible, &d_target, &d_difference, &d_switch, &d_threshold, &d_skinTrajDone});

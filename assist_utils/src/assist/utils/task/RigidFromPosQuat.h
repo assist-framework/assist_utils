@@ -41,10 +41,10 @@ public:
     Task_RigidFromPosQuat m_task;
 
     RigidFromPosQuat()
-    : d_position(initLink(&d_position, "position", "Input position for rigid body"))
-    , d_quat(initLink(&d_quat, "quat", "Input orientation as quaternion"))
-    , d_rigid(initLink(&d_rigid, "rigid", "Output rigid body composed from position and quaternion"))
-    , m_task(_init("Compute", "Create a Rigid3d from position and quaternion inputs"))
+        : d_position(_init("position", "Input position for rigid body"))
+        , d_quat(_init("quat", "Input orientation as quaternion"))
+        , d_rigid(_init("rigid", "Output rigid body composed from position and quaternion"))
+        , m_task(_init("Compute", "Create a Rigid3d from position and quaternion inputs"))
     {
         m_task.addRequirementsConnected({&d_position, &d_quat, &d_rigid});
         m_task.addInputModification({&d_position, &d_quat});

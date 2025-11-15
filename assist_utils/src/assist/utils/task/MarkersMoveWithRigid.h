@@ -91,11 +91,11 @@ public:
     // Constructor
     // =====================================================
     MarkersMoveWithRigid()
-        : d_markersIn(initLink(&d_markersIn, "d_markersIn", "Input markers positions"))
-        , d_init(initLink(&d_init, "d_init", "Initialization flag"))
-        , d_RobotEEF(initLink(&d_RobotEEF, "d_RobotEEF", "Current rigid pose"))
-        , d_RobotEEFInit(initLink(&d_RobotEEFInit, "d_RobotEEFInit", "Initial rigid pose"))
-        , d_markersOut(initLink(&d_markersOut, "d_markersOut", "Transformed marker positions"))
+        : d_markersIn(_init(&d_markersIn, "d_markersIn", "Input markers positions"))
+        , d_init(_init(&d_init, "d_init", "Initialization flag"))
+        , d_RobotEEF(_init(&d_RobotEEF, "d_RobotEEF", "Current rigid pose"))
+        , d_RobotEEFInit(_init(&d_RobotEEFInit, "d_RobotEEFInit", "Initial rigid pose"))
+        , d_markersOut(_init(&d_markersOut, "d_markersOut", "Transformed marker positions"))
         , m_task_initialize(_init("Initialize", "Compute relative positions for markers"))
         , m_task_move(_init("MoveMarkers", "Update marker positions with current rigid pose"))
     {

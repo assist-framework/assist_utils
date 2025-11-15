@@ -41,19 +41,19 @@ public:
     std::ofstream* outfileMarkersDiff = nullptr;
 
     DataExporter()
-        : d_FilePath(initLink(&d_FilePath, "filePath", "File Path for position data"))
-        , d_FilePathAngular(initLink(&d_FilePathAngular, "filePathAngle", "File Path for angular data"))
-        , d_FilePathStress(initLink(&d_FilePathStress, "filePathStress", "File Path for stress data"))
-        , d_FilePathMarkersDiff(initLink(&d_FilePathMarkersDiff, "filePathMarkersDiff", "File Path for markers difference"))
-        , d_dataBlock1(initLink(&d_dataBlock1, "tipPos", "Block Data to save"))
-        , d_dataBlock2(initLink(&d_dataBlock2, "ciblePos", "Target Position"))
-        , d_startSaveValue(initLink(&d_startSaveValue, "saveValue", "Start saving data"))
-        , d_endReached(initLink(&d_endReached, "endReached", "End of data reached"))
-        , d_tangeant(initLink(&d_tangeant, "tangeant", "Tangent vector"))
-        , d_needle(initLink(&d_needle, "needle", "Needle Rigid3d data"))
-        , d_dQ(initLink(&d_dQ, "dQ", "dq vector"))
-        , d_stress(initLink(&d_stress, "stress", "Stress values"))
-        , d_markersDiff(initLink(&d_markersDiff, "markersDiff", "Markers differences"))
+        : d_FilePath(_init("filePath", "File path for position data"))
+        , d_FilePathAngular(_init("filePathAngle", "File path for angular data"))
+        , d_FilePathStress(_init("filePathStress", "File path for stress data"))
+        , d_FilePathMarkersDiff(_init("filePathMarkersDiff", "File path for markers difference"))
+        , d_dataBlock1(_init("tipPos", "Block data to save"))
+        , d_dataBlock2(_init("ciblePos", "Target position"))
+        , d_startSaveValue(_init("saveValue", "Start saving data"))
+        , d_endReached(_init("endReached", "End of data reached"))
+        , d_tangeant(_init("tangeant", "Tangent vector"))
+        , d_needle(_init("needle", "Needle Rigid3d data"))
+        , d_dQ(_init("dQ", "dq vector"))
+        , d_stress(_init("stress", "Stress values"))
+        , d_markersDiff(_init("markersDiff", "Markers differences"))
     {
         addRequirementsConnected({&d_FilePath, &d_FilePathAngular,&d_dataBlock1,&d_dataBlock2,&d_tangeant,&d_needle});
         setAnySignalName("scheduler");

@@ -24,8 +24,8 @@ public:
     core::DataLinkOut<bool> d_output;
 
     NotEngine()
-        : d_input(_init("input", "Boolean input"))
-        , d_test(_init("test", "Inverted boolean output"))
+        : d_input(_init("input", "Boolean input value"))
+        , d_test(_init("test", "Test boolean input"))
         , d_output(_init("output", "Inverted boolean output"))
     {
         addRequirementsConnected({&d_input,&d_output});
@@ -72,9 +72,9 @@ public:
     Task_Propagate m_task;
 
     InOutEngine()
-    : d_inout(initLink(&d_inout, true, "inout", "InOut boolean value"))
-    , d_list(initLink(&d_list, "list","a list"))
-    , m_task(_init("PropagateTask", "Propagate boolean value"))
+        : d_inout(_init(true, "inout", "InOut boolean value"))
+        , d_list(_init("list", "Boolean list input"))
+        , m_task(_init("PropagateTask", "Propagate boolean value"))
     {
         m_task.addInputModification({&d_inout});
     }
@@ -127,10 +127,9 @@ public:
     Task_PrintSingleSignal m_task2;
 
     PrintSignal()
-    : m_task(_init("PrintSignalTask", "Print a received signal"))
-    , m_task2(_init("PrintSingleSignalTask", "Print a specific received signal"))
-    {
-    }
+        : m_task(_init("PrintSignalTask", "Print a received signal"))
+        , m_task2(_init("PrintSingleSignalTask", "Print a specific received signal"))
+    {}
 
 };
 

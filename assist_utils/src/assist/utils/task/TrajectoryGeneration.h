@@ -48,14 +48,14 @@ public:
     Task_TrajectoryGeneration m_task;
 
     TrajectoryGeneration()
-    : d_SkinStart(initLink(&d_SkinStart, "skinStart", "Start point of the skin"))
-    , d_LiverStart(initLink(&d_LiverStart, "liverStart", "Start point of the liver"))
-    , d_tumorCount(initLink(&d_tumorCount, "tumorCount", "Number of tumors to generate"))
-    , d_distance(initLink(&d_distance, "d_distance", "Distance along the trajectory"))
-    , d_angle(initLink(&d_angle, "angle", "Maximum cone angle for trajectory"))
-    , d_tumorListFile(initLink(&d_tumorListFile, "tumorListFile", "Optional file path to save tumor points"))
-    , d_tumorsPoints(initLink(&d_tumorsPoints, "tumorsPoints", "Generated tumor points"))
-    , m_task(_init("Compute", "Generate tumor points along a cone trajectory"))
+        : d_SkinStart(_init("skinStart", "Start point of the skin"))
+        , d_LiverStart(_init("liverStart", "Start point of the liver"))
+        , d_tumorCount(_init("tumorCount", "Number of tumors to generate"))
+        , d_distance(_init("d_distance", "Distance along the trajectory"))
+        , d_angle(_init("angle", "Maximum cone angle for trajectory"))
+        , d_tumorListFile(_init("tumorListFile", "Optional file path to save tumor points"))
+        , d_tumorsPoints(_init("tumorsPoints", "Generated tumor points"))
+        , m_task(_init("Compute", "Generate tumor points along a cone trajectory"))
     {
         m_task.addRequirementsConnected({
             &d_SkinStart, &d_LiverStart, &d_tumorCount,

@@ -18,10 +18,10 @@ public:
     core::DataLinkOut<std::vector<double>> d_baryCoord;
 
     MarkerBarycentricCompute()
-        : d_marker(initLink(&d_marker, "markers", "Input markers"))
-        , d_markerInhale(initLink(&d_markerInhale, "markerInhale", "Inhale marker positions"))
-        , d_markerExhale(initLink(&d_markerExhale, "markerExhale", "Exhale marker positions"))
-        , d_baryCoord(initLink(&d_baryCoord, "baryCoord", "Computed barycentric coordinates"))
+        : d_marker(_init("markers", "Input markers to compute barycentric coordinates"))
+        , d_markerInhale(_init("markerInhale", "Positions of inhale markers"))
+        , d_markerExhale(_init("markerExhale", "Positions of exhale markers"))
+        , d_baryCoord(_init("baryCoord", "Output computed barycentric coordinates"))
     {
         addRequirementsConnected({&d_marker, &d_markerInhale, &d_markerExhale, &d_baryCoord});
         addInputModification({&d_marker});

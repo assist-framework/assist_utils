@@ -88,11 +88,12 @@ public:
     // Constructor
     // =====================================================
     AddToVector()
-    : d_inElem(initLink(&d_inElem, "inElem", "Input element to add"))
-    , d_outVec(initLink(&d_outVec, "outVec", "Output vector of elements"))
-    , m_task_add(_init("add", "Append input element to output vector"))
-    , m_task_clear(_init("clear", "Clear all elements from the output vector"))
-    , m_task_clear_and_add(_init("clear_and_add", "Clear output vector then add input element")) {
+        : d_inElem(_init(&d_inElem, "inElem", "Input element to add"))
+        , d_outVec(_init(&d_outVec, "outVec", "Output vector of elements"))
+        , m_task_add(_init("add", "Append input element to output vector"))
+        , m_task_clear(_init("clear", "Clear all elements from the output vector"))
+        , m_task_clear_and_add(_init("clear_and_add", "Clear output vector then add input element"))
+    {
 
         m_task_add.addRequirementsConnected({&d_outVec, &d_inElem});
         m_task_clear.addRequirementsConnected({&d_outVec});

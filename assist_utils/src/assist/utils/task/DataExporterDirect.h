@@ -88,14 +88,14 @@ public:
     Task_SaveData m_task;
 
     DataExporterDirect()
-        : d_FilePath(initLink(&d_FilePath, "filePath", "Path for output file"))
-        , d_FilePathAngular(initLink(&d_FilePathAngular, "filePathAngle", "Path for angular output file"))
-        , d_dataBlock1(initLink(&d_dataBlock1, "tipPos", "3D positions of tip to save"))
-        , d_dataBlock2(initLink(&d_dataBlock2, "ciblePos", "Target position for comparison"))
-        , d_startSaveValue(initLink(&d_startSaveValue, "saveValue", "Enable saving data"))
-        , d_endReached(initLink(&d_endReached, "endReached", "Flag indicating end of recording"))
-        , d_tangeant(initLink(&d_tangeant, "tangeant", "Tangent vector for angle computation"))
-        , d_needle(initLink(&d_needle, "needle", "Needle rigid transforms"))
+        : d_FilePath(_init(&d_FilePath, "filePath", "Path for output file"))
+        , d_FilePathAngular(_init(&d_FilePathAngular, "filePathAngle", "Path for angular output file"))
+        , d_dataBlock1(_init(&d_dataBlock1, "tipPos", "3D positions of tip to save"))
+        , d_dataBlock2(_init(&d_dataBlock2, "ciblePos", "Target position for comparison"))
+        , d_startSaveValue(_init(&d_startSaveValue, "saveValue", "Enable saving data"))
+        , d_endReached(_init(&d_endReached, "endReached", "Flag indicating end of recording"))
+        , d_tangeant(_init(&d_tangeant, "tangeant", "Tangent vector for angle computation"))
+        , d_needle(_init(&d_needle, "needle", "Needle rigid transforms"))
         , m_task(_init("save", "Save data and angles to files"))
     {
         m_task.addRequirementsConnected({

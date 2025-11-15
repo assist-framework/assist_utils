@@ -103,16 +103,16 @@ public:
     // Constructor
     // =====================================================
     MeshDifferencesLiver()
-    : d_Surface_1(initLink(&d_Surface_1, "Surface_1", "Surface 1 points"))
-    , d_Surface_2(initLink(&d_Surface_2, "Surface_2", "Surface 2 points"))
-    , d_Liver_1(initLink(&d_Liver_1, "Liver_1", "Liver 1 points"))
-    , d_Liver_2(initLink(&d_Liver_2, "Liver_2", "Liver 2 points"))
-    , d_MaxInspiration(initLink(&d_MaxInspiration, "Inspiration", "Max inspiration flag"))
-    , d_MaxExpiration(initLink(&d_MaxExpiration, "Expiration", "Max expiration flag"))
-    , d_averageSurfaceDifferences(initLink(&d_averageSurfaceDifferences, "avgdiffSurface", "Average surface difference"))
-    , d_averageVolumeDifferences(initLink(&d_averageVolumeDifferences, "avgdiffVolumes", "Average liver volume difference"))
-    , d_FilePath(initLink(&d_FilePath, "filePath", "Path to output file"))
-    , m_task_compute(_init("Compute", "Compute liver and surface differences"))
+        : d_Surface_1(_init("Surface_1", "Surface 1 points"))
+        , d_Surface_2(_init("Surface_2", "Surface 2 points"))
+        , d_Liver_1(_init("Liver_1", "Liver 1 points"))
+        , d_Liver_2(_init("Liver_2", "Liver 2 points"))
+        , d_MaxInspiration(_init("Inspiration", "Max inspiration flag"))
+        , d_MaxExpiration(_init("Expiration", "Max expiration flag"))
+        , d_averageSurfaceDifferences(_init("avgdiffSurface", "Average surface difference"))
+        , d_averageVolumeDifferences(_init("avgdiffVolumes", "Average liver volume difference"))
+        , d_FilePath(_init("filePath", "Path to output file"))
+        , m_task_compute(_init("Compute", "Compute liver and surface differences"))
     {
         m_task_compute.addRequirementsConnected({
             &d_Surface_1, &d_Surface_2, &d_averageSurfaceDifferences,

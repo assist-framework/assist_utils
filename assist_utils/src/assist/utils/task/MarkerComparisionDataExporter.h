@@ -98,15 +98,15 @@ public:
     Task_SaveData m_task;
 
     MarkerComparisionDataExporter()
-    : d_button_launch(initLink(&d_button_launch, "d_button_launch", "Launch Button"))
-    , d_FilePathMarkersClick(initLink(&d_FilePathMarkersClick, "d_FilePathMarkersClick", "Click markers file path"))
-    , d_FilePathMarkersProcess(initLink(&d_FilePathMarkersProcess, "d_FilePathMarkersProcess", "Processed markers file path"))
-    , d_FilePathMarkerErrors(initLink(&d_FilePathMarkerErrors, "d_FilePathMarkerErrors", "Marker errors file path"))
-    , d_MarkersClicked(initLink(&d_MarkersClicked, "d_MarkersClicked", "Clicked markers"))
-    , d_MarkersProcessed(initLink(&d_MarkersProcessed, "d_MarkersProcessed", "Processed markers"))
-    , d_ErrorByMarkers(initLink(&d_ErrorByMarkers, "d_ErrorByMarkers", "Per-marker errors"))
-    , d_ErrorTotal(initLink(&d_ErrorTotal, "d_ErrorTotal", "Average error"))
-    , m_task(_init("save", "Export marker comparison data when triggered"))
+        : d_button_launch(_init(&d_button_launch, "d_button_launch", "Launch Button"))
+        , d_FilePathMarkersClick(_init(&d_FilePathMarkersClick, "d_FilePathMarkersClick", "Click markers file path"))
+        , d_FilePathMarkersProcess(_init(&d_FilePathMarkersProcess, "d_FilePathMarkersProcess", "Processed markers file path"))
+        , d_FilePathMarkerErrors(_init(&d_FilePathMarkerErrors, "d_FilePathMarkerErrors", "Marker errors file path"))
+        , d_MarkersClicked(_init(&d_MarkersClicked, "d_MarkersClicked", "Clicked markers"))
+        , d_MarkersProcessed(_init(&d_MarkersProcessed, "d_MarkersProcessed", "Processed markers"))
+        , d_ErrorByMarkers(_init(&d_ErrorByMarkers, "d_ErrorByMarkers", "Per-marker errors"))
+        , d_ErrorTotal(_init(&d_ErrorTotal, "d_ErrorTotal", "Average error"))
+        , m_task(_init("save", "Export marker comparison data when triggered"))
     {}
 
 private:

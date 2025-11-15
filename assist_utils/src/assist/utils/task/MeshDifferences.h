@@ -86,14 +86,14 @@ public:
     // Constructor
     // =====================================================
     MeshDifferences()
-    : d_mesh1(initLink(&d_mesh1, "mesh1", "Input mesh 1 (list of 3D points)"))
-    , d_mesh2(initLink(&d_mesh2, "mesh2", "Input mesh 2 (list of 3D points)"))
-    , d_cible(initLink(&d_cible, "cible", "Target point in 3D space"))
-    , d_averageDifferences(initLink(&d_averageDifferences, "avg_diff", "Average positional difference between meshes"))
-    , d_ErrorTipCible(initLink(&d_ErrorTipCible, "error_tip_target", "Distance between first vertex and target point"))
-    , d_vecSize(initLink(&d_vecSize, "size", "Number of points in the meshes"))
-    , m_task_compute(_init("Compute", "Compute average positional differences between two meshes"))
-    , m_task_compute2(_init("Compute2", "Compute distance between first vertex of mesh and target point"))
+        : d_mesh1(_init(&d_mesh1, "mesh1", "Input mesh 1 (list of 3D points)"))
+        , d_mesh2(_init(&d_mesh2, "mesh2", "Input mesh 2 (list of 3D points)"))
+        , d_cible(_init(&d_cible, "cible", "Target point in 3D space"))
+        , d_averageDifferences(_init(&d_averageDifferences, "avg_diff", "Average positional difference between meshes"))
+        , d_ErrorTipCible(_init(&d_ErrorTipCible, "error_tip_target", "Distance between first vertex and target point"))
+        , d_vecSize(_init(&d_vecSize, "size", "Number of points in the meshes"))
+        , m_task_compute(_init("Compute", "Compute average positional differences between two meshes"))
+        , m_task_compute2(_init("Compute2", "Compute distance between first vertex of mesh and target point"))
     {
         m_task_compute.addRequirementsConnected({&d_mesh1, &d_mesh2, &d_averageDifferences});
         m_task_compute.addInputModification({&d_mesh1, &d_mesh2});

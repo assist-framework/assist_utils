@@ -58,10 +58,10 @@ public:
     Task_SortMarkers m_task;
 
     MarkersSorting()
-    : d_markersIn_Index(initLink(&d_markersIn_Index, "markersIn_Index", "Input vector containing marker indices"))
-    , d_markersIn_ToSort(initLink(&d_markersIn_ToSort, "markersIn_ToSort", "Input vector of markers to sort"))
-    , d_markersOut_Sorted(initLink(&d_markersOut_Sorted, "markersOut_Sorted", "Sorted output markers"))
-    , m_task(_init("Sort", "Sort markers based on the index vector"))
+        : d_markersIn_Index(_init(&d_markersIn_Index, "markersIn_Index", "Input vector containing marker indices"))
+        , d_markersIn_ToSort(_init(&d_markersIn_ToSort, "markersIn_ToSort", "Input vector of markers to sort"))
+        , d_markersOut_Sorted(_init(&d_markersOut_Sorted, "markersOut_Sorted", "Sorted output markers"))
+        , m_task(_init("Sort", "Sort markers based on the index vector"))
     {
         m_task.addRequirementsConnected({&d_markersIn_Index, &d_markersIn_ToSort, &d_markersOut_Sorted});
     }

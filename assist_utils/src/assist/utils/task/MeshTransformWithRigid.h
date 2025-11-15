@@ -60,9 +60,9 @@ public:
     // Constructor
     // =====================================================
     MeshTransformWithRigid()
-        : d_mesh1(initLink(&d_mesh1, "meshIn", "Input mesh to be transformed"))
-        , d_rigid(initLink(&d_rigid, "rigid", "Rigid transformation"))
-        , d_mesh2(initLink(&d_mesh2, "meshOut", "Transformed output mesh"))
+        : d_mesh1(_init(&d_mesh1, "meshIn", "Input mesh to be transformed"))
+        , d_rigid(_init(&d_rigid, "rigid", "Rigid transformation"))
+        , d_mesh2(_init(&d_mesh2, "meshOut", "Transformed output mesh"))
         , m_task_transform(_init("Transform", "Apply rigid transformation to input mesh"))
     {
         m_task_transform.addRequirementsConnected({&d_mesh1, &d_rigid, &d_mesh2});

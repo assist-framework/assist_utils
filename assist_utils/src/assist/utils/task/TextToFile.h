@@ -38,8 +38,8 @@ public:
     Task_TextToFile m_task;
 
     TextToFile()
-    : d_textfile(initLink(&d_textfile, "texfile", "Output TextFile to store string data"))
-    , d_in(initLink(&d_in, "script", "Input numeric value to convert to text"))
+    : d_textfile(_init("textfile", "Output TextFile to store string data"))
+    , d_in(_init("script", "Input numeric value to convert to text"))
     , m_task(_init("TextToFile", "Convert a numeric input to a TextFile output upon receiving any signal"))
     {
         m_task.addRequirementsConnected({&d_textfile, &d_in});

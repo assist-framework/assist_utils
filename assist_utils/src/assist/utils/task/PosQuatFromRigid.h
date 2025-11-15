@@ -39,10 +39,10 @@ public:
     Task_PosQuatFromRigid m_task;
 
     PosQuatFromRigid()
-    : d_position(initLink(&d_position, "position", "Output position extracted from rigid"))
-    , d_quat(initLink(&d_quat, "quat", "Output orientation as quaternion from rigid"))
-    , d_rigid(initLink(&d_rigid, "rigid", "Input rigid body to extract position and orientation"))
-    , m_task(_init("Compute", "Compute position and quaternion from rigid input"))
+        : d_position(_init("position", "Output position extracted from rigid body"))
+        , d_quat(_init("quat", "Output orientation as quaternion from rigid body"))
+        , d_rigid(_init("rigid", "Input rigid body to extract position and orientation"))
+        , m_task(_init("Compute", "Compute position and quaternion from rigid input"))
     {
         // Task requirements
         m_task.addRequirementsConnected({&d_rigid, &d_position, &d_quat});

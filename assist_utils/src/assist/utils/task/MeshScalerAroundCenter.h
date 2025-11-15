@@ -57,10 +57,10 @@ public:
     Task_ScaleMesh m_task;
 
     MeshScalerAroundCenter()
-        : d_sourceMesh(initLink(&d_sourceMesh, "mesh", "Source mesh points"))
-        , d_MeshToScale(initLink(&d_MeshToScale, "meshToScale", "Mesh points to scale"))
-        , d_MeshScaled(initLink(&d_MeshScaled, "meshScaled", "Output scaled mesh points"))
-        , d_scale(initLink(&d_scale, "scale", "Scaling factor"))
+        : d_sourceMesh(_init("mesh", "Source mesh points"))
+        , d_MeshToScale(_init("meshToScale", "Mesh points to scale"))
+        , d_MeshScaled(_init("meshScaled", "Output scaled mesh points"))
+        , d_scale(_init("scale", "Scaling factor"))
         , m_task(_init("Scale", "Scale mesh around its bounding box center"))
     {
         m_task.addRequirementsConnected({&d_sourceMesh, &d_MeshToScale, &d_MeshScaled, &d_scale});

@@ -56,12 +56,12 @@ public:
     // Constructor
     // -----------------------------------------------
     RigidDiff()
-    : d_rigid_in_A(initLink(&d_rigid_in_A, "in_A", "Input rigid transform A"))
-    , d_rigid_in_B(initLink(&d_rigid_in_B, "in_B", "Input rigid transform B"))
-    , d_pos_diff(initLink(&d_pos_diff, "pos_diff", "Position difference magnitude"))
-    , d_angle_diff(initLink(&d_angle_diff, "angle_diff", "Angular difference in radians"))
-    , m_task(_init("Compute", "Compute rigid transformation difference")) {
-
+        : d_rigid_in_A(_init("in_A", "Input rigid transform A"))
+        , d_rigid_in_B(_init("in_B", "Input rigid transform B"))
+        , d_pos_diff(_init("pos_diff", "Position difference magnitude"))
+        , d_angle_diff(_init("angle_diff", "Angular difference in radians"))
+        , m_task(_init("Compute", "Compute rigid transformation difference"))
+    {
         m_task.addRequirementsConnected({&d_rigid_in_A, &d_rigid_in_B, &d_pos_diff, &d_angle_diff});
 
         m_task.addInputModification({&d_rigid_in_A, &d_rigid_in_B});

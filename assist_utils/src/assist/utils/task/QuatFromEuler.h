@@ -45,9 +45,9 @@ public:
     Task_QuatFromEuler m_task;
 
     QuatFromEuler()
-    : d_euler(initLink(&d_euler, "euler", "Input Euler angles in degrees"))
-    , d_quat(initLink(&d_quat, "quat", "Output quaternion converted from Euler angles"))
-    , m_task(_init("Compute", "Compute quaternion from input Euler angles"))
+        : d_euler(_init("euler", "Input Euler angles in degrees"))
+        , d_quat(_init("quat", "Output quaternion converted from Euler angles"))
+        , m_task(_init("Compute", "Compute quaternion from input Euler angles"))
     {
         // Task requirements
         m_task.addRequirementsConnected({&d_euler, &d_quat});

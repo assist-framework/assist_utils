@@ -49,10 +49,10 @@ public:
     // Constructor
     // =====================================================
     MarkersPosRecord()
-    : d_confirmMarkerPos(initLink(&d_confirmMarkerPos, "confirmMarkerPos", "Confirm marker positions"))
-    , d_currentMarkersPos(initLink(&d_currentMarkersPos, "currentMarkerPos", "Current markers positions"))
-    , d_markersPosToTrack(initLink(&d_markersPosToTrack, "markersPosToTrack", "Positions to track"))
-    , m_task_getMarkerPosToTrack(_init("getMarkerPosToTrack", "Copy confirmed marker positions to tracking vector"))
+        : d_confirmMarkerPos(_init("confirmMarkerPos", "Confirm marker positions"))
+        , d_currentMarkersPos(_init("currentMarkerPos", "Current markers positions"))
+        , d_markersPosToTrack(_init("markersPosToTrack", "Positions to track"))
+        , m_task_getMarkerPosToTrack(_init("getMarkerPosToTrack", "Copy confirmed marker positions to tracking vector"))
     {
         m_task_getMarkerPosToTrack.addRequirementsConnected({&d_confirmMarkerPos, &d_currentMarkersPos, &d_markersPosToTrack});
         m_task_getMarkerPosToTrack.addInputModification({ &d_confirmMarkerPos });

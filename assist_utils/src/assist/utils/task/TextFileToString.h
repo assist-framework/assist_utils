@@ -37,9 +37,9 @@ public:
     Task_TextFileToString m_task;
 
     TextFileToString()
-    : d_texfile(initLink(&d_texfile, "texfile", "Input text file to convert to string"))
-    , d_string(initDataOut(&d_string, "script", "Output string containing file text"))
-    , m_task(_init("TextFileToString", "Convert a TextFile input to a string output"))
+        : d_texfile(_init("texfile", "Input text file to convert to string"))
+        , d_string(_init("script", "Output string containing file text"))
+        , m_task(_init("TextFileToString", "Convert a TextFile input to a string output"))
     {
         m_task.addRequirementsConnected({&d_texfile});
         m_task.addInputModification({&d_texfile});

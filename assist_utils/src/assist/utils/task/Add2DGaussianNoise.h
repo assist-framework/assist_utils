@@ -58,12 +58,12 @@ public:
     Task_AddNoise m_task;
 
     Add2DGaussianNoise()
-    : d_input(initLink(&d_input, "input", "Input 2D points"))
-    , d_output(initLink(&d_output, "output", "Output 2D points with added Gaussian noise"))
-    , d_updateNoise(initParams(&d_updateNoise, true, "updateNoise", "Whether to update the noise each execution"))
-    , d_bias(initParams(&d_bias, Vec2f(0,0), "bias", "Mean of Gaussian noise in x and y"))
-    , d_std(initParams(&d_std, Vec2f(1,1), "std", "Standard deviation of Gaussian noise in x and y"))
-    , m_task(_init("Compute", "Add Gaussian noise to 2D points"))
+        : d_input(_init(&d_input, "input", "Input 2D points"))
+        , d_output(_init(&d_output, "output", "Output 2D points with added Gaussian noise"))
+        , d_updateNoise(_init(true, "updateNoise", "Whether to update the noise on each execution"))
+        , d_bias(_init(Vec2f(0,0), "bias", "Mean of Gaussian noise in x and y"))
+        , d_std(_init(Vec2f(1,1), "std", "Standard deviation of Gaussian noise in x and y"))
+        , m_task(_init("Compute", "Add Gaussian noise to 2D points"))
     {
         m_task.addRequirementsConnected({&d_input,&d_output});
     }

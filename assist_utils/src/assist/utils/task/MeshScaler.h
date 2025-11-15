@@ -82,12 +82,12 @@ public:
     // Constructor
     // =====================================================
     MeshScaler()
-        : d_sourceMesh(initLink(&d_sourceMesh, "mesh", "Input source mesh"))
-        , d_targetMesh(initLink(&d_targetMesh, "meshTarget", "Target mesh"))
-        , d_sourceMeshScaled(initLink(&d_sourceMeshScaled, "meshScaled", "Scaled mesh output"))
-        , d_distance(initLink(&d_distance, "distance1", "Distance metric 1"))
-        , d_distance2(initLink(&d_distance2, "distance2", "Distance metric 2"))
-        , d_scale(initLink(&d_scale, "scale", "Manual scale factor"))
+        : d_sourceMesh(_init(&d_sourceMesh, "mesh", "Input source mesh"))
+        , d_targetMesh(_init(&d_targetMesh, "meshTarget", "Target mesh"))
+        , d_sourceMeshScaled(_init(&d_sourceMeshScaled, "meshScaled", "Scaled mesh output"))
+        , d_distance(_init(&d_distance, "distance1", "Distance metric 1"))
+        , d_distance2(_init(&d_distance2, "distance2", "Distance metric 2"))
+        , d_scale(_init(&d_scale, "scale", "Manual scale factor"))
         , m_task_hausdorff(_init("ScaleByHausdorffDistance", "Scale source mesh to target using Hausdorff distance"))
         , m_task_manual(_init("ScaleManual", "Apply manual scaling factor to source mesh"))
     {

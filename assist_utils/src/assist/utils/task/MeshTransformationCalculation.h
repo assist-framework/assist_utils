@@ -147,11 +147,11 @@ public:
     Task_Compute m_task_compute{_init("Compute", "Compute ICP transformation between two meshes")};
 
     MeshTransformationCalculation()
-        : d_mesh1(initLink(&d_mesh1, "mesh1", "Source mesh"))
-        , d_mesh2(initLink(&d_mesh2, "mesh2", "Target mesh"))
-        , d_translation(initLink(&d_translation, "translation", "Computed translation"))
-        , d_rotation(initLink(&d_rotation, "rotation", "Computed rotation"))
-        , d_transformationMatrix(initLink(&d_transformationMatrix, "transformationMatrix", "Computed 4x4 transformation"))
+        : d_mesh1(_init(&d_mesh1, "mesh1", "Source mesh"))
+        , d_mesh2(_init(&d_mesh2, "mesh2", "Target mesh"))
+        , d_translation(_init(&d_translation, "translation", "Computed translation"))
+        , d_rotation(_init(&d_rotation, "rotation", "Computed rotation"))
+        , d_transformationMatrix(_init(&d_transformationMatrix, "transformationMatrix", "Computed 4x4 transformation"))
     {
         m_task_compute.addRequirementsConnected({
             &d_mesh1, &d_mesh2, &d_translation, &d_rotation, &d_transformationMatrix

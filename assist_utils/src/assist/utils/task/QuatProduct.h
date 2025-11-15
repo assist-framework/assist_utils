@@ -39,10 +39,10 @@ public:
     Task_QuatProduct m_task;
 
     QuatProduct()
-    : d_quat_in_A(initLink(&d_quat_in_A, "in_A", "First input quaternion"))
-    , d_quat_in_B(initLink(&d_quat_in_B, "in_B", "Second input quaternion"))
-    , d_quat_out(initLink(&d_quat_out, "quat_out", "Output quaternion product"))
-    , m_task(_init("Compute", "Compute the quaternion product of two input quaternions"))
+        : d_quat_in_A(_init("in_A", "First input quaternion"))
+        , d_quat_in_B(_init("in_B", "Second input quaternion"))
+        , d_quat_out(_init("quat_out", "Output quaternion product"))
+        , m_task(_init("Compute", "Compute the quaternion product of two input quaternions"))
     {
         m_task.addRequirementsConnected({&d_quat_in_A, &d_quat_in_B, &d_quat_out});
         m_task.addInputModification({&d_quat_in_A, &d_quat_in_B});

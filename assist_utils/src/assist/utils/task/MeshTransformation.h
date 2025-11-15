@@ -61,9 +61,9 @@ public:
     // Constructor
     // =====================================================
     MeshTransformation()
-        : d_mesh1(initLink(&d_mesh1, "mesh1", "Input mesh to transform"))
-        , d_transformationMatrix(initLink(&d_transformationMatrix, "transformationMatrix", "4x4 transformation matrix"))
-        , d_mesh2(initLink(&d_mesh2, "mesh2", "Transformed mesh output"))
+        : d_mesh1(_init("mesh1", "Input mesh to transform"))
+        , d_transformationMatrix(_init("transformationMatrix", "4x4 transformation matrix"))
+        , d_mesh2(_init("mesh2", "Transformed mesh output"))
         , m_task_compute(_init("Compute", "Apply a 4x4 transformation matrix to the input mesh"))
     {
         m_task_compute.addRequirementsConnected({
