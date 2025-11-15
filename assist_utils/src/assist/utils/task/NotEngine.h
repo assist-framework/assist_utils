@@ -72,7 +72,7 @@ public:
     Task_Propagate m_task;
 
     InOutEngine()
-    : d_inout(initLink(&d_inout, "inout", "InOut boolean value"))
+    : d_inout(initLink(&d_inout, true, "inout", "InOut boolean value"))
     , d_list(initLink(&d_list, "list","a list"))
     , m_task(_init("PropagateTask", "Propagate boolean value"))
     {
