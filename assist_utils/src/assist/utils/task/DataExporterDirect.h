@@ -36,7 +36,8 @@ public:
             , public core::TaskInput<core::TaskInput_OnAnySignal, core::TaskInput_OnTaskValidation> {
     public:
         Task_SaveData(const core::BaseInitTask& init)
-        : LocalTaskType(init)
+        : TaskInput_OnAnySignal("signal")
+        , LocalTaskType(init)
         {}
 
         void on_any_signal() override {

@@ -28,7 +28,9 @@ public:
                      public core::TaskInput<core::TaskInput_OnAnySignal> {
     public:
         Task_Add(const core::BaseInitTask& init)
-        : core::LocalTask<AddToVector<T>>(init) {}
+        : core::TaskInput_OnAnySignal("signal")
+        , core::LocalTask<AddToVector<T>>(init)
+        {}
 
         void on_any_signal() override {
             auto& vec = this->owner()->d_outVec.beginEdit();
@@ -45,7 +47,8 @@ public:
                      , public core::TaskInput<core::TaskInput_OnAnySignal> {
     public:
         Task_Clear(const core::BaseInitTask& init)
-        : core::LocalTask<AddToVector<T>>(init) {}
+        : core::TaskInput_OnAnySignal("signal")
+        , core::LocalTask<AddToVector<T>>(init){}
 
         void on_any_signal() override {
             this->owner()->d_outVec.beginEdit().clear();
@@ -65,7 +68,8 @@ public:
             , public core::TaskInput<core::TaskInput_OnAnySignal> {
     public:
         Task_ClearAndAdd(const core::BaseInitTask& init)
-        : core::LocalTask<AddToVector<T>>(init) {}
+        : core::TaskInput_OnAnySignal("signal")
+        , core::LocalTask<AddToVector<T>>(init) {}
 
         void on_any_signal() override {
             // Clear

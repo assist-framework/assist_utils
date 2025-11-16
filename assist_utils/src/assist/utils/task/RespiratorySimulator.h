@@ -24,7 +24,8 @@ public:
     core::DataLinkIn<bool> d_start;
 
     RespiratorySimulator()
-        : d_markers(initLink(&d_markers, "markers", "Input marker positions"))
+        : core::TaskInput_OnSignal<core::RTEvent>("rt_event")
+        , d_markers(initLink(&d_markers, "markers", "Input marker positions"))
         , d_markersOut(initLink(&d_markersOut, "markersOut", "Output marker positions after displacement"))
         , d_amplitude(initLink(&d_amplitude, "amplitude", "Maximum displacement amplitude"))
         , d_dx(initLink(&d_dx, "d_dx", "Incremental displacement per tick"))

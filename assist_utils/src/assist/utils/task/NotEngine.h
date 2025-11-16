@@ -92,7 +92,8 @@ public:
                            , public core::TaskInput<core::TaskInput_OnAnySignal> {
     public:
         Task_PrintSignal(const core::BaseInitTask & init)
-        : LocalTaskType(init) {}
+        : core::TaskInput_OnAnySignal("signal")
+        , LocalTaskType(init) {}
 
         void on_any_signal() override {
             std::cout << "PRINT SIGNAL: "
@@ -103,21 +104,14 @@ public:
 
     class Task_PrintSingleSignal : public core::LocalTask<PrintSignal>
                            , public core::TaskRequirement<>
-                           , public core::TaskInput<
-                            core::TaskInput_OnSignal<core::RTEvent>
-                            , core::TaskInput_OnSignal<core::TaskEvent_Modification>
-                            > {
+                           , public core::TaskInput<core::TaskInput_OnAnySignal> {
     public:
         Task_PrintSingleSignal(const core::BaseInitTask & init)
-        : LocalTaskType(init) {}
+        : core::TaskInput_OnAnySignal("signal")
+        , LocalTaskType(init) {}
 
-        void on_signal(core::RTEvent*) override {
+        void on_any_signal() override {
             std::cout << "PRINT RT SIGNAL: "
-                      << "signal triggered" // simplified
-                      << std::endl;
-        }
-        void on_signal(core::TaskEvent_Modification*) override {
-            std::cout << "PRINT Modif SIGNAL: "
                       << "signal triggered" // simplified
                       << std::endl;
         }

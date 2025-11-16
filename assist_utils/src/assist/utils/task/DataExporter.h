@@ -41,7 +41,8 @@ public:
     std::ofstream* outfileMarkersDiff = nullptr;
 
     DataExporter()
-        : d_FilePath(_init("filePath", "File path for position data"))
+        : TaskInput_OnAnySignal("signal")
+        , d_FilePath(_init("filePath", "File path for position data"))
         , d_FilePathAngular(_init("filePathAngle", "File path for angular data"))
         , d_FilePathStress(_init("filePathStress", "File path for stress data"))
         , d_FilePathMarkersDiff(_init("filePathMarkersDiff", "File path for markers difference"))

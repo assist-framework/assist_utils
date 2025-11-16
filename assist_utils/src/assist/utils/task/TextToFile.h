@@ -20,7 +20,8 @@ public:
     {
     public:
         Task_TextToFile(const core::BaseInitTask & init)
-            : LocalTaskType(init)
+        : core::TaskInput_OnAnySignal("signal")
+        , LocalTaskType(init)
         {}
 
         void on_any_signal() override {
