@@ -30,13 +30,17 @@ public:
     {
         addRequirementsConnected({&d_input,&d_output});
         // addRequirementsDataValid({&d_input});
-        addInputModification({&d_input},&on_modification);
+        addInputModification({&d_input});
 
-        addInputModification({&d_test},&update_test);
+        addInput({&d_test},core::make_trampoline<&NotEngine::update_test>());
+
+//        addInput({&d_test},[](core::TaskEvent_Modification*) {
+//            std::cout << "TOTO" << std::endl;
+//        });
     }
 
     void update_test(core::TaskEvent_Modification* ) {
-
+        std::cout << "TOTO" << std::endl;
     }
 
     void on_modification(core::TaskEvent_Modification* ) override {
