@@ -32,11 +32,11 @@ public:
         // addRequirementsDataValid({&d_input});
         addInputModification({&d_input});
 
-        addInput({&d_test},core::make_trampoline<&NotEngine::update_test>());
+        // addInput({&d_test},core::make_callback<&NotEngine::update_test>());
 
-//        addInput({&d_test},[](core::TaskEvent_Modification*) {
-//            std::cout << "TOTO" << std::endl;
-//        });
+        addInput({&d_test}, [](void*, core::TaskEvent_Modification*) {
+            std::cout << "TOTO" << std::endl;
+        });
     }
 
     void update_test(core::TaskEvent_Modification* ) {
