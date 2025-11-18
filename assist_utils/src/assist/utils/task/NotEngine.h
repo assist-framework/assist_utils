@@ -34,7 +34,7 @@ public:
 
         // addInput({&d_test},core::make_callback<&NotEngine::update_test>());
 
-        addInput({&d_test}, [](void*, core::TaskEvent_Modification*) {
+        addInput({&d_test}, [](core::TaskEvent_Modification*) {
             std::cout << "TOTO" << std::endl;
         });
     }
