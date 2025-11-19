@@ -1,56 +1,38 @@
 #pragma once
 
 #include <assist/core/model/Base.h>
-#include <assist/core/model/nodes/TaskNode.h>
+#include <assist/core/model/nodes/SimpleTaskNode.h>
 #include <assist/core/type/Quat.h>
 #include <assist/core/type/RigidTypes.h>
 #include <assist/core/model/tasks/TaskRequirements.h>
 
 namespace assist::utils {
 
-class PosQuatFromRigid : public core::TaskNode {
+class PosQuatFromRigid : public core::SimpleTaskNode
+                       , public core::TaskPolicy<core::TaskRequirement_Connected,core::TaskInput_OnModification,core::TaskInput_OnTaskValidation> {
 public:
 
     core::DataLinkOut<Vector3> d_position;
-    core::DataLinkOut<Quat> d_quat;
+    core::DataLinkOut<Quat>    d_quat;
     core::DataLinkIn<Rigid3dTypes> d_rigid;
-
-    // Internal task class
-    class Task_PosQuatFromRigid
-        : public core::LocalTask<PosQuatFromRigid>
-        , public core::TaskRequirement<core::TaskRequirement_Connected>
-        , public core::TaskInput<core::TaskInput_OnModification, core::TaskInput_OnTaskValidation>
-    {
-    public:
-        Task_PosQuatFromRigid(const core::BaseInitTask & init)
-            : LocalTaskType(init)
-        {}
-
-        void on_modification(core::TaskEvent_Modification *) override {
-            m_owner->d_position.setValue(m_owner->d_rigid.getValue().getCenter());
-            m_owner->d_quat.setValue(m_owner->d_rigid.getValue().getOrientation());
-        }
-
-        void on_validation(core::TaskEvent_TaskValidation * ev) override {
-            on_modification(nullptr);
-        }
-    };
-
-    Task_PosQuatFromRigid m_task;
 
     PosQuatFromRigid()
         : d_position(_init("position", "Output position extracted from rigid body"))
         , d_quat(_init("quat", "Output orientation as quaternion from rigid body"))
         , d_rigid(_init("rigid", "Input rigid body to extract position and orientation"))
-        , m_task(_init("Compute", "Compute position and quaternion from rigid input"))
     {
-        // Task requirements
-        m_task.addRequirementsConnected({&d_rigid, &d_position, &d_quat});
-
-        // Inputs for triggering the task
-        m_task.addInputModification({&d_rigid});
+        addRequirementsConnected({&d_rigid, &d_position, &d_quat});
+        addInputModification({&d_rigid});
     }
 
+    void on_modification(core::TaskEvent_Modification*) override {
+        d_position.setValue(d_rigid.getValue().getCenter());
+        d_quat.setValue(d_rigid.getValue().getOrientation());
+    }
+
+    void on_validation(core::TaskEvent_TaskValidation*) override {
+        on_modification(nullptr);
+    }
 };
 
 }

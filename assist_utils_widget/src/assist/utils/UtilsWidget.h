@@ -1,8 +1,6 @@
 #pragma once
 
 #include <assist/utils/data/Button.h>
-#include <assist/utils/data/PointSelector.h>
-#include <assist/utils/data/AngleSelector.h>
 #include <assist/visual/widget/WidgetData.h>
 #include <math.h>
 
@@ -28,79 +26,79 @@ public:
 
 };
 
-class PointSelectorWidget : public visual::TBaseWidgetData<PointSelector> {
-public:
+// class PointSelectorWidget : public visual::TBaseWidgetData<PointSelector> {
+// public:
 
-    PointSelectorWidget(core::Base * d)
-    : TBaseWidgetData<PointSelector>(d) {}
+//     PointSelectorWidget(core::Base * d)
+//     : TBaseWidgetData<PointSelector>(d) {}
 
-    void draw(float /*w*/, float /*h*/) {
-        const PointSelector * d = this->getValue();
-        if (!d) return;
+//     void draw(float /*w*/, float /*h*/) {
+//         const PointSelector * d = this->getValue();
+//         if (!d) return;
 
-        const PointSelector & data = *d;
+//         const PointSelector & data = *d;
 
-        int size = data.size();
-        if (ImGui::InputInt("size", &size)) {
-            if (/*PointSelector * point = */this->beginEdit()) {
-//                joints->resize(size);
-                this->endEdit();
-            }
-        }
+//         int size = data.size();
+//         if (ImGui::InputInt("size", &size)) {
+//             if (/*PointSelector * point = */this->beginEdit()) {
+// //                joints->resize(size);
+//                 this->endEdit();
+//             }
+//         }
 
-        m_name.resize(data.size());
+//         m_name.resize(data.size());
 
-        for (unsigned i=0;i<data.size();i++) {
-            float v = data[i];
-            m_name[i] = std::string("Point") + std::to_string(i);
-            if (ImGui::SliderFloat(m_name[i].c_str(), &v, -1000,1000)) {
-                if (auto point = this->beginEdit()) {
-                    (*point)[i] = v;
-                    this->endEdit();
-                }
-            }
-        }
-    }
+//         for (unsigned i=0;i<data.size();i++) {
+//             float v = data[i];
+//             m_name[i] = std::string("Point") + std::to_string(i);
+//             if (ImGui::SliderFloat(m_name[i].c_str(), &v, -1000,1000)) {
+//                 if (auto point = this->beginEdit()) {
+//                     (*point)[i] = v;
+//                     this->endEdit();
+//                 }
+//             }
+//         }
+//     }
 
-protected:
-    std::vector<std::string> m_name;
-};
+// protected:
+//     std::vector<std::string> m_name;
+// };
 
-class AngleSelectorWidget : public visual::TBaseWidgetData<AngleSelector> {
-public:
+// class AngleSelectorWidget : public visual::TBaseWidgetData<AngleSelector> {
+// public:
 
-    AngleSelectorWidget(core::Base * d)
-    : TBaseWidgetData<AngleSelector>(d) {}
+//     AngleSelectorWidget(core::Base * d)
+//     : TBaseWidgetData<AngleSelector>(d) {}
 
-    void draw(float /*w*/, float /*h*/) {
-        const AngleSelector * d = this->getValue();
-        if (!d) return;
+//     void draw(float /*w*/, float /*h*/) {
+//         const AngleSelector * d = this->getValue();
+//         if (!d) return;
 
-        const AngleSelector & data = *d;
+//         const AngleSelector & data = *d;
 
-        int size = data.size();
-        if (ImGui::InputInt("size", &size)) {
-            if (this->beginEdit()) {
-                this->endEdit();
-            }
-        }
+//         int size = data.size();
+//         if (ImGui::InputInt("size", &size)) {
+//             if (this->beginEdit()) {
+//                 this->endEdit();
+//             }
+//         }
 
-        m_name.resize(data.size());
+//         m_name.resize(data.size());
 
-        for (unsigned i=0;i<data.size();i++) {
-            float v = data[i];
-            m_name[i] = std::string("Angle") + " " +  std::to_string(i);
-            if (ImGui::SliderFloat(m_name[i].c_str(), &v, -M_PI, M_PI)) {
-                if (auto point = this->beginEdit()) {
-                    (*point)[i] = v;
-                    this->endEdit();
-                }
-            }
-        }
-    }
+//         for (unsigned i=0;i<data.size();i++) {
+//             float v = data[i];
+//             m_name[i] = std::string("Angle") + " " +  std::to_string(i);
+//             if (ImGui::SliderFloat(m_name[i].c_str(), &v, -M_PI, M_PI)) {
+//                 if (auto point = this->beginEdit()) {
+//                     (*point)[i] = v;
+//                     this->endEdit();
+//                 }
+//             }
+//         }
+//     }
 
-protected:
-    std::vector<std::string> m_name;
-};
+// protected:
+//     std::vector<std::string> m_name;
+// };
 
 }

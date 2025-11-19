@@ -15,8 +15,7 @@ namespace assist::utils {
 // NotEngine: inverts a boolean value
 //--------------------
 class NotEngine : public core::SimpleTaskNode
-                , public core::TaskRequirement<core::TaskRequirement_Connected/*,core::TaskRequirement_DataValid*/>
-                , public core::TaskInput<core::TaskInput_OnModification, core::TaskInput_OnTaskValidation>
+                , public core::TaskPolicy<core::TaskRequirement_Connected,core::TaskInput_OnModification,core::TaskInput_OnTaskValidation>
 {
 public:
     core::DataLinkIn<bool>  d_input;
@@ -29,112 +28,66 @@ public:
         , d_output(_init("output", "Inverted boolean output"))
     {
         addRequirementsConnected({&d_input,&d_output});
-        // addRequirementsDataValid({&d_input});
-        addInputModification({&d_input});
-
-        // addInput({&d_test},core::make_callback<&NotEngine::update_test>());
-
-        addInput({&d_test}, [](core::TaskEvent_Modification*) {
-            std::cout << "TOTO" << std::endl;
-        });
-    }
-
-    void update_test(core::TaskEvent_Modification* ) {
-        std::cout << "TOTO" << std::endl;
+        addInputModification({&d_input,&d_test});
     }
 
     void on_modification(core::TaskEvent_Modification* ) override {
-        bool val = d_input.getValue();
-        d_output.setValue(!val);
+        d_output.setValue(!d_input.getValue());
     }
 
     void on_validation(core::TaskEvent_TaskValidation* ) override {
         on_modification(nullptr);
     }
-
 };
 
 //--------------------
 // InOutEngine: propagates a boolean value (InOut)
 //--------------------
-class InOutEngine : public core::TaskNode {
+class InOutEngine : public core::SimpleTaskNode
+                  , public core::TaskPolicy<core::TaskRequirement_Connected,core::TaskInput_OnModification,core::TaskInput_OnTaskValidation>
+{
 public:
     core::DataLinkInOut<bool> d_inout;
     core::DataListInput<bool> d_list;
 
-    class Task_Propagate : public core::LocalTask<InOutEngine>
-                         , public core::TaskRequirement<core::TaskRequirement_Connected>
-                         , public core::TaskInput<core::TaskInput_OnModification, core::TaskInput_OnTaskValidation> {
-    public:
-        Task_Propagate(const core::BaseInitTask & init)
-        : LocalTaskType(init) {}
-
-        void on_modification(core::TaskEvent_Modification* ) override {
-            bool val = m_owner->d_inout.getValue();
-            m_owner->d_inout.setValue(val); // propagate unchanged
-        }
-
-        void on_validation(core::TaskEvent_TaskValidation* ) override {
-            on_modification(nullptr);
-        }
-    };
-
-    Task_Propagate m_task;
-
     InOutEngine()
         : d_inout(_init(true, "inout", "InOut boolean value"))
         , d_list(_init("list", "Boolean list input"))
-        , m_task(_init("PropagateTask", "Propagate boolean value"))
     {
-        m_task.addInputModification({&d_inout});
+        addInputModification({&d_inout});
     }
 
+    void on_modification(core::TaskEvent_Modification* ) override {
+        bool val = d_inout.getValue();
+        d_inout.setValue(val); // propagate unchanged
+    }
+
+    void on_validation(core::TaskEvent_TaskValidation* ) override {
+        on_modification(nullptr);
+    }
 };
 
 //--------------------
 // PrintSignal: prints the received signal
 //--------------------
-class PrintSignal : public core::TaskNode {
+class PrintSignal : public core::SimpleTaskNode,
+                    public core::TaskPolicy<core::TaskInput_OnAnySignal,core::TaskInput_OnSignal<core::RTEvent>>
+{
 public:
 
-    class Task_PrintSignal : public core::LocalTask<PrintSignal>
-                           , public core::TaskRequirement<>
-                           , public core::TaskInput<core::TaskInput_OnAnySignal> {
-    public:
-        Task_PrintSignal(const core::BaseInitTask & init)
-        : core::TaskInput_OnAnySignal("signal")
-        , LocalTaskType(init) {}
-
-        void on_any_signal() override {
-            std::cout << "PRINT SIGNAL: "
-                      << "signal triggered" // simplified
-                      << std::endl;
-        }
-    };
-
-    class Task_PrintSingleSignal : public core::LocalTask<PrintSignal>
-                           , public core::TaskRequirement<>
-                           , public core::TaskInput<core::TaskInput_OnSignal<core::RTEvent>> {
-    public:
-        Task_PrintSingleSignal(const core::BaseInitTask & init)
-        : core::TaskInput_OnSignal<core::RTEvent>("signal")
-        , LocalTaskType(init) {}
-
-        void on_signal(core::RTEvent*) override {
-            std::cout << "PRINT RT SIGNAL: "
-                      << "signal triggered" // simplified
-                      << std::endl;
-        }
-    };
-
-    Task_PrintSignal m_task;
-    Task_PrintSingleSignal m_task2;
-
     PrintSignal()
-        : m_task(_init("PrintSignalTask", "Print a received signal"))
-        , m_task2(_init("PrintSingleSignalTask", "Print a specific received signal"))
-    {}
+    : core::TaskInput_OnSignal<core::RTEvent>("signal")
+    , core::TaskInput_OnAnySignal("any_signal") {}
 
+    // Triggered when ANY signal arrives
+    void on_any_signal() override {
+        std::cout << "PRINT SIGNAL: signal triggered" << std::endl;
+    }
+
+    // Triggered on a specific RTEvent signal
+    void on_signal(core::RTEvent*) override {
+        std::cout << "PRINT RT SIGNAL: signal triggered" << std::endl;
+    }
 };
 
 } // namespace assist::utils
