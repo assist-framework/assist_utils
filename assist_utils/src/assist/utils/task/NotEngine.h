@@ -49,10 +49,12 @@ class InOutEngine : public core::SimpleTaskNode
 public:
     core::DataLinkInOut<bool> d_inout;
     core::DataListInput<bool> d_list;
+    core::SignalOut<int> d_sig;
 
     InOutEngine()
         : d_inout(_init(true, "inout", "InOut boolean value"))
         , d_list(_init("list", "Boolean list input"))
+        , d_sig(_init("sig"," sig"))
     {
         addInputModification({&d_inout});
     }
@@ -71,12 +73,13 @@ public:
 // PrintSignal: prints the received signal
 //--------------------
 class PrintSignal : public core::SimpleTaskNode,
-                    public core::TaskPolicy<core::TaskInput_OnAnySignal,core::TaskInput_OnSignal<core::RTEvent>>
+                    public core::TaskPolicy<core::TaskInput_OnAnySignal, core::TaskInput_OnSignal<core::TaskEvent_Modification>,core::TaskInput_OnSignal<core::RTEvent>>
 {
 public:
 
     PrintSignal()
     : core::TaskInput_OnSignal<core::RTEvent>("signal")
+    , core::TaskInput_OnSignal<core::TaskEvent_Modification>("signal")
     , core::TaskInput_OnAnySignal("any_signal") {}
 
     // Triggered when ANY signal arrives
@@ -87,6 +90,10 @@ public:
     // Triggered on a specific RTEvent signal
     void on_signal(core::RTEvent*) override {
         std::cout << "PRINT RT SIGNAL: signal triggered" << std::endl;
+    }
+
+    void on_signal(core::TaskEvent_Modification*) override {
+        std::cout << "PRINT MODIF SIGNAL: signal triggered" << std::endl;
     }
 };
 
