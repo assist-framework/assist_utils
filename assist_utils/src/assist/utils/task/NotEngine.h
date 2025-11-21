@@ -78,9 +78,9 @@ class PrintSignal : public core::SimpleTaskNode,
 public:
 
     PrintSignal()
-    : core::TaskInput_OnSignal<core::RTEvent>("signal")
+    : core::TaskInput_OnAnySignal("any_signal")
     , core::TaskInput_OnSignal<core::TaskEvent_Modification>("signal")
-    , core::TaskInput_OnAnySignal("any_signal") {}
+    , core::TaskInput_OnSignal<core::RTEvent>("signal") {}
 
     // Triggered when ANY signal arrives
     void on_any_signal() override {
