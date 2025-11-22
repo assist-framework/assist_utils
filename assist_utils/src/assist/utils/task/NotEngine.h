@@ -29,6 +29,11 @@ public:
     {
         addRequirementsConnected({&d_input,&d_output});
         addInputModification({&d_input,&d_test});
+
+        installTask("Dynamic_task_1","This is a dynamic task")
+        .addInput<core::TaskInput_OnAnySignal>("toto",core::make_trampoline<&NotEngine::toto>(),this)
+        // .addRequirement<core::TaskRequirement_Connected>(&d_input)
+        ;
     }
 
     void on_modification(core::TaskEvent_Modification* ) override {
@@ -37,6 +42,10 @@ public:
 
     void on_validation(core::TaskEvent_TaskValidation* ) override {
         on_modification(nullptr);
+    }
+
+    void toto(core::TaskEvent*) {
+        std::cout << "TOTO" << std::endl;
     }
 };
 
