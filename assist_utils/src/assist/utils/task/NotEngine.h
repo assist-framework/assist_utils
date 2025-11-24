@@ -32,7 +32,7 @@ public:
 
         installTask("Dynamic_task_1","This is a dynamic task")
         .addInput<core::TaskInput_OnAnySignal>("toto",core::make_trampoline<&NotEngine::toto>(),this)
-        // .addRequirement<core::TaskRequirement_Connected>(&d_input)
+        .addRequirement<core::TaskRequirement_Connected>(&d_input)
         ;
     }
 
