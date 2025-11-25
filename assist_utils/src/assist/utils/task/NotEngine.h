@@ -5,6 +5,7 @@
 #include "assist/core/model/tasks/TaskInputs.h"
 #include <assist/core/model/Base.h>
 #include <assist/core/model/nodes/SimpleTaskNode.h>
+#include <assist/core/model/nodes/BlockNode.h>
 #include <assist/core/model/tasks/TaskRequirements.h>
 #include <assist/core/helper/Scheduler.h>
 #include <iostream>
@@ -104,6 +105,21 @@ public:
     void on_signal(core::TaskEvent_Modification*) override {
         std::cout << "PRINT MODIF SIGNAL: signal triggered" << std::endl;
     }
+};
+
+
+
+class BlockEngine : public core::BlockNode {
+public:
+
+    BlockEngine() {
+        NotEngine * n = add_node<NotEngine>("notEngine");
+
+        auto b = add_data<bool>("bool1");
+
+        n->d_printLog.connect(b);
+    }
+
 };
 
 } // namespace assist::utils
