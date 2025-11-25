@@ -45,7 +45,7 @@ public:
     }
 
     void toto(core::TaskEvent*) {
-        std::cout << "TOTO" << std::endl;
+//        std::cout << "TOTO" << std::endl;
     }
 };
 
