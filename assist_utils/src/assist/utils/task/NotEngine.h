@@ -1,6 +1,7 @@
 #pragma once
 #include "assist/core/components/RTScheduler.h"
 #include "assist/core/model/links/DataLinks.h"
+#include "assist/core/model/links/Signals.h"
 #include "assist/core/model/tasks/TaskEvent.h"
 #include "assist/core/model/tasks/TaskInputs.h"
 #include <assist/core/model/Base.h>
@@ -58,12 +59,10 @@ class InOutEngine : public core::SimpleTaskNode
 {
 public:
     core::DataLinkInOut<bool> d_inout;
-    core::DataListInput<bool> d_list;
     core::SignalOut<int> d_sig;
 
     InOutEngine()
         : d_inout(_init(true, "inout", "InOut boolean value"))
-        , d_list(_init("list", "Boolean list input"))
         , d_sig(_init("sig"," sig"))
     {
         addInputModification({&d_inout});
@@ -120,6 +119,32 @@ public:
         n->d_printLog.connect(b);
     }
 
+};
+
+class ConnectionTester : public core::SimpleTaskNode
+                       , public core::TaskPolicy<core::TaskInput_OnAnySignal, core::TaskInput_OnSignal<bool>>
+{
+public:
+    core::DataListInput<bool> list_in;
+    core::DataLinkIn<bool> link_in;
+    core::DataLinkInOut<bool> link_inout;
+    core::DataLinkOut<bool> link_out;
+    core::DataOut<bool> data_out;
+    core::SignalOut<bool> signal_out;
+
+    ConnectionTester()
+    : core::TaskInput_OnAnySignal("any_signal")
+    , core::TaskInput_OnSignal<bool>("signal")
+    , list_in(_init("list_in", "For testing purposes"))
+    , link_in(_init("link_in", "For testing purposes"))
+    , link_inout(_init(false, "link_inout", "For testing purposes"))
+    , link_out(_init("link_out", "For testing purposes"))
+    , data_out(_init("data_out", "For testing purposes"))
+    , signal_out(_init("signl_out", "For testing purposes"))
+    {}
+
+    void on_any_signal() override {}
+    void on_signal(bool*) override {}
 };
 
 } // namespace assist::utils
