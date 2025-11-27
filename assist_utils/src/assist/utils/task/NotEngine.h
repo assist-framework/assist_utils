@@ -28,6 +28,8 @@ public:
     core::Signal<core::RTEvent> d_signal;
 
     NotEngine()
+        // : core::TaskRequirement_Connected({&d_input,&d_output})
+        // : core::TaskInput_OnModification({&d_input,&d_test})
         : d_input(_init("input", "Boolean input value"))
         , d_test(_init("test", "Test boolean input"))
         , d_output(_init("output", "Inverted boolean output"))
@@ -39,12 +41,13 @@ public:
         installTask("Dynamic_task_1","This is a dynamic task")
         .addInput<core::TaskInput_OnAnySignal>("toto",core::make_trampoline<&NotEngine::toto>(),this)
         .addRequirement<core::TaskRequirement_Connected>(&d_input)
-//        .addSignalOut(&d_signal,"ttoto","dslkdfgjs")
+        .addSignalOut(&d_signal,"output","dslkdfgjs")
         ;
     }
 
     void on_modification(core::TaskEvent_Modification* ) override {
         d_output.setValue(!d_input.getValue());
+        d_signal.notify_event(0.01);
     }
 
     void on_validation(core::TaskEvent_TaskValidation* ) override {
@@ -52,7 +55,7 @@ public:
     }
 
     void toto(core::TaskEvent*) {
-//        std::cout << "TOTO" << std::endl;
+       std::cout << "TOTO" << std::endl;
 
     }
 
