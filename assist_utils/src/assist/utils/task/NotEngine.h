@@ -18,16 +18,20 @@ namespace assist::utils {
 //--------------------
 class NotEngine : public core::SimpleTaskNode
                 , public core::TaskPolicy<core::TaskRequirement_Connected,core::TaskInput_OnModification,core::TaskInput_OnTaskValidation>
+
 {
 public:
     core::DataLinkIn<bool>  d_input;
     core::DataLinkIn<bool>  d_test;
     core::DataLinkOut<bool> d_output;
 
+    core::Signal<core::RTEvent> d_signal;
+
     NotEngine()
         : d_input(_init("input", "Boolean input value"))
         , d_test(_init("test", "Test boolean input"))
         , d_output(_init("output", "Inverted boolean output"))
+        , d_signal(this)
     {
         addRequirementsConnected({&d_input,&d_output});
         addInputModification({&d_input,&d_test});
@@ -35,6 +39,7 @@ public:
         installTask("Dynamic_task_1","This is a dynamic task")
         .addInput<core::TaskInput_OnAnySignal>("toto",core::make_trampoline<&NotEngine::toto>(),this)
         .addRequirement<core::TaskRequirement_Connected>(&d_input)
+//        .addSignalOut(&d_signal,"ttoto","dslkdfgjs")
         ;
     }
 
@@ -48,7 +53,9 @@ public:
 
     void toto(core::TaskEvent*) {
 //        std::cout << "TOTO" << std::endl;
+
     }
+
 };
 
 //--------------------
@@ -63,7 +70,7 @@ public:
 
     InOutEngine()
         : d_inout(_init(true, "inout", "InOut boolean value"))
-        , d_sig(_init("sig"," sig"))
+        , d_sig(initSignal("sig"," sig"))
     {
         addInputModification({&d_inout});
     }
@@ -140,7 +147,7 @@ public:
     , link_inout(_init(false, "link_inout", "For testing purposes"))
     , link_out(_init("link_out", "For testing purposes"))
     , data_out(_init("data_out", "For testing purposes"))
-    , signal_out(_init("signl_out", "For testing purposes"))
+    , signal_out(initSignal("signl_out", "For testing purposes"))
     {}
 
     void on_any_signal() override {}
