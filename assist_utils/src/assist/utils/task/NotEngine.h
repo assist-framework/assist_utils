@@ -127,17 +127,25 @@ public:
 class BlockEngine : public core::BlockNode {
 public:
 
-    BlockEngine() {
-        NotEngine * n = add_node<NotEngine>("popo");
+    core::DataNode<bool> m_obj1;
+    core::DataNode<bool> m_obj2;
+    NotEngine m_engine;
+    // BlockInput m_input;
 
-        auto b1 = add_data<bool>("bool1");
-        auto b2 = add_data<bool>("bool2");
+    BlockEngine()
+    // , m_input(&m_engine.d_input)
+    {
+        add_node("engine",m_engine);
+        // NotEngine * n = add_node<NotEngine>("popo");
 
-        n->d_input.connect(b1);
-        n->d_output.connect(b2);
+        // auto b1 = add_data<bool>("bool1");
+        // auto b2 = add_data<bool>("bool2");
 
-        expose_pin(b1);
-        expose_pin(b2);
+        m_engine.d_input.connect(&m_obj1);
+        m_engine.d_output.connect(&m_obj2);
+
+        // expose_pin(b1);
+        // expose_pin(b2);
     }
 
 };
