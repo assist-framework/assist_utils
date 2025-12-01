@@ -128,11 +128,16 @@ class BlockEngine : public core::BlockNode {
 public:
 
     BlockEngine() {
-        NotEngine * n = add_node<NotEngine>("notEngine");
+        NotEngine * n = add_node<NotEngine>("popo");
 
-        auto b = add_data<bool>("bool1");
+        auto b1 = add_data<bool>("bool1");
+        auto b2 = add_data<bool>("bool2");
 
-        n->d_printLog.connect(b);
+        n->d_input.connect(b1);
+        n->d_output.connect(b2);
+
+        expose_pin(b1);
+        expose_pin(b2);
     }
 
 };
