@@ -127,19 +127,19 @@ public:
 class BlockEngine : public core::BlockNode {
 public:
 
-    NotEngine /*&*/ m_engine;
-    core::DataNode<bool> /*&*/ m_obj1;
-    core::DataNode<bool> /*&*/ m_obj2;
+    NotEngine & m_engine;
+    core::DataNode<bool> & m_obj1;
+    core::DataNode<bool> & m_obj2;
 
-    // BlockInput m_input;
+    BlockInput m_input;
 
     BlockEngine()
-    // : m_engine(add_node<NotEngine>("engine"))
-    // , m_obj1(add_node<core::DataNode<bool>>("bool1"))
-    // , m_obj2(add_node<core::DataNode<bool>>("bool2"))
-    // , m_input(m_engine.d_input,this)
+    : m_engine(add_node<NotEngine>("engine"))
+    , m_obj1(add_node<core::DataNode<bool>>("bool1"))
+    , m_obj2(add_node<core::DataNode<bool>>("bool2"))
+    , m_input(m_engine.d_input,this)
     {
-        add_node("engine",m_engine);
+        // add_node("engine",m_engine);
         // NotEngine * n = add_node<NotEngine>("popo");
 
         // auto b1 = add_data<bool>("bool1");
