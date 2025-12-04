@@ -9,7 +9,7 @@ namespace assist::utils {
 class ButtonWidget : public visual::TBaseWidgetData<Button> {
 public:
 
-    ButtonWidget(core::Base * d)
+    ButtonWidget(core::ConnectableData<Button> * d)
     : TBaseWidgetData<Button>(d) {}
 
     unsigned getMinimumHeight() { return 5; }
