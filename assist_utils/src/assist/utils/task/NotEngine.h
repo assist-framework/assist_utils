@@ -131,13 +131,13 @@ public:
     core::DataNode<bool> & m_obj1;
     core::DataNode<bool> & m_obj2;
 
-    BlockInput m_input;
+    // BlockInput m_input;
 
     BlockEngine()
     : m_engine(add_node<NotEngine>("engine"))
     , m_obj1(add_node<core::DataNode<bool>>("bool1"))
     , m_obj2(add_node<core::DataNode<bool>>("bool2"))
-    , m_input(m_engine.d_input,this)
+    // , m_input(m_engine.d_input,this)
     {
         // add_node("engine",m_engine);
         // NotEngine * n = add_node<NotEngine>("popo");
@@ -148,8 +148,8 @@ public:
         m_engine.d_input.connect(&m_obj1);
         m_engine.d_output.connect(&m_obj2);
 
-        // expose_pin(b1);
-        // expose_pin(b2);
+        expose_input(&m_obj1);
+        expose_output(&m_obj2);
     }
 
 };
