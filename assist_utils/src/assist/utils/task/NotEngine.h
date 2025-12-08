@@ -149,7 +149,9 @@ public:
         m_engine.d_output.connect(&m_obj2);
 
         expose_input(&m_obj1);
-        expose_output(&m_obj2);
+        // expose_output(&m_obj2);
+        expose_output(&m_engine.d_output);
+        // expose_output(m_engine.getOutputSignal("output"));
     }
 
 };
