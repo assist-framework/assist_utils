@@ -1,3 +1,4 @@
 add_assist_plugin(assist_utils)
 add_assist_plugin(assist_utils_widget)
 add_assist_plugin(assist_utils_gl)
+add_assist_plugin(assist_utils_node-editor)
