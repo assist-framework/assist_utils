@@ -67,6 +67,34 @@ public:
 
 };
 
+class InternalTester : public core::TaskNode {
+    core::Signal<void> d_internal;
+    core::Signal<bool> d_sig_out;
+public:
+
+    InternalTester() 
+    : d_internal(this)
+    , d_sig_out(this)
+    {
+        installTask("inputTask", "Task which run the internal task")
+        .addInput<core::TaskInput_OnAnySignal>("input", core::make_trampoline<&InternalTester::wake_up>(), this);
+
+        installTask("internalTask", "Task running internaly")
+        .addInput<core::TaskInput_OnInternalSignal<void>>("internal_signal", core::make_trampoline<&InternalTester::foo>(), this, &d_internal)
+        .addSignalOut(&d_sig_out, "output", "Trigger if inner task has ran");
+    }
+
+    void wake_up(core::TaskEvent*) {
+        std::cout << "Wakey wakey\n";
+        d_internal.notify(nullptr);
+    }
+
+    void foo(void*) {
+        std::cout << "Inner Task running !\n";
+        d_sig_out.notify_event(true);
+    }
+};
+
 //--------------------
 // InOutEngine: propagates a boolean value (InOut)
 //--------------------
