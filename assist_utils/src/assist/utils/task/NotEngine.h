@@ -41,7 +41,7 @@ public:
         addInputModification({&d_input,&d_test});
 
         installTask("Dynamic_task_1","This is a dynamic task")
-        .addInput<core::TaskInput_OnInternalSignal<bool>>("toto", core::make_trampoline<&NotEngine::toto>(), this, &d_fire)
+        .addInput<core::TaskInput_OnInternalSignal<bool>>("toto", core::make_trampoline<&NotEngine::toto>(this), &d_fire)
         // .addInput<core::TaskInput_OnAnySignal>("toto", core::make_trampoline<&NotEngine::toto>(), this)
         .addRequirement<core::TaskRequirement_Connected>(&d_input)
         .addSignalOut(&d_signal,"output","dslkdfgjs")
@@ -77,10 +77,10 @@ public:
     , d_sig_out(this)
     {
         installTask("inputTask", "Task which run the internal task")
-        .addInput<core::TaskInput_OnAnySignal>("input", core::make_trampoline<&InternalTester::wake_up>(), this);
+        .addInput<core::TaskInput_OnAnySignal>("input", core::make_trampoline<&InternalTester::wake_up>(this));
 
         installTask("internalTask", "Task running internaly")
-        .addInput<core::TaskInput_OnInternalSignal<void>>("internal_signal", core::make_trampoline<&InternalTester::foo>(), this, &d_internal)
+        .addInput<core::TaskInput_OnInternalSignal<void>>("internal_signal", core::make_trampoline<&InternalTester::foo>(this), &d_internal)
         .addSignalOut(&d_sig_out, "output", "Trigger if inner task has ran");
     }
 
