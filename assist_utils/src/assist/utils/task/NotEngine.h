@@ -68,8 +68,8 @@ public:
 };
 
 class InternalTester : public core::TaskNode {
-    core::Signal<void> d_internal;
-    core::Signal<bool> d_sig_out;
+    core::Signal<core::TaskEvent> d_internal;
+    core::Signal<core::TaskEvent> d_sig_out;
 public:
 
     InternalTester() 
@@ -80,18 +80,18 @@ public:
         .addInput<core::TaskInput_OnAnySignal>("input", core::make_trampoline<&InternalTester::wake_up>(this));
 
         installTask("internalTask", "Task running internaly")
-        .addInput<core::TaskInput_OnInternalSignal<void>>("internal_signal", core::make_trampoline<&InternalTester::foo>(this), &d_internal)
+        .addInput<core::TaskInput_OnInternalSignal<core::TaskEvent>>("internal_signal", core::make_trampoline<&InternalTester::foo>(this), &d_internal)
         .addSignalOut(&d_sig_out, "output", "Trigger if inner task has ran");
     }
 
     void wake_up(core::TaskEvent*) {
-        std::cout << "Wakey wakey\n";
+        std::cout << "Wakey wakey" << std::endl;;
         d_internal.notify(nullptr);
     }
 
-    void foo(void*) {
-        std::cout << "Inner Task running !\n";
-        d_sig_out.notify_event(true);
+    void foo(core::TaskEvent*) {
+        std::cout << "Inner Task running !" << std::endl;
+        d_sig_out.notify(NULL);
     }
 };
 
