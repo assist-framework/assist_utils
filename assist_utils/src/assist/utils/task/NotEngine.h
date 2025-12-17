@@ -22,77 +22,77 @@ class NotEngine : public core::SimpleTaskNode
 {
 public:
     core::DataLinkIn<bool>  d_input;
-    core::DataLinkIn<bool>  d_test;
     core::DataLinkOut<bool> d_output;
-
-    core::Signal<core::RTEvent> d_signal;
-    core::Signal<bool> d_fire;
+    DataOut<bool> d_test_bool;
 
     NotEngine()
         // : core::TaskRequirement_Connected({&d_input,&d_output})
         // : core::TaskInput_OnModification({&d_input,&d_test})
         : d_input(_init("input", "Boolean input value"))
-        , d_test(_init("test", "Test boolean input"))
         , d_output(_init("output", "Inverted boolean output"))
-        , d_signal(this)
-        , d_fire(this)
+        , d_test_bool(_init("test","test bool"))
     {
         addRequirementsConnected({&d_input,&d_output});
-        addInputModification({&d_input,&d_test});
+        addInputModification({&d_input});
 
-        installTask("Dynamic_task_1","This is a dynamic task")
-        .addInput<core::TaskInput_OnInternalSignal<bool>>("toto", core::make_trampoline<&NotEngine::toto>(this), &d_fire)
-        // .addInput<core::TaskInput_OnAnySignal>("toto", core::make_trampoline<&NotEngine::toto>(), this)
+        // installTask("Dynamic_task_1","This is a dynamic task")
+        // .addInput<core::TaskInput_OnInternalSignal<bool>>("toto", core::make_trampoline<&NotEngine::toto>(this), &d_fire)
+        // // .addInput<core::TaskInput_OnAnySignal>("toto", core::make_trampoline<&NotEngine::toto>(), this)
+        // .addRequirement<core::TaskRequirement_Connected>(&d_input)
+        // .addSignalOut(&d_signal,"output","dslkdfgjs")
+        // ;
+
+        installTask("storeLambda", "Stores lambda")
         .addRequirement<core::TaskRequirement_Connected>(&d_input)
-        .addSignalOut(&d_signal,"output","dslkdfgjs")
-        ;
+        .addInput<core::TaskInput_OnModification>(core::make_trampoline<&NotEngine::storeLambda>(this), &d_input);
+    }
+
+    void storeLambda(core::TaskEvent_Modification* ) {
+        std::cout << "STORE LAMBDA" << std::endl;
+        d_test_bool.setValue(d_input.getValue());
     }
 
     void on_modification(core::TaskEvent_Modification* ) override {
         d_output.setValue(!d_input.getValue());
-        d_fire.notify_event(true);
-
     }
 
     void on_validation(core::TaskEvent_TaskValidation* ) override {
         on_modification(nullptr);
     }
 
-    // void toto(core::TaskEvent*) {
-    void toto(bool*) {
-       std::cout << "TOTO" << std::endl;
-       core::RTEvent ev(0.01);
-        d_signal.notify(&ev);
-    }
-
 };
 
 class InternalTester : public core::TaskNode {
-    core::Signal<core::TaskEvent> d_internal;
-    core::Signal<core::TaskEvent> d_sig_out;
-public:
+public:    
+    core::Signal<bool> d_internal;
+    core::Signal<int> d_sig_out;
 
     InternalTester() 
     : d_internal(this)
     , d_sig_out(this)
     {
         installTask("inputTask", "Task which run the internal task")
-        .addInput<core::TaskInput_OnAnySignal>("input", core::make_trampoline<&InternalTester::wake_up>(this));
+        .addInput<core::TaskInput_OnAnySignal>("input", "Signal running the task", core::make_trampoline<&InternalTester::wake_up>(this));
 
         installTask("internalTask", "Task running internaly")
-        .addInput<core::TaskInput_OnInternalSignal<core::TaskEvent>>("internal_signal", core::make_trampoline<&InternalTester::foo>(this), &d_internal)
+        .addInput<core::TaskInput_OnInternalSignal<bool>>("internal_signal", core::make_trampoline<&InternalTester::foo>(this), &d_internal)
         .addSignalOut(&d_sig_out, "output", "Trigger if inner task has ran");
     }
 
-    void wake_up(core::TaskEvent*) {
+    void wake_up(void *) {
         std::cout << "Wakey wakey" << std::endl;;
-        d_internal.notify(nullptr);
+        m_val = !m_val;
+        d_internal.notify_event(m_val);
     }
 
-    void foo(core::TaskEvent*) {
+    void foo(bool * ev) {
         std::cout << "Inner Task running !" << std::endl;
-        d_sig_out.notify(NULL);
+        if (*ev) d_sig_out.notify_event(1);
+        else d_sig_out.notify_event(2);
     }
+
+private:
+    bool m_val;
 };
 
 //--------------------
@@ -131,9 +131,10 @@ class PrintSignal : public core::SimpleTaskNode,
 public:
 
     PrintSignal()
-    : core::TaskInput_OnAnySignal("any_signal")
-    , core::TaskInput_OnSignal<core::TaskEvent_Modification>("signal")
-    , core::TaskInput_OnSignal<core::RTEvent>("signal") {}
+    : core::TaskInput_OnAnySignal("any_signal","Signal running the task")
+    , core::TaskInput_OnSignal<core::TaskEvent_Modification>("signal_mod","Signal running the task")
+    , core::TaskInput_OnSignal<core::RTEvent>("signal_rt","Signal running the task")
+    {}
 
     // Triggered when ANY signal arrives
     void on_any_signal() override {
@@ -196,8 +197,8 @@ public:
     core::SignalOut<bool> signal_out;
 
     ConnectionTester()
-    : core::TaskInput_OnAnySignal("any_signal")
-    , core::TaskInput_OnSignal<bool>("signal")
+    : core::TaskInput_OnAnySignal("any_signal","Signal running the task")
+    , core::TaskInput_OnSignal<bool>("signal","Signal running the task")
     , list_in(_init("list_in", "For testing purposes"))
     , link_in(_init("link_in", "For testing purposes"))
     , link_inout(_init(false, "link_inout", "For testing purposes"))
