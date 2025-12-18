@@ -48,7 +48,6 @@ public:
     }
 
     void storeLambda(core::TaskEvent_Modification* ) {
-        std::cout << "STORE LAMBDA" << std::endl;
         d_test_bool.setValue(d_input.getValue());
     }
 
