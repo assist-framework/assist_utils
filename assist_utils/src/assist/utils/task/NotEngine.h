@@ -23,17 +23,17 @@ class NotEngine : public core::SimpleTaskNode
 public:
     core::DataLinkIn<bool>  d_input;
     core::DataLinkOut<bool> d_output;
-    DataOut<bool> d_test_bool;
+//    DataOut<bool> d_test_bool;
 
     NotEngine()
-        // : core::TaskRequirement_Connected({&d_input,&d_output})
-        // : core::TaskInput_OnModification({&d_input,&d_test})
-        : d_input(_init("input", "Boolean input value"))
+        : core::TaskRequirement_Connected(&d_input,&d_output)
+        , core::TaskInput_OnModification(&d_input)
+        , d_input(_init("input", "Boolean input value"))
         , d_output(_init("output", "Inverted boolean output"))
-        , d_test_bool(_init("test","test bool"))
+//        , d_test_bool(_init("test","test bool"))
     {
-        addRequirementsConnected({&d_input,&d_output});
-        addInputModification({&d_input});
+//        addRequirementsConnected({&d_input,&d_output});
+//        addInputModification({&d_input});
 
         // installTask("Dynamic_task_1","This is a dynamic task")
         // .addInput<core::TaskInput_OnInternalSignal<bool>>("toto", core::make_trampoline<&NotEngine::toto>(this), &d_fire)
@@ -42,14 +42,14 @@ public:
         // .addSignalOut(&d_signal,"output","dslkdfgjs")
         // ;
 
-        installTask("storeLambda", "Stores lambda")
-        .addRequirement<core::TaskRequirement_Connected>(&d_input)
-        .addInput<core::TaskInput_OnModification>(core::make_trampoline<&NotEngine::storeLambda>(this), &d_input);
+//        installTask("storeLambda", "Stores lambda")
+//        .addRequirement<core::TaskRequirement_Connected>(&d_input)
+//        .addInput<core::TaskInput_OnModification>(core::make_trampoline<&NotEngine::storeLambda>(this), &d_input);
     }
 
-    void storeLambda(core::TaskEvent_Modification* ) {
-        d_test_bool.setValue(d_input.getValue());
-    }
+//    void storeLambda(core::TaskEvent_Modification* ) {
+//        d_test_bool.setValue(d_input.getValue());
+//    }
 
     void on_modification(core::TaskEvent_Modification* ) override {
         d_output.setValue(!d_input.getValue());
