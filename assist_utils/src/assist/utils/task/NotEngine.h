@@ -64,30 +64,53 @@ public:
 class InternalTester : public core::TaskNode {
 public:    
     core::Signal<bool> d_internal;
-    core::Signal<int> d_sig_out;
+
+    class TaskWakeUp : public core::LocalTask
+                     , public core::TaskPolicy<core::TaskInput_OnAnySignal> {
+    public:
+        bool & m_val;
+        core::Signal<bool> & d_internal;
+
+        TaskWakeUp(InternalTester * internal)
+        : core::TaskInput_OnAnySignal("input", "Signal running the task")
+        , m_val(internal->m_val)
+        , d_internal(internal->d_internal)
+        {}
+
+        void on_any_signal() override {
+            std::cout << "Wakey wakey" << std::endl;;
+            m_val = !m_val;
+            d_internal.notify_event(m_val);
+        }
+
+    };
+
+    class TaskFoo : public core::LocalTask
+                  , public core::TaskPolicy<core::TaskInput_OnInternalSignal<bool> > {
+    public:
+
+        core::SignalOut<int> d_sig_out;
+
+        TaskFoo(InternalTester * internal)
+        : core::TaskInput_OnInternalSignal<bool>("internal_signal", "Signal running the task")
+        , d_sig_out(initSignal("output", "Trigger if inner task has ran"))
+        {
+            addInternalInput({&internal->d_internal});
+        }
+
+        void on_internal_signal(bool * ev) override {
+            std::cout << "Inner Task running !" << *ev << std::endl;
+            if (*ev) d_sig_out.notify_event(1);
+            else d_sig_out.notify_event(2);
+        }
+
+    };
 
     InternalTester() 
     : d_internal(this)
-    , d_sig_out(this)
-    {
-        installTask("inputTask", "Task which run the internal task")
-        .addInput<core::TaskInput_OnAnySignal>("input", "Signal running the task", core::make_trampoline<&InternalTester::wake_up>(this));
-
-        installTask("internalTask", "Task running internaly")
-        .addInput<core::TaskInput_OnInternalSignal<bool>>("internal_signal", core::make_trampoline<&InternalTester::foo>(this), &d_internal)
-        .addSignalOut(&d_sig_out, "output", "Trigger if inner task has ran");
-    }
-
-    void wake_up(void *) {
-        std::cout << "Wakey wakey" << std::endl;;
-        m_val = !m_val;
-        d_internal.notify_event(m_val);
-    }
-
-    void foo(bool * ev) {
-        std::cout << "Inner Task running !" << std::endl;
-        if (*ev) d_sig_out.notify_event(1);
-        else d_sig_out.notify_event(2);
+    , m_val(false) {
+        installTask<TaskWakeUp>("inputTask", "Task which run the internal task",this);
+        installTask<TaskFoo>("internalTask", "Task running internaly",this);
     }
 
 private:
