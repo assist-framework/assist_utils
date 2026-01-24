@@ -17,9 +17,7 @@ namespace assist::utils {
 // NotEngine: inverts a boolean value
 //--------------------
 class NotEngine : public core::SimpleTaskNode
-                , public core::TaskPolicy<core::TaskRequirement_Connected,core::TaskInput_OnModification,core::TaskInput_OnTaskValidation>
-
-{
+                , public core::TaskRequirement_Connected,public core::TaskInput_OnModification,public core::TaskInput_OnTaskValidation {
 public:
     core::DataLinkIn<bool>  d_input;
     core::DataLinkOut<bool> d_output;
@@ -66,7 +64,7 @@ public:
     core::Signal<bool> d_internal;
 
     class TaskWakeUp : public core::LocalTask
-                     , public core::TaskPolicy<core::TaskInput_OnAnySignal> {
+                     , public core::TaskInput_OnAnySignal {
     public:
         bool & m_val;
         core::Signal<bool> & d_internal;
@@ -86,7 +84,7 @@ public:
     };
 
     class TaskFoo : public core::LocalTask
-                  , public core::TaskPolicy<core::TaskInput_OnInternalSignal<bool> > {
+                  , public core::TaskInput_OnInternalSignal<bool> {
     public:
 
         core::SignalOut<int> d_sig_out;
@@ -121,8 +119,7 @@ private:
 // InOutEngine: propagates a boolean value (InOut)
 //--------------------
 class InOutEngine : public core::SimpleTaskNode
-                  , public core::TaskPolicy<core::TaskRequirement_Connected,core::TaskInput_OnModification,core::TaskInput_OnTaskValidation>
-{
+                  , public core::TaskRequirement_Connected,public core::TaskInput_OnModification,public core::TaskInput_OnTaskValidation {
 public:
     core::DataLinkInOut<bool> d_inout;
     core::SignalOut<int> d_sig;
@@ -148,7 +145,7 @@ public:
 // PrintSignal: prints the received signal
 //--------------------
 class PrintSignal : public core::SimpleTaskNode,
-                    public core::TaskPolicy<core::TaskInput_OnAnySignal, core::TaskInput_OnSignal<core::TaskEvent_Modification>,core::TaskInput_OnSignal<core::RTEvent>>
+                    public core::TaskInput_OnAnySignal,public core::TaskInput_OnSignal<core::TaskEvent_Modification>,public core::TaskInput_OnSignal<core::RTEvent>
 {
 public:
 
@@ -208,8 +205,7 @@ public:
 };
 
 class ConnectionTester : public core::SimpleTaskNode
-                       , public core::TaskPolicy<core::TaskInput_OnAnySignal, core::TaskInput_OnSignal<bool>>
-{
+                       , public core::TaskInput_OnAnySignal,public core::TaskInput_OnSignal<bool> {
 public:
     core::DataListInput<bool> list_in;
     core::DataLinkIn<bool> link_in;

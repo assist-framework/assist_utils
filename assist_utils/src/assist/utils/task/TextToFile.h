@@ -8,7 +8,7 @@
 namespace assist::utils {
 
 class TextToFile : public core::SimpleTaskNode
-                 , public core::TaskPolicy<core::TaskRequirement_Connected,core::TaskInput_OnAnySignal,core::TaskInput_OnTaskValidation> {
+                 , public core::TaskRequirement_Connected,public core::TaskInput_OnAnySignal,public core::TaskInput_OnTaskValidation {
 public:
     core::DataLinkOut<core::TextFile> d_textfile;
     core::DataLinkIn<double> d_in;
