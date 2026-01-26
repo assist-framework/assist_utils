@@ -90,8 +90,7 @@ public:
         core::SignalOut<int> d_sig_out;
 
         TaskFoo(InternalTester * internal)
-        : core::TaskInput_OnInternalSignal<bool>("internal_signal", "Signal running the task")
-        , d_sig_out(initSignal("output", "Trigger if inner task has ran"))
+        : d_sig_out(initSignal("output", "Trigger if inner task has ran"))
         {
             addInternalInput({&internal->d_internal});
         }
