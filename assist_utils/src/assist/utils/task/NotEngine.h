@@ -90,7 +90,7 @@ public:
         core::SignalOut<int> d_sig_out;
 
         TaskFoo(InternalTester * internal)
-        : d_sig_out(initSignal("output", "Trigger if inner task has ran"))
+        : d_sig_out(_init("output", "Trigger if inner task has ran"))
         {
             addInternalInput({&internal->d_internal});
         }
@@ -125,7 +125,7 @@ public:
 
     InOutEngine()
         : d_inout(_init(true, "inout", "InOut boolean value"))
-        , d_sig(initSignal("sig"," sig"))
+        , d_sig(_init("sig"," sig"))
     {
         addInputModification({&d_inout});
     }
@@ -221,7 +221,7 @@ public:
     , link_inout(_init(false, "link_inout", "For testing purposes"))
     , link_out(_init("link_out", "For testing purposes"))
     , data_out(_init("data_out", "For testing purposes"))
-    , signal_out(initSignal("signl_out", "For testing purposes"))
+    , signal_out(_init("signl_out", "For testing purposes"))
     {}
 
     void on_any_signal() override {}
