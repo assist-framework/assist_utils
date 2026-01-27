@@ -19,7 +19,7 @@ public:
     core::DataLinkOut<std::vector<T>> d_outElemVec;
 
     VectorItemSelection()
-        : p_id(initParams(&p_id, (unsigned)0, "elemId", "Index of element to select"))
+        : p_id(_init((unsigned)0, "elemId", "Index of element to select"))
         , d_inVec(initLink(&d_inVec, "inVec", "Input vector of elements"))
         , d_outElem(initLink(&d_outElem, "outElem", "Selected element from vector"))
         , d_outElemVec(initLink(&d_outElemVec, "outElemVec", "Vector containing selected element"))

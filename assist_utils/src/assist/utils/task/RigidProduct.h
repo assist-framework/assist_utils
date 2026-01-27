@@ -20,8 +20,8 @@ public:
     RigidProduct()
     : d_rigid_in_A(initLink(&d_rigid_in_A, "in_A", "First input rigid body"))
     , d_rigid_in_B(initLink(&d_rigid_in_B, "in_B", "Second input rigid body"))
-    , p_inverse_A(initParams(&p_inverse_A, false, "inverseA", "Invert the first rigid body before multiplication"))
-    , p_inverse_B(initParams(&p_inverse_B, false, "inverseB", "Invert the second rigid body before multiplication"))
+    , p_inverse_A(_init(false, "inverseA", "Invert the first rigid body before multiplication"))
+    , p_inverse_B(_init(false, "inverseB", "Invert the second rigid body before multiplication"))
     , d_rigid_out(initLink(&d_rigid_out, "rigid_out", "Output rigid body after multiplication"))
     {
         addRequirementsConnected({&d_rigid_in_A, &d_rigid_in_B, &d_rigid_out});

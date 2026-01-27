@@ -48,9 +48,9 @@
 
 //     PointCloudDebug()
 //     : d_data(initLink(&d_data, "data",  "Link to data"))
-//     , d_scale(initParams(&d_scale , 0.01, "scale",  "Visual Params"))
-//     , d_color(initParams(&d_color , Vec4f(1,0,0,1), "color",  "Visual Params"))
-//     , d_show_indices(initParams(&d_show_indices , false, "show_indices",  "Visual Params"))
+//     , d_scale(_init(0.01, "scale",  "Visual Params"))
+//     , d_color(_init(Vec4f(1,0,0,1), "color",  "Visual Params"))
+//     , d_show_indices(_init(false, "show_indices",  "Visual Params"))
 //     {}
 
 
