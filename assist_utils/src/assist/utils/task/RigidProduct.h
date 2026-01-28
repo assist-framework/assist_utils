@@ -18,11 +18,11 @@ public:
     core::DataLinkOut<Rigid3d> d_rigid_out;
 
     RigidProduct()
-    : d_rigid_in_A(initLink(&d_rigid_in_A, "in_A", "First input rigid body"))
-    , d_rigid_in_B(initLink(&d_rigid_in_B, "in_B", "Second input rigid body"))
+    : d_rigid_in_A(_init("in_A", "First input rigid body"))
+    , d_rigid_in_B(_init("in_B", "Second input rigid body"))
     , p_inverse_A(_init(false, "inverseA", "Invert the first rigid body before multiplication"))
     , p_inverse_B(_init(false, "inverseB", "Invert the second rigid body before multiplication"))
-    , d_rigid_out(initLink(&d_rigid_out, "rigid_out", "Output rigid body after multiplication"))
+    , d_rigid_out(_init("rigid_out", "Output rigid body after multiplication"))
     {
         addRequirementsConnected({&d_rigid_in_A, &d_rigid_in_B, &d_rigid_out});
         addInputModification({&d_rigid_in_A, &d_rigid_in_B});

@@ -18,9 +18,9 @@ public:
     core::DataLinkOut<Mat4x4d> d_transformationMatrixOut;
 
     TransformationMatrixMultiplication()
-    : d_transformationMatrix1(initLink(&d_transformationMatrix1, "transformationMatrix1", "First input transformation matrix"))
-    , d_transformationMatrix2(initLink(&d_transformationMatrix2, "transformationMatrix2", "Second input transformation matrix"))
-    , d_transformationMatrixOut(initLink(&d_transformationMatrixOut, "transformationMatrixOut", "Resulting transformation matrix after multiplication"))
+    : d_transformationMatrix1(_init("transformationMatrix1", "First input transformation matrix"))
+    , d_transformationMatrix2(_init("transformationMatrix2", "Second input transformation matrix"))
+    , d_transformationMatrixOut(_init("transformationMatrixOut", "Resulting transformation matrix after multiplication"))
     {
         addRequirementsConnected({&d_transformationMatrix1, &d_transformationMatrix2, &d_transformationMatrixOut});
         addInputModification({&d_transformationMatrix1, &d_transformationMatrix2});

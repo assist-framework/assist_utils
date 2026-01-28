@@ -20,9 +20,9 @@ public:
     core::DataLinkOut<Rigid3d> d_rigidOut;
 
     RigidTransformCalculate()
-        : d_rigid1(initLink(&d_rigid1, "rigid1", "First input rigid body"))
-        , d_rigid2(initLink(&d_rigid2, "rigid2", "Second input rigid body"))
-        , d_rigidOut(initLink(&d_rigidOut, "rigidOut", "Output rigid body representing the transform from rigid1 to rigid2"))
+        : d_rigid1(_init("rigid1", "First input rigid body"))
+        , d_rigid2(_init("rigid2", "Second input rigid body"))
+        , d_rigidOut(_init("rigidOut", "Output rigid body representing the transform from rigid1 to rigid2"))
     {
         addRequirementsConnected({&d_rigid1, &d_rigid2, &d_rigidOut});
         addInputModification({&d_rigid1, &d_rigid2});

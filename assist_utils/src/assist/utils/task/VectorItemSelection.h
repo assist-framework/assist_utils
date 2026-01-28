@@ -20,9 +20,9 @@ public:
 
     VectorItemSelection()
         : p_id(_init((unsigned)0, "elemId", "Index of element to select"))
-        , d_inVec(initLink(&d_inVec, "inVec", "Input vector of elements"))
-        , d_outElem(initLink(&d_outElem, "outElem", "Selected element from vector"))
-        , d_outElemVec(initLink(&d_outElemVec, "outElemVec", "Vector containing selected element"))
+        , d_inVec(_init("inVec", "Input vector of elements"))
+        , d_outElem(_init("outElem", "Selected element from vector"))
+        , d_outElemVec(_init("outElemVec", "Vector containing selected element"))
     {
         // Requirements
         addRequirementsConnected({&d_inVec, &d_outElem, &d_outElemVec});
