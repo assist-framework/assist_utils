@@ -69,10 +69,11 @@ public:
         bool & m_val;
         core::Signal<bool> & d_internal;
 
-        TaskWakeUp(InternalTester * internal)
-        : core::TaskInput_OnAnySignal("input", "Signal running the task")
-        , m_val(internal->m_val)
-        , d_internal(internal->d_internal)
+        TaskWakeUp(core::InitTask<InternalTester> const& init)
+        : LocalTask(init)
+        , core::TaskInput_OnAnySignal("input", "Signal running the task")
+        , m_val(init.owner->m_val)
+        , d_internal(init.owner->d_internal)
         {}
 
         void on_any_signal() override {
@@ -80,8 +81,7 @@ public:
             m_val = !m_val;
             d_internal.notify_event(m_val);
         }
-
-    };
+    } task_wake_up;
 
     class TaskFoo : public core::LocalTask
                   , public core::TaskInput_OnInternalSignal<bool> {
@@ -89,10 +89,11 @@ public:
 
         core::SignalOut<int> d_sig_out;
 
-        TaskFoo(InternalTester * internal)
-        : d_sig_out(_init("output", "Trigger if inner task has ran"))
+        TaskFoo(core::InitTask<InternalTester> const& init)
+        : LocalTask(init)
+        , d_sig_out(_init("output", "Trigger if inner task has ran"))
         {
-            addInternalInput({&internal->d_internal});
+            addInternalInput({&init.owner->d_internal});
         }
 
         void on_internal_signal(bool * ev) override {
@@ -101,14 +102,14 @@ public:
             else d_sig_out.notify_event(2);
         }
 
-    };
+    } task_foo;
 
     InternalTester() 
     : d_internal(this)
-    , m_val(false) {
-        installTask<TaskWakeUp>("inputTask", "Task which run the internal task",this);
-        installTask<TaskFoo>("internalTask", "Task running internaly",this);
-    }
+    , task_wake_up(_init("inputTask", "Task which run the internal task"))
+    , task_foo(_init("internalTask", "Task running internaly"))
+    , m_val(false) 
+    {}
 
 private:
     bool m_val;
