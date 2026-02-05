@@ -71,7 +71,7 @@ public:
 
         TaskWakeUp(core::InitTask<InternalTester> const& init)
         : LocalTask(init)
-        , core::TaskInput_OnAnySignal("input", "Signal running the task")
+        , core::TaskInput_OnAnySignal(this, "input", "Signal running the task")
         , m_val(init.owner->m_val)
         , d_internal(init.owner->d_internal)
         {}
@@ -150,9 +150,9 @@ class PrintSignal : public core::SimpleTaskNode,
 public:
 
     PrintSignal()
-    : core::TaskInput_OnAnySignal("any_signal","Signal running the task")
-    , core::TaskInput_OnSignal<core::TaskEvent_Modification>("signal_mod","Signal running the task")
-    , core::TaskInput_OnSignal<core::RTEvent>("signal_rt","Signal running the task")
+    : core::TaskInput_OnAnySignal(this, "any_signal","Signal running the task")
+    , core::TaskInput_OnSignal<core::TaskEvent_Modification>(this, "signal_mod","Signal running the task")
+    , core::TaskInput_OnSignal<core::RTEvent>(this, "signal_rt","Signal running the task")
     {}
 
     // Triggered when ANY signal arrives
@@ -215,8 +215,8 @@ public:
     core::SignalOut<bool> signal_out;
 
     ConnectionTester()
-    : core::TaskInput_OnAnySignal("any_signal","Signal running the task")
-    , core::TaskInput_OnSignal<bool>("signal","Signal running the task")
+    : core::TaskInput_OnAnySignal(this, "any_signal","Signal running the task")
+    , core::TaskInput_OnSignal<bool>(this, "signal","Signal running the task")
     , list_in(_init("list_in", "For testing purposes"))
     , link_in(_init("link_in", "For testing purposes"))
     , link_inout(_init(false, "link_inout", "For testing purposes"))
