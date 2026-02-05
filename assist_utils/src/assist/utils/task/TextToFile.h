@@ -14,7 +14,7 @@ public:
     core::DataLinkIn<double> d_in;
 
     TextToFile()
-    : core::TaskInput_OnAnySignal(this, "signal","Signal running the task")
+    : core::TaskInput_OnAnySignal("signal","Signal running the task")
     , d_textfile(_init("textfile", "Output TextFile to store string data"))
     , d_in(_init("script", "Input numeric value to convert to text"))
     {
