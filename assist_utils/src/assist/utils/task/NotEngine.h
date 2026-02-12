@@ -7,6 +7,7 @@
 #include <assist/core/model/Base.h>
 #include <assist/core/model/nodes/SimpleTaskNode.h>
 #include <assist/core/model/nodes/BlockNode.h>
+#include <assist/core/model/nodes/DataNode.h>
 #include <assist/core/model/tasks/TaskRequirements.h>
 #include <assist/core/helper/Scheduler.h>
 #include <iostream>
