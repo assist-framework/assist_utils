@@ -85,19 +85,20 @@ public:
     } task_wake_up;
 
     class TaskFoo : public core::LocalTask
-                  , public core::TaskInput_OnInternalSignal<bool> {
+                  , public core::TaskInput_OnSignal<bool> {
     public:
 
         core::SignalOut<int> d_sig_out;
 
         TaskFoo(core::InitTask<InternalTester> const& init)
         : LocalTask(init)
+        , core::TaskInput_OnSignal<bool>("intenral","internal signal")
         , d_sig_out(_init("output", "Trigger if inner task has ran"))
         {
-            addInternalInput({&init.owner->d_internal});
+            core::TaskInput_OnSignal<bool>::get_signal_policy().connect(&init.owner->d_internal);// addInternalInput({&init.owner->d_internal});
         }
 
-        void on_internal_signal(bool * ev) override {
+        void on_signal(bool * ev) override {
             std::cout << "Inner Task running !" << *ev << std::endl;
             if (*ev) d_sig_out.notify_event(1);
             else d_sig_out.notify_event(2);
