@@ -16,6 +16,51 @@
 
 namespace assist::visual::imgui {
 
+//struct {
+//    std::string classname;
+//    std::string classname;
+//};
+
+//struct CppSerialisationFactoryTag {
+
+//    static std::string defaultHandler(void * /*data*/, const std::type_info & runtime_type) {
+//        return std::string("//unknown type ") + core::helper::NameDecoder::decodeFullName(runtime_type);
+//    }
+
+//};
+
+//// Factory pour le SAVE de n’importe quel type T
+//class VisualFactory : public assist::core::TreeFactory<
+//    struct VisualFactoryTag,    // Tag unique
+//    BaseVisualModel*,           // RETURN
+//    BaseVisualModel*            // ARGUMENT (parent)
+//> {
+//public:
+
+//    class RegisterClass {
+//    public:
+
+//        RegisterClass() {}
+
+//        template<class INTERNAL_OBJECT,class WIDGET>
+//        static BaseVisualModel* create_gl(INTERNAL_OBJECT * d,BaseVisualModel * parent) {
+//            auto w = new WIDGET(d,parent);
+//            w->do_init();
+//            return w;
+//        }
+
+//        template<class WIDGET>
+//        RegisterClass add_gl() {
+//            typedef typename WIDGET::INTERNAL_OBJECT INTERNAL_OBJECT;
+//            VisualFactory::add<INTERNAL_OBJECT>(&create_gl<INTERNAL_OBJECT,WIDGET>);
+//            return RegisterClass();
+//        }
+
+//        operator int() { return 0; }
+//    };
+//};
+
+
 class BlockGenerationGUI : public visual::BaseCustomGUI {
 public:
 
@@ -27,15 +72,16 @@ public:
         m_includeEditor.SetText(
             "#include <assist/core/model/nodes/BlockNode.h>\n"
         );
+
+        m_selected_group = NULL;
     }
 
     void draw(visual::MainWindow*) override
     {
-        bool valid = drawGroupSelection();
-        if (!valid) return;
+        drawGroupSelection();
+        if (m_selected_group == NULL) return;
 
-        if (m_autoGenerate)
-            generateCodePreview();
+        ImGui::SameLine();drawGroupParams();
 
         ImGui::Separator();
         drawIncludeEditor();
@@ -50,7 +96,7 @@ private:
     // DATA
     // =============================
 
-    std::vector<visual::GroupNodeGui::SPtr> m_groups;
+    visual::GroupNodeGui::SPtr m_selected_group;
     int m_selectedGroupIndex = 0;
 
     std::string m_blockName;
@@ -68,12 +114,11 @@ private:
     // GROUP SELECTION (TA VERSION)
     // =============================
 
-    bool drawGroupSelection()
+    void drawGroupSelection()
     {
         using namespace assist::visual;
 
-        m_groups.clear();
-
+        std::vector<visual::GroupNodeGui::SPtr> m_groups;
         std::vector<std::string> group_entries;
         group_entries.push_back("");
 
@@ -97,18 +142,17 @@ private:
             if (m_selectedGroupIndex > 0 &&
                 m_selectedGroupIndex - 1 < (int)m_groups.size())
             {
-                auto selectedGroup = m_groups[m_selectedGroupIndex - 1];
-
-                std::cout << "Selected group: "
-                          << selectedGroup->getName()
-                          << std::endl;
+                m_selected_group = m_groups[m_selectedGroupIndex - 1];
+            } else {
+                m_selected_group = NULL;
             }
         }
 
         ImGui::PopItemWidth();
+    }
 
-        if (m_selectedGroupIndex == 0) return false;
 
+    void drawGroupParams() {
         ImGui::PushItemWidth(300);
 
         ImGui::SameLine();
@@ -135,8 +179,6 @@ private:
         } else {
             generateCodePreview();
         }
-
-        return true;
     }
 
     // =============================
@@ -164,6 +206,9 @@ private:
     {
         ImGui::Text("Generated Code");
 
+        if (m_autoGenerate)
+            generateCodePreview();
+
         ImVec2 size = ImGui::GetContentRegionAvail();
         m_editor.Render("CodeEditor", size);
 
@@ -190,22 +235,105 @@ private:
 
     void generateCodePreview()
     {
+        using namespace assist::core::helper;
+
         std::stringstream ss;
 
+        // =============================
+        // Includes
+        // =============================
         ss << "#pragma once\n\n";
         ss << m_includeEditor.GetText() << "\n";
+
+        // =============================
+        // Namespace
+        // =============================
         ss << "namespace " << m_namespace << " {\n\n";
+
+        // =============================
+        // Class header
+        // =============================
         ss << "class " << m_blockName << " : public core::BlockNode {\n";
+
+        // =============================
+        // Members in public
+        // =============================
         ss << "public:\n\n";
+
+        const auto& childs = m_selected_group->getChilds();
+
+        for (auto* child : childs)
+        {
+            if (!child) continue;
+
+            std::string varName = child->getName();
+            const std::type_info& typeInfo = child->getOwnerType();
+            std::string fullClassName = NameDecoder::decodeFullClassName(typeInfo); // includes namespace
+
+            ss << "    " << fullClassName << " & " << varName << ";\n";
+        }
+
+        ss << "\n";
+
+        // =============================
+        // Constructor header
+        // =============================
         ss << "    " << m_blockName << "()\n";
-        ss << "    {\n";
-        ss << "        // Auto-generated content\n";
-        ss << "    }\n\n";
+
+        // =============================
+        // Members initialization list
+        // =============================
+        ss << "        : ";
+
+        bool first = true;
+        for (auto* child : childs)
+        {
+            if (!child) continue;
+
+            std::string varName = child->getName();
+
+            if (!first)
+                ss << ",\n          ";
+            first = false;
+
+            ss << varName << "(add_node(\"" << varName << "\"))";
+        }
+
+        ss << "\n    {\n";
+
+        // =============================
+        // Generate expose_input & expose_output
+        // =============================
+        ss << "        // =============================\n";
+        ss << "        // Expose DATA (input/output)\n";
+        ss << "        // =============================\n";
+
+        for (auto* child : childs)
+        {
+            if (!child) continue;
+
+            std::string varName = child->getName();
+
+            ss << "        expose_input(&" << varName << ".d_data, \"" << varName << "\");\n";
+            ss << "        expose_output(&" << varName << ".d_data, \"" << varName << "\");\n";
+        }
+
+        ss << "    }\n\n"; // end constructor
+
+        // =============================
+        // End class
+        // =============================
         ss << "};\n\n";
+
+        // =============================
+        // End namespace
+        // =============================
         ss << "} // namespace " << m_namespace << "\n";
 
         m_editor.SetText(ss.str());
     }
+
+
 
 
 };
