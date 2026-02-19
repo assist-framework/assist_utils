@@ -206,8 +206,23 @@ public:
 
 };
 
-class ConnectionTester : public core::SimpleTaskNode
-                       , public core::TaskInput_OnAnySignal,public core::TaskInput_OnSignal<bool> {
+class ParentInternalTester : public core::SimpleTaskNode
+                           , public core::TaskInput_OnAnySignal
+                           , public core::TaskInput_OnSignal<bool> {
+public:
+
+    core::DataLinkInOut<bool> d_parent_inout;
+
+    ParentInternalTester()
+    : core::TaskInput_OnAnySignal("any_signal","Signal running the task")
+    , core::TaskInput_OnSignal<bool>("signal","Signal running the task")
+    , d_parent_inout(_init("p","test code generation"))
+    {}
+
+};
+
+
+class ConnectionTester : public ParentInternalTester {
 public:
     core::DataListInput<bool> list_in;
     core::DataLinkIn<bool> link_in;
@@ -217,9 +232,7 @@ public:
     core::SignalOut<bool> signal_out;
 
     ConnectionTester()
-    : core::TaskInput_OnAnySignal("any_signal","Signal running the task")
-    , core::TaskInput_OnSignal<bool>("signal","Signal running the task")
-    , list_in(_init("list_in", "For testing purposes"))
+    : list_in(_init("list_in", "For testing purposes"))
     , link_in(_init("link_in", "For testing purposes"))
     , link_inout(_init(false, "link_inout", "For testing purposes"))
     , link_out(_init("link_out", "For testing purposes"))
