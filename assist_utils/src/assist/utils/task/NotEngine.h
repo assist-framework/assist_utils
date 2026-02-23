@@ -183,16 +183,20 @@ public:
 class BlockEngine : public core::BlockNode {
 public:
 
-    NotEngine & m_engine;
-    core::DataNode<bool> & m_obj1;
-    core::DataNode<bool> & m_obj2;
+    NotEngine & m_engine1;
+    NotEngine & m_engine2;
+    NotEngine & m_engine3;
+
+    core::DataNode<bool> & m_data;
+    // core::DataNode<bool> & m_obj2;
 
     // BlockInput m_input;
 
     BlockEngine()
-    : m_engine(add_node("engine"))
-    , m_obj1(add_node("bool1"))
-    , m_obj2(add_node("bool2"))
+    : m_engine1(add_node("engine"))
+    , m_engine2(add_node("engine2"))
+    , m_engine3(add_node("engine3"))
+    , m_data(add_node("data"))
     // , m_input(m_engine.d_input,this)
     {
         // add_node("engine",m_engine);
@@ -201,13 +205,18 @@ public:
         // auto b1 = add_data<bool>("bool1");
         // auto b2 = add_data<bool>("bool2");
 
-        m_engine.d_input.connect(&m_obj1);
-        m_engine.d_output.connect(&m_obj2);
+        // m_engine.d_input.connect(&m_obj1);
+        m_engine1.d_output.connect(&m_data);
+        m_engine2.d_output.connect(&m_data);
+        m_engine3.d_output.connect(&m_data);
 
-        expose_input(&m_obj1);
+        // expose_input(&m_obj1);
         // expose_output(&m_obj2);
-        expose_output(&m_engine.d_output);
+        expose_output(&m_data);
         // expose_output(m_engine.getOutputSignal("output"));
+
+        create_multiplex_InputLink<bool>("in",
+                                         {&m_engine1.d_input,&m_engine2.d_input,&m_engine3.d_input});
     }
 
 };
