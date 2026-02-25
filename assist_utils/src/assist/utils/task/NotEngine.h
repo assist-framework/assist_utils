@@ -93,7 +93,7 @@ public:
 
         TaskFoo(core::InitTask<InternalTester> const& init)
         : LocalTask(init)
-        , core::TaskInput_OnSignal<bool>("intenral","internal signal")
+        , core::TaskInput_OnSignal<bool>("interal","internal signal")
         , core::TaskInput_OnSignal<int>("toto","internal signal")
         , d_sig_out(_init("output", "Trigger if inner task has ran"))
         {
@@ -127,7 +127,9 @@ private:
 // InOutEngine: propagates a boolean value (InOut)
 //--------------------
 class InOutEngine : public core::SimpleTaskNode
-                  , public core::TaskRequirement_Connected,public core::TaskInput_OnModification,public core::TaskInput_OnTaskValidation {
+                  , public core::TaskRequirement_Connected
+                  , public core::TaskInput_OnModification
+                  , public core::TaskInput_OnTaskValidation {
 public:
     core::DataLinkInOut<bool> d_inout;
     core::SignalOut<int> d_sig;
@@ -153,7 +155,9 @@ public:
 // PrintSignal: prints the received signal
 //--------------------
 class PrintSignal : public core::SimpleTaskNode,
-                    public core::TaskInput_OnAnySignal,public core::TaskInput_OnSignal<core::TaskEvent_Modification>,public core::TaskInput_OnSignal<core::RTEvent>
+                    public core::TaskInput_OnAnySignal,
+                    public core::TaskInput_OnSignal<core::TaskEvent_Modification>,
+                    public core::TaskInput_OnSignal<core::RTEvent>
 {
 public:
 
