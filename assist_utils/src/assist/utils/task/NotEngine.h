@@ -97,7 +97,7 @@ public:
         , core::TaskInput_OnSignal<int>("toto","internal signal")
         , d_sig_out(_init("output", "Trigger if inner task has ran"))
         {
-            input_signal<bool>().connect(&init.owner->d_internal);// addInternalInput({&init.owner->d_internal});
+            onSignal<bool>().connect(&init.owner->d_internal);
         }
 
         void on_signal(bool * ev) override {
