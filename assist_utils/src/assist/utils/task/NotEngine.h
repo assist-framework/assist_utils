@@ -261,6 +261,13 @@ public:
 
     void on_any_signal() override {}
     void on_signal(bool*) override {}
+
+    void init() override {
+        std::cout << "CONNTECTABLE in ConnectionTester" << std::endl;
+        for (auto c : getConnectable()) {
+            std::cout << " - " << c->getName() << std::endl;
+        }
+    }
 };
 
 } // namespace assist::utils
