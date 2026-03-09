@@ -259,6 +259,10 @@ public:
     , signal_out(_init("signl_out", "For testing purposes"))
     {}
 
+    virtual ~ConnectionTester() {
+        std::cerr << "DELETE ConnectionTester()" << std::endl;
+    }
+
     void on_any_signal() override {}
     void on_signal(bool*) override {}
 
