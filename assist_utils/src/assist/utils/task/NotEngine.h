@@ -216,8 +216,7 @@ public:
 
         // expose_input(&m_obj1);
         // expose_output(&m_obj2);
-        // expose_output(&m_data);
-        exportOutput(&m_data);
+        expose_output(&m_data);
         // expose_output(m_engine.getOutputSignal("output"));
 
         create_multiplex_InputLink<bool>("in",
