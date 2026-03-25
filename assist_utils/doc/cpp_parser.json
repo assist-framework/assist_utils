@@ -1,0 +1,966 @@
+{
+    "/home/hadrien/travail/Assist-dev/assist/lib/assist_utils/assist_utils/src/assist/utils/data/Button.cpp": {
+        "factory": {
+            "add_data": {
+                "Button": {
+                    "docs": [
+                        "(* The `Button` class provides a simple utility object identified by a\n                 * customizable name. It offers basic setters and getters for the button’s\n                 * label, and defines minimal stream operators for integration within the\n                 * framework’s data handling system."
+                    ]
+                }
+            },
+            "before_call": "int ButtonClass = assist::core::RegisterObject()\n"
+        },
+        "file_timestamp": 1765265908,
+        "include_path": "assist/utils/data/Button.cpp",
+        "module": "assist_utils"
+    },
+    "/home/hadrien/travail/Assist-dev/assist/lib/assist_utils/assist_utils/src/assist/utils/data/Button.h": {
+        "classes": {
+            "Button": {
+                "members": {
+                    "m_name": {
+                        "type": "std::string"
+                    }
+                },
+                "methods": [
+                    "Button()",
+                    "Button(std::string name)",
+                    "void setName(std::string new_name)",
+                    "std::string getName() const",
+                    "std::istream & operator >> ( std::istream& in, Button & )",
+                    "std::ostream & operator << (std::ostream& out, const Button & )"
+                ],
+                "namespace": "assist::utils"
+            }
+        },
+        "file_timestamp": 1750403873,
+        "include_path": "assist/utils/data/Button.h",
+        "module": "assist_utils"
+    },
+    "/home/hadrien/travail/Assist-dev/assist/lib/assist_utils/assist_utils/src/assist/utils/task/NotEngine.cpp": {
+        "factory": {
+            "add_task": {
+                "BlockEngine": {
+                    "docs": [
+                        "BlockEngine: Block example (containing several nodes"
+                    ]
+                },
+                "ConnectionTester": {
+                    "docs": [
+                        "ConnectionTester: Meant to test all connections"
+                    ]
+                },
+                "InOutEngine": {
+                    "docs": [
+                        "InOutEngine: Propagates a boolean InOut value."
+                    ]
+                },
+                "InternalTester": {
+                    "docs": [
+                        "InternalTester : Tests that internal signal works"
+                    ]
+                },
+                "NotEngine": {
+                    "docs": [
+                        "NotEngine: Inverts a boolean input and outputs the result."
+                    ]
+                },
+                "PrintSignal": {
+                    "docs": [
+                        "PrintSignal: prints a message when any signal is received."
+                    ]
+                }
+            },
+            "before_call": "int NotEngineClass = core::RegisterObject()\n"
+        },
+        "file_timestamp": 1770883211,
+        "include_path": "assist/utils/task/NotEngine.cpp",
+        "module": "assist_utils"
+    },
+    "/home/hadrien/travail/Assist-dev/assist/lib/assist_utils/assist_utils/src/assist/utils/task/NotEngine.h": {
+        "classes": {
+            "BlockEngine": {
+                "bases": [
+                    "core::BlockNode"
+                ],
+                "constructors": [
+                    {
+                        "base_calls": [],
+                        "initializers": [
+                            "m_engine1(add_node(\"engine1\"))",
+                            "m_engine2(add_node(\"engine2\"))",
+                            "m_engine3(add_node(\"engine3\"))",
+                            "m_data(add_node(\"data\"))"
+                        ]
+                    }
+                ],
+                "methods": [
+                    "BlockEngine()"
+                ],
+                "namespace": "assist::utils"
+            },
+            "ConnectionTester": {
+                "bases": [
+                    "ParentInternalTester"
+                ],
+                "constructors": [
+                    {
+                        "base_calls": [],
+                        "initializers": [
+                            "list_in(_init(\"list_in\", \"For testing purposes\"))",
+                            "link_in(_init(\"link_in\", \"For testing purposes\"))",
+                            "link_inout(_init(false, \"link_inout\", \"For testing purposes\"))",
+                            "link_out(_init(\"link_out\", \"For testing purposes\"))",
+                            "data_out(_init(\"data_out\", \"For testing purposes\"))",
+                            "signal_out(_init(\"signl_out\", \"For testing purposes\"))"
+                        ]
+                    }
+                ],
+                "members": {
+                    "data_out": {
+                        "type": "core::DataOut<bool>"
+                    },
+                    "link_in": {
+                        "type": "core::DataLinkIn<bool>"
+                    },
+                    "link_inout": {
+                        "type": "core::DataLinkInOut<bool>"
+                    },
+                    "link_out": {
+                        "type": "core::DataLinkOut<bool>"
+                    },
+                    "list_in": {
+                        "type": "core::DataListInput<bool>"
+                    },
+                    "signal_out": {
+                        "type": "core::SignalOut<bool>"
+                    }
+                },
+                "methods": [
+                    "ConnectionTester()",
+                    "~ConnectionTester()",
+                    "void on_any_signal() override",
+                    "void on_signal(bool*) override"
+                ],
+                "namespace": "assist::utils"
+            },
+            "InOutEngine": {
+                "bases": [
+                    "core::SimpleTaskNode",
+                    "core::TaskRequirement_Connected",
+                    "core::TaskInput_OnModification",
+                    "core::TaskInput_OnTaskValidation"
+                ],
+                "constructors": [
+                    {
+                        "base_calls": [],
+                        "initializers": [
+                            "d_inout(_init(true, \"inout\", \"InOut boolean value\"))",
+                            "d_sig(_init(\"sig\",\" sig\"))"
+                        ]
+                    }
+                ],
+                "members": {
+                    "d_inout": {
+                        "type": "core::DataLinkInOut<bool>"
+                    },
+                    "d_sig": {
+                        "type": "core::SignalOut<int>"
+                    }
+                },
+                "methods": [
+                    "InOutEngine()",
+                    "void on_modification(core::TaskEvent_Modification* ) override",
+                    "void on_validation(core::TaskEvent_TaskValidation* ) override"
+                ],
+                "namespace": "assist::utils"
+            },
+            "InternalTester": {
+                "bases": [
+                    "core::TaskNode",
+                    "core::LocalTask",
+                    "core::TaskInput_OnAnySignal",
+                    "core::TaskInput_OnSignal<bool>",
+                    "core::TaskInput_OnSignal<int>"
+                ],
+                "constructors": [
+                    {
+                        "base_calls": [
+                            "LocalTask(init)"
+                        ],
+                        "initializers": [
+                            "core::TaskInput_OnAnySignal(\"input\", \"Signal running the task\")",
+                            "m_val(init.owner->m_val)",
+                            "d_internal(init.owner->d_internal)"
+                        ]
+                    },
+                    {
+                        "base_calls": [
+                            "LocalTask(init)"
+                        ],
+                        "initializers": [
+                            "core::TaskInput_OnSignal<bool>(\"interal\",\"internal signal\")",
+                            "core::TaskInput_OnSignal<int>(\"toto\",\"internal signal\")",
+                            "d_sig_out(_init(\"output\", \"Trigger if inner task has ran\"))"
+                        ]
+                    },
+                    {
+                        "base_calls": [],
+                        "initializers": [
+                            "d_internal(this)",
+                            "task_wake_up(_init(\"inputTask\", \"Task which run the internal task\"))",
+                            "task_foo(_init(\"internalTask\", \"Task running internaly\"))",
+                            "m_val(false)"
+                        ]
+                    }
+                ],
+                "members": {
+                    "d_internal": {
+                        "type": "core::Signal<bool>"
+                    },
+                    "d_sig_out": {
+                        "type": "core::SignalOut<int>"
+                    },
+                    "m_val": {
+                        "type": "bool"
+                    },
+                    "task_foo": {
+                        "type": "InternalTester::TaskFoo"
+                    },
+                    "task_wake_up": {
+                        "type": "InternalTester::TaskWakeUp"
+                    }
+                },
+                "methods": [
+                    "TaskWakeUp(core::InitTask<InternalTester> const& init)",
+                    "void on_any_signal() override",
+                    "TaskFoo(core::InitTask<InternalTester> const& init)",
+                    "void on_signal(bool * ev) override",
+                    "void on_signal(int * ) override",
+                    "InternalTester()"
+                ],
+                "namespace": "assist::utils"
+            },
+            "NotEngine": {
+                "bases": [
+                    "core::SimpleTaskNode",
+                    "core::TaskRequirement_Connected",
+                    "core::TaskInput_OnModification",
+                    "core::TaskInput_OnTaskValidation"
+                ],
+                "constructors": [
+                    {
+                        "base_calls": [],
+                        "initializers": [
+                            "core::TaskRequirement_Connected(&d_input,&d_output)",
+                            "core::TaskInput_OnModification(&d_input)",
+                            "d_input(_init(\"input\", \"Boolean input value\"))",
+                            "d_output(_init(\"output\", \"Inverted boolean output\"))"
+                        ]
+                    }
+                ],
+                "members": {
+                    "d_input": {
+                        "type": "core::DataLinkIn<bool>"
+                    },
+                    "d_output": {
+                        "type": "core::DataLinkOut<bool>"
+                    }
+                },
+                "methods": [
+                    "NotEngine()",
+                    "void on_modification(core::TaskEvent_Modification* ) override",
+                    "void on_validation(core::TaskEvent_TaskValidation* ) override"
+                ],
+                "namespace": "assist::utils"
+            },
+            "ParentInternalTester": {
+                "bases": [
+                    "core::SimpleTaskNode",
+                    "core::TaskInput_OnAnySignal",
+                    "core::TaskInput_OnSignal<bool>"
+                ],
+                "constructors": [
+                    {
+                        "base_calls": [],
+                        "initializers": [
+                            "core::TaskInput_OnAnySignal(\"any_signal\",\"Signal running the task\")",
+                            "core::TaskInput_OnSignal<bool>(\"signal\",\"Signal running the task\")",
+                            "d_parent_inout(_init(\"p\",\"test code generation\"))"
+                        ]
+                    }
+                ],
+                "members": {
+                    "d_parent_inout": {
+                        "type": "core::DataLinkInOut<bool>"
+                    }
+                },
+                "methods": [
+                    "ParentInternalTester()"
+                ],
+                "namespace": "assist::utils"
+            },
+            "PrintSignal": {
+                "bases": [
+                    "core::SimpleTaskNode",
+                    "core::TaskInput_OnAnySignal",
+                    "core::TaskInput_OnSignal<core::TaskEvent_Modification>",
+                    "core::TaskInput_OnSignal<core::RTEvent>"
+                ],
+                "constructors": [
+                    {
+                        "base_calls": [],
+                        "initializers": [
+                            "core::TaskInput_OnAnySignal(\"any_signal\",\"Signal running the task\")",
+                            "core::TaskInput_OnSignal<core::TaskEvent_Modification>(\"signal_mod\",\"Signal running the task\")",
+                            "core::TaskInput_OnSignal<core::RTEvent>(\"signal_rt\",\"Signal running the task\")"
+                        ]
+                    }
+                ],
+                "methods": [
+                    "PrintSignal()",
+                    "void on_any_signal() override",
+                    "void on_signal(core::RTEvent*) override",
+                    "void on_signal(core::TaskEvent_Modification*) override"
+                ],
+                "namespace": "assist::utils"
+            },
+            "TaskFoo": {
+                "bases": [
+                    "core::LocalTask",
+                    "core::TaskInput_OnSignal<bool>",
+                    "core::TaskInput_OnSignal<int>"
+                ],
+                "constructors": [
+                    {
+                        "base_calls": [
+                            "LocalTask(init)"
+                        ],
+                        "initializers": [
+                            "core::TaskInput_OnSignal<bool>(\"interal\",\"internal signal\")",
+                            "core::TaskInput_OnSignal<int>(\"toto\",\"internal signal\")",
+                            "d_sig_out(_init(\"output\", \"Trigger if inner task has ran\"))"
+                        ]
+                    }
+                ],
+                "internal-class": "InternalTester",
+                "members": {
+                    "d_sig_out": {
+                        "type": "core::SignalOut<int>"
+                    }
+                },
+                "methods": [
+                    "TaskFoo(core::InitTask<InternalTester> const& init)",
+                    "void on_signal(bool * ev) override",
+                    "void on_signal(int * ) override"
+                ],
+                "namespace": "assist::utils"
+            },
+            "TaskWakeUp": {
+                "bases": [
+                    "core::LocalTask",
+                    "core::TaskInput_OnAnySignal"
+                ],
+                "constructors": [
+                    {
+                        "base_calls": [
+                            "LocalTask(init)"
+                        ],
+                        "initializers": [
+                            "core::TaskInput_OnAnySignal(\"input\", \"Signal running the task\")",
+                            "m_val(init.owner->m_val)",
+                            "d_internal(init.owner->d_internal)"
+                        ]
+                    }
+                ],
+                "internal-class": "InternalTester",
+                "methods": [
+                    "TaskWakeUp(core::InitTask<InternalTester> const& init)",
+                    "void on_any_signal() override"
+                ],
+                "namespace": "assist::utils"
+            }
+        },
+        "file_timestamp": 1773908409,
+        "include_path": "assist/utils/task/NotEngine.h",
+        "module": "assist_utils"
+    },
+    "/home/hadrien/travail/Assist-dev/assist/lib/assist_utils/assist_utils/src/assist/utils/task/PosQuatFromRigid.cpp": {
+        "factory": {
+            "add_task": {
+                "PosQuatFromRigid": {
+                    "docs": [
+                        "PosQuatFromRigid task node: extracts the position and quaternion from a Rigid3d input."
+                    ]
+                }
+            },
+            "before_call": "int PosQuatFromRigidClass = core::RegisterObject()\n"
+        },
+        "file_timestamp": 1765265908,
+        "include_path": "assist/utils/task/PosQuatFromRigid.cpp",
+        "module": "assist_utils"
+    },
+    "/home/hadrien/travail/Assist-dev/assist/lib/assist_utils/assist_utils/src/assist/utils/task/PosQuatFromRigid.h": {
+        "classes": {
+            "PosQuatFromRigid": {
+                "bases": [
+                    "core::SimpleTaskNode",
+                    "core::TaskRequirement_Connected",
+                    "core::TaskInput_OnModification",
+                    "core::TaskInput_OnTaskValidation"
+                ],
+                "constructors": [
+                    {
+                        "base_calls": [],
+                        "initializers": [
+                            "d_position(_init(\"position\", \"Output position extracted from rigid body\"))",
+                            "d_quat(_init(\"quat\", \"Output orientation as quaternion from rigid body\"))",
+                            "d_rigid(_init(\"rigid\", \"Input rigid body to extract position and orientation\"))"
+                        ]
+                    }
+                ],
+                "members": {
+                    "d_position": {
+                        "type": "core::DataLinkOut<Vector3>"
+                    },
+                    "d_quat": {
+                        "type": "core::DataLinkOut<Quat>"
+                    },
+                    "d_rigid": {
+                        "type": "core::DataLinkIn<Rigid3dTypes>"
+                    }
+                },
+                "methods": [
+                    "PosQuatFromRigid()",
+                    "void on_modification(core::TaskEvent_Modification*) override",
+                    "void on_validation(core::TaskEvent_TaskValidation*) override"
+                ],
+                "namespace": "assist::utils"
+            }
+        },
+        "file_timestamp": 1769415241,
+        "include_path": "assist/utils/task/PosQuatFromRigid.h",
+        "module": "assist_utils"
+    },
+    "/home/hadrien/travail/Assist-dev/assist/lib/assist_utils/assist_utils/src/assist/utils/task/QuatFromEuler.cpp": {
+        "factory": {
+            "add_task": {
+                "QuatFromEuler": {
+                    "docs": [
+                        "QuatFromEuler task node: converts a Vec3d of Euler angles (degrees) into a quaternion output."
+                    ]
+                }
+            },
+            "before_call": "int QuatFromEulerClass = core::RegisterObject()\n"
+        },
+        "file_timestamp": 1765265908,
+        "include_path": "assist/utils/task/QuatFromEuler.cpp",
+        "module": "assist_utils"
+    },
+    "/home/hadrien/travail/Assist-dev/assist/lib/assist_utils/assist_utils/src/assist/utils/task/QuatFromEuler.h": {
+        "classes": {
+            "QuatFromEuler": {
+                "bases": [
+                    "core::SimpleTaskNode",
+                    "core::TaskRequirement_Connected",
+                    "core::TaskInput_OnModification",
+                    "core::TaskInput_OnTaskValidation"
+                ],
+                "constructors": [
+                    {
+                        "base_calls": [],
+                        "initializers": [
+                            "d_euler(_init(\"euler\", \"Input Euler angles in degrees\"))",
+                            "d_quat(_init(\"quat\", \"Output quaternion converted from Euler angles\"))"
+                        ]
+                    }
+                ],
+                "members": {
+                    "d_euler": {
+                        "type": "core::DataLinkIn<Vec3d>"
+                    },
+                    "d_quat": {
+                        "type": "core::DataLinkOut<Quat>"
+                    }
+                },
+                "methods": [
+                    "QuatFromEuler()",
+                    "void on_modification(core::TaskEvent_Modification*) override",
+                    "void on_validation(core::TaskEvent_TaskValidation*) override"
+                ],
+                "namespace": "assist::utils"
+            }
+        },
+        "file_timestamp": 1769415241,
+        "include_path": "assist/utils/task/QuatFromEuler.h",
+        "module": "assist_utils"
+    },
+    "/home/hadrien/travail/Assist-dev/assist/lib/assist_utils/assist_utils/src/assist/utils/task/QuatProduct.cpp": {
+        "factory": {
+            "add_task": {
+                "QuatProduct": {
+                    "docs": [
+                        "QuatProduct task node: multiplies two quaternions to produce an output quaternion."
+                    ]
+                }
+            },
+            "before_call": "int QuatProductClass = core::RegisterObject()\n"
+        },
+        "file_timestamp": 1765265908,
+        "include_path": "assist/utils/task/QuatProduct.cpp",
+        "module": "assist_utils"
+    },
+    "/home/hadrien/travail/Assist-dev/assist/lib/assist_utils/assist_utils/src/assist/utils/task/QuatProduct.h": {
+        "classes": {
+            "QuatProduct": {
+                "bases": [
+                    "core::SimpleTaskNode",
+                    "core::TaskRequirement_Connected",
+                    "core::TaskInput_OnModification",
+                    "core::TaskInput_OnTaskValidation"
+                ],
+                "constructors": [
+                    {
+                        "base_calls": [],
+                        "initializers": [
+                            "d_quat_in_A(_init(\"in_A\", \"First input quaternion\"))",
+                            "d_quat_in_B(_init(\"in_B\", \"Second input quaternion\"))",
+                            "d_quat_out(_init(\"quat_out\", \"Output quaternion product\"))"
+                        ]
+                    }
+                ],
+                "members": {
+                    "d_quat_in_A": {
+                        "type": "core::DataLinkIn<Quat>"
+                    },
+                    "d_quat_in_B": {
+                        "type": "core::DataLinkIn<Quat>"
+                    },
+                    "d_quat_out": {
+                        "type": "core::DataLinkOut<Quat>"
+                    }
+                },
+                "methods": [
+                    "QuatProduct()",
+                    "void on_modification(core::TaskEvent_Modification *) override",
+                    "void on_validation(core::TaskEvent_TaskValidation * ) override"
+                ],
+                "namespace": "assist::utils"
+            }
+        },
+        "file_timestamp": 1769415241,
+        "include_path": "assist/utils/task/QuatProduct.h",
+        "module": "assist_utils"
+    },
+    "/home/hadrien/travail/Assist-dev/assist/lib/assist_utils/assist_utils/src/assist/utils/task/RigidDiff.cpp": {
+        "factory": {
+            "add_task": {
+                "RigidDiff": {
+                    "docs": [
+                        "md(\nComputes the positional and angular difference between two rigid body transformations.\n\n**Inputs**\n- `in_A`, `in_B`: The two rigid transformations to compare.\n\n**Outputs**\n- `pos_diff`: Euclidean distance between the centers.\n- `angle_diff`: Angular difference (in radians) between the orientations.\n)m"
+                    ]
+                }
+            },
+            "before_call": "int RigidDiffClass = core::RegisterObject()\n"
+        },
+        "file_timestamp": 1765265908,
+        "include_path": "assist/utils/task/RigidDiff.cpp",
+        "module": "assist_utils"
+    },
+    "/home/hadrien/travail/Assist-dev/assist/lib/assist_utils/assist_utils/src/assist/utils/task/RigidDiff.h": {
+        "classes": {
+            "RigidDiff": {
+                "bases": [
+                    "core::SimpleTaskNode",
+                    "core::TaskRequirement_Connected",
+                    "core::TaskInput_OnModification",
+                    "core::TaskInput_OnTaskValidation"
+                ],
+                "constructors": [
+                    {
+                        "base_calls": [],
+                        "initializers": [
+                            "d_rigid_in_A(_init(\"in_A\", \"Input rigid transform A\"))",
+                            "d_rigid_in_B(_init(\"in_B\", \"Input rigid transform B\"))",
+                            "d_pos_diff(_init(\"pos_diff\", \"Position difference magnitude\"))",
+                            "d_angle_diff(_init(\"angle_diff\", \"Angular difference in radians\"))"
+                        ]
+                    }
+                ],
+                "members": {
+                    "d_angle_diff": {
+                        "type": "core::DataLinkOut<double>"
+                    },
+                    "d_pos_diff": {
+                        "type": "core::DataLinkOut<double>"
+                    },
+                    "d_rigid_in_A": {
+                        "type": "core::DataLinkIn<Rigid3d>"
+                    },
+                    "d_rigid_in_B": {
+                        "type": "core::DataLinkIn<Rigid3d>"
+                    }
+                },
+                "methods": [
+                    "RigidDiff()",
+                    "void on_modification(core::TaskEvent_Modification*) override",
+                    "void on_validation(core::TaskEvent_TaskValidation*) override"
+                ],
+                "namespace": "assist::utils"
+            }
+        },
+        "file_timestamp": 1769415241,
+        "include_path": "assist/utils/task/RigidDiff.h",
+        "module": "assist_utils"
+    },
+    "/home/hadrien/travail/Assist-dev/assist/lib/assist_utils/assist_utils/src/assist/utils/task/RigidProduct.cpp": {
+        "factory": {
+            "add_task": {
+                "RigidProduct": {
+                    "docs": [
+                        "RigidProduct task node: multiplies two Rigid3d inputs to produce an output, with optional inversion of each input."
+                    ]
+                }
+            },
+            "before_call": "int RigidProductClass = core::RegisterObject()\n"
+        },
+        "file_timestamp": 1765265908,
+        "include_path": "assist/utils/task/RigidProduct.cpp",
+        "module": "assist_utils"
+    },
+    "/home/hadrien/travail/Assist-dev/assist/lib/assist_utils/assist_utils/src/assist/utils/task/RigidProduct.h": {
+        "classes": {
+            "RigidProduct": {
+                "bases": [
+                    "core::SimpleTaskNode",
+                    "core::TaskRequirement_Connected",
+                    "core::TaskInput_OnModification",
+                    "core::TaskInput_OnTaskValidation"
+                ],
+                "constructors": [
+                    {
+                        "base_calls": [],
+                        "initializers": [
+                            "d_rigid_in_A(_init(\"in_A\", \"First input rigid body\"))",
+                            "d_rigid_in_B(_init(\"in_B\", \"Second input rigid body\"))",
+                            "p_inverse_A(_init(false, \"inverseA\", \"Invert the first rigid body before multiplication\"))",
+                            "p_inverse_B(_init(false, \"inverseB\", \"Invert the second rigid body before multiplication\"))",
+                            "d_rigid_out(_init(\"rigid_out\", \"Output rigid body after multiplication\"))"
+                        ]
+                    }
+                ],
+                "members": {
+                    "d_rigid_in_A": {
+                        "type": "core::DataLinkIn<Rigid3d>"
+                    },
+                    "d_rigid_in_B": {
+                        "type": "core::DataLinkIn<Rigid3d>"
+                    },
+                    "d_rigid_out": {
+                        "type": "core::DataLinkOut<Rigid3d>"
+                    },
+                    "p_inverse_A": {
+                        "type": "core::Params<bool>"
+                    },
+                    "p_inverse_B": {
+                        "type": "core::Params<bool>"
+                    }
+                },
+                "methods": [
+                    "RigidProduct()",
+                    "void on_modification(core::TaskEvent_Modification*) override",
+                    "void on_validation(core::TaskEvent_TaskValidation*) override"
+                ],
+                "namespace": "assist::utils"
+            }
+        },
+        "file_timestamp": 1769693588,
+        "include_path": "assist/utils/task/RigidProduct.h",
+        "module": "assist_utils"
+    },
+    "/home/hadrien/travail/Assist-dev/assist/lib/assist_utils/assist_utils/src/assist/utils/task/RigidTransformCalculate.cpp": {
+        "factory": {
+            "add_task": {
+                "RigidTransformCalculate": {
+                    "docs": [
+                        "RigidTransformCalculate task node: calculates the relative position and orientation between two Rigid3d inputs."
+                    ]
+                }
+            },
+            "before_call": "int RigidTransformCalculateClass = core::RegisterObject()\n"
+        },
+        "file_timestamp": 1765265908,
+        "include_path": "assist/utils/task/RigidTransformCalculate.cpp",
+        "module": "assist_utils"
+    },
+    "/home/hadrien/travail/Assist-dev/assist/lib/assist_utils/assist_utils/src/assist/utils/task/RigidTransformCalculate.h": {
+        "classes": {
+            "RigidTransformCalculate": {
+                "bases": [
+                    "core::SimpleTaskNode",
+                    "core::TaskRequirement_Connected",
+                    "core::TaskInput_OnModification",
+                    "core::TaskInput_OnTaskValidation"
+                ],
+                "constructors": [
+                    {
+                        "base_calls": [],
+                        "initializers": [
+                            "d_rigid1(_init(\"rigid1\", \"First input rigid body\"))",
+                            "d_rigid2(_init(\"rigid2\", \"Second input rigid body\"))",
+                            "d_rigidOut(_init(\"rigidOut\", \"Output rigid body representing the transform from rigid1 to rigid2\"))"
+                        ]
+                    }
+                ],
+                "members": {
+                    "d_rigid1": {
+                        "type": "core::DataLinkIn<Rigid3d>"
+                    },
+                    "d_rigid2": {
+                        "type": "core::DataLinkIn<Rigid3d>"
+                    },
+                    "d_rigidOut": {
+                        "type": "core::DataLinkOut<Rigid3d>"
+                    }
+                },
+                "methods": [
+                    "RigidTransformCalculate()",
+                    "void on_modification(core::TaskEvent_Modification*) override",
+                    "void on_validation(core::TaskEvent_TaskValidation*) override"
+                ],
+                "namespace": "assist::utils"
+            }
+        },
+        "file_timestamp": 1769693588,
+        "include_path": "assist/utils/task/RigidTransformCalculate.h",
+        "module": "assist_utils"
+    },
+    "/home/hadrien/travail/Assist-dev/assist/lib/assist_utils/assist_utils/src/assist/utils/task/TextFileToString.cpp": {
+        "factory": {
+            "add_task": {
+                "TextFileToString": {
+                    "docs": [
+                        "TextFileToString task node: converts a TextFile input into a std::string output."
+                    ]
+                }
+            },
+            "before_call": "int TextFileToStringClass = assist::core::RegisterObject()\n"
+        },
+        "file_timestamp": 1765265908,
+        "include_path": "assist/utils/task/TextFileToString.cpp",
+        "module": "assist_utils"
+    },
+    "/home/hadrien/travail/Assist-dev/assist/lib/assist_utils/assist_utils/src/assist/utils/task/TextFileToString.h": {
+        "classes": {
+            "TextFileToString": {
+                "bases": [
+                    "core::SimpleTaskNode",
+                    "core::TaskRequirement_Connected",
+                    "core::TaskInput_OnModification",
+                    "core::TaskInput_OnTaskValidation"
+                ],
+                "constructors": [
+                    {
+                        "base_calls": [],
+                        "initializers": [
+                            "d_texfile(_init(\"texfile\", \"Input text file to convert to string\"))",
+                            "d_string(_init(\"script\", \"Output string containing file text\"))"
+                        ]
+                    }
+                ],
+                "members": {
+                    "d_string": {
+                        "type": "core::DataOut<std::string>"
+                    },
+                    "d_texfile": {
+                        "type": "core::DataLinkIn<core::TextFile>"
+                    }
+                },
+                "methods": [
+                    "TextFileToString()",
+                    "void on_modification(core::TaskEvent_Modification*) override",
+                    "void on_validation(core::TaskEvent_TaskValidation*) override"
+                ],
+                "namespace": "assist::utils"
+            }
+        },
+        "file_timestamp": 1769415241,
+        "include_path": "assist/utils/task/TextFileToString.h",
+        "module": "assist_utils"
+    },
+    "/home/hadrien/travail/Assist-dev/assist/lib/assist_utils/assist_utils/src/assist/utils/task/TextToFile.cpp": {
+        "factory": {
+            "add_task": {
+                "TextToFile": {
+                    "docs": [
+                        "TextToFile task node: converts a double input into a TextFile output when triggered by any signal."
+                    ]
+                }
+            },
+            "before_call": "int TextToFileClass = assist::core::RegisterObject()\n"
+        },
+        "file_timestamp": 1765265908,
+        "include_path": "assist/utils/task/TextToFile.cpp",
+        "module": "assist_utils"
+    },
+    "/home/hadrien/travail/Assist-dev/assist/lib/assist_utils/assist_utils/src/assist/utils/task/TextToFile.h": {
+        "classes": {
+            "TextToFile": {
+                "bases": [
+                    "core::SimpleTaskNode",
+                    "core::TaskRequirement_Connected",
+                    "core::TaskInput_OnAnySignal",
+                    "core::TaskInput_OnTaskValidation"
+                ],
+                "constructors": [
+                    {
+                        "base_calls": [],
+                        "initializers": [
+                            "core::TaskInput_OnAnySignal(\"signal\",\"Signal running the task\")",
+                            "d_textfile(_init(\"textfile\", \"Output TextFile to store string data\"))",
+                            "d_in(_init(\"script\", \"Input numeric value to convert to text\"))"
+                        ]
+                    }
+                ],
+                "members": {
+                    "d_in": {
+                        "type": "core::DataLinkIn<double>"
+                    },
+                    "d_textfile": {
+                        "type": "core::DataLinkOut<core::TextFile>"
+                    }
+                },
+                "methods": [
+                    "TextToFile()",
+                    "void on_any_signal() override",
+                    "void on_validation(core::TaskEvent_TaskValidation*) override"
+                ],
+                "namespace": "assist::utils"
+            }
+        },
+        "file_timestamp": 1770309309,
+        "include_path": "assist/utils/task/TextToFile.h",
+        "module": "assist_utils"
+    },
+    "/home/hadrien/travail/Assist-dev/assist/lib/assist_utils/assist_utils/src/assist/utils/task/TransformationMatrixMultiplication.cpp": {
+        "factory": {
+            "add_task": {
+                "TransformationMatrixMultiplication": {
+                    "docs": [
+                        "TransformationMatrixMultiplication: multiplies two 4x4 matrices and outputs the resulting matrix."
+                    ]
+                }
+            },
+            "before_call": "int TransformationMatrixMultiplicationClass = core::RegisterObject()\n"
+        },
+        "file_timestamp": 1765265908,
+        "include_path": "assist/utils/task/TransformationMatrixMultiplication.cpp",
+        "module": "assist_utils"
+    },
+    "/home/hadrien/travail/Assist-dev/assist/lib/assist_utils/assist_utils/src/assist/utils/task/TransformationMatrixMultiplication.h": {
+        "classes": {
+            "TransformationMatrixMultiplication": {
+                "bases": [
+                    "core::SimpleTaskNode",
+                    "core::TaskRequirement_Connected",
+                    "core::TaskInput_OnModification",
+                    "core::TaskInput_OnTaskValidation"
+                ],
+                "constructors": [
+                    {
+                        "base_calls": [],
+                        "initializers": [
+                            "d_transformationMatrix1(_init(\"transformationMatrix1\", \"First input transformation matrix\"))",
+                            "d_transformationMatrix2(_init(\"transformationMatrix2\", \"Second input transformation matrix\"))",
+                            "d_transformationMatrixOut(_init(\"transformationMatrixOut\", \"Resulting transformation matrix after multiplication\"))"
+                        ]
+                    }
+                ],
+                "members": {
+                    "d_transformationMatrix1": {
+                        "type": "core::DataLinkIn<Mat4x4d>"
+                    },
+                    "d_transformationMatrix2": {
+                        "type": "core::DataLinkIn<Mat4x4d>"
+                    },
+                    "d_transformationMatrixOut": {
+                        "type": "core::DataLinkOut<Mat4x4d>"
+                    }
+                },
+                "methods": [
+                    "TransformationMatrixMultiplication()",
+                    "void on_modification(core::TaskEvent_Modification*) override",
+                    "void on_validation(core::TaskEvent_TaskValidation*) override"
+                ],
+                "namespace": "assist::utils"
+            }
+        },
+        "file_timestamp": 1769693588,
+        "include_path": "assist/utils/task/TransformationMatrixMultiplication.h",
+        "module": "assist_utils"
+    },
+    "/home/hadrien/travail/Assist-dev/assist/lib/assist_utils/assist_utils/src/assist/utils/task/VectorItemSelection.cpp": {
+        "factory": {
+            "add_task": {
+                "VectorItemSelection<Rigid3d>": {
+                    "docs": []
+                },
+                "VectorItemSelection<Vec3d>": {
+                    "docs": []
+                },
+                "VectorItemSelection<std::vector<Vec3d>>": {
+                    "docs": []
+                }
+            }
+        },
+        "file_timestamp": 1765265908,
+        "include_path": "assist/utils/task/VectorItemSelection.cpp",
+        "module": "assist_utils"
+    },
+    "/home/hadrien/travail/Assist-dev/assist/lib/assist_utils/assist_utils/src/assist/utils/task/VectorItemSelection.h": {
+        "classes": {
+            "VectorItemSelection": {
+                "bases": [
+                    "core::SimpleTaskNode",
+                    "core::TaskRequirement_Connected",
+                    "core::TaskInput_OnModification",
+                    "core::TaskInput_OnTaskValidation"
+                ],
+                "constructors": [
+                    {
+                        "base_calls": [],
+                        "initializers": [
+                            "p_id(_init((unsigned)0, \"elemId\", \"Index of element to select\"))",
+                            "d_inVec(_init(\"inVec\", \"Input vector of elements\"))",
+                            "d_outElem(_init(\"outElem\", \"Selected element from vector\"))",
+                            "d_outElemVec(_init(\"outElemVec\", \"Vector containing selected element\"))"
+                        ]
+                    }
+                ],
+                "members": {
+                    "d_inVec": {
+                        "type": "core::DataLinkIn<std::vector<T>>"
+                    },
+                    "d_outElem": {
+                        "type": "core::DataLinkOut<T>"
+                    },
+                    "d_outElemVec": {
+                        "type": "core::DataLinkOut<std::vector<T>>"
+                    },
+                    "p_id": {
+                        "type": "Params<unsigned>"
+                    }
+                },
+                "methods": [
+                    "VectorItemSelection()",
+                    "void on_modification(core::TaskEvent_Modification*) override",
+                    "void on_validation(core::TaskEvent_TaskValidation*) override"
+                ],
+                "namespace": "assist::utils"
+            }
+        },
+        "file_timestamp": 1769693588,
+        "include_path": "assist/utils/task/VectorItemSelection.h",
+        "module": "assist_utils"
+    }
+}

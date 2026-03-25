@@ -1,0 +1,40 @@
+{
+    "/home/hadrien/travail/Assist-dev/assist/lib/assist_utils/assist_utils_widget/src/assist/utils/UtilsWidget.cpp": {
+        "factory": {
+            "add_widget": {
+                "ButtonWidget": {
+                    "docs": []
+                }
+            }
+        },
+        "file_timestamp": 1765265908,
+        "include_path": "assist/utils/UtilsWidget.cpp",
+        "module": "assist_utils_widget"
+    },
+    "/home/hadrien/travail/Assist-dev/assist/lib/assist_utils/assist_utils_widget/src/assist/utils/UtilsWidget.h": {
+        "classes": {
+            "ButtonWidget": {
+                "bases": [
+                    "visual::TBaseWidgetData<Button>"
+                ],
+                "constructors": [
+                    {
+                        "base_calls": [
+                            "TBaseWidgetData<Button>(d)"
+                        ],
+                        "initializers": []
+                    }
+                ],
+                "methods": [
+                    "ButtonWidget(core::ConnectableData<Button> * d)",
+                    "unsigned getMinimumHeight()",
+                    "void draw(float , float )"
+                ],
+                "namespace": "assist::utils"
+            }
+        },
+        "file_timestamp": 1765265908,
+        "include_path": "assist/utils/UtilsWidget.h",
+        "module": "assist_utils_widget"
+    }
+}

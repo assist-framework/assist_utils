@@ -2,15 +2,15 @@
 
  + \ref ComponentassistutilsNotEngine
 
+ + \ref ComponentassistutilsPrintSignal
+
+ + \ref ComponentassistutilsInOutEngine
+
  + \ref ComponentassistutilsBlockEngine
 
  + \ref ComponentassistutilsInternalTester
 
  + \ref ComponentassistutilsConnectionTester
-
- + \ref ComponentassistutilsPrintSignal
-
- + \ref ComponentassistutilsInOutEngine
 
  + \ref ComponentassistutilsPosQuatFromRigid
 
@@ -27,8 +27,6 @@
  + \ref ComponentassistutilsTextFileToString
 
  + \ref ComponentassistutilsTextToFile
-
- + \ref ComponentassistutilsTransformationMatrixMultiplication
 
  + \ref ComponentassistutilsVectorItemSelectionassistcoreVec3double
 
@@ -80,7 +78,7 @@
 <details open>
 <summary><strong><h3>Parameters & Links</h3></strong></summary>
 <div style='margin-left: 1em'>
-<h3>Parameters:</h3><ul><li><strong>name</strong> (<em>assist::core::BaseNode::NodeNameParam</em>): Name of the component</li><li><strong>printLog</strong> (<em>bool</em>): Print the log of the component on terminal</li></ul><h3>Input Links:</h3><ul><li><strong>link_in</strong>: For testing purposes</li></ul><h3>Output Links:</h3><ul><li><strong>link_out</strong>: For testing purposes</li></ul><h3>InOutput Links:</h3><ul><li><strong>link_inout</strong>: For testing purposes</li></ul><h3>Output Signals:</h3><ul><li><strong>signl_out</strong>: For testing purposes</li></ul><h2>Data List Input:</h2><ul><li><strong>list_in</strong>: For testing purposes</li></ul></div>
+<h3>Parameters:</h3><ul><li><strong>name</strong> (<em>assist::core::BaseNode::NodeNameParam</em>): Name of the component</li><li><strong>printLog</strong> (<em>bool</em>): Print the log of the component on terminal</li></ul><h3>Input Links:</h3><ul><li><strong>link_in</strong>: For testing purposes</li></ul><h3>Output Links:</h3><ul><li><strong>link_out</strong>: For testing purposes</li></ul><h3>InOutput Links:</h3><ul><li><strong>p</strong>: test code generation</li><li><strong>link_inout</strong>: For testing purposes</li></ul><h2>Data List Input:</h2><ul><li><strong>list_in</strong>: For testing purposes</li></ul><h3>Output Signals:</h3><ul><li><strong>signl_out</strong>: For testing purposes</li></ul></div>
 </details>
 <hr/>
 <details open>
@@ -93,11 +91,12 @@
 <summary><strong>Python Binding</strong></summary>
 <p><strong>Attributes</strong></p>
 <ul>
-<li><b>link_in</b> : For testing purposes</li>
-<li><b>link_out</b> : For testing purposes</li>
-<li><b>link_inout</b> : For testing purposes</li>
-<li><b>data_out</b> : For testing purposes</li>
+<li><b>p</b> : test code generation</li>
 <li><b>list_in</b> : For testing purposes</li>
+<li><b>link_in</b> : For testing purposes</li>
+<li><b>link_inout</b> : For testing purposes</li>
+<li><b>link_out</b> : For testing purposes</li>
+<li><b>data_out</b> : For testing purposes</li>
 <li><b>name</b> : Name of the component</li>
 <li><b>printLog</b> : Print the log of the component on terminal</li>
 </ul>
@@ -125,7 +124,7 @@
 <details open>
 <summary><strong><h3>Parameters & Links</h3></strong></summary>
 <div style='margin-left: 1em'>
-<h3>Parameters:</h3><ul><li><strong>name</strong> (<em>assist::core::BaseNode::NodeNameParam</em>): Name of the component</li><li><strong>printLog</strong> (<em>bool</em>): Print the log of the component on terminal</li></ul><h3>InOutput Links:</h3><ul><li><strong>inout</strong>: InOut boolean value</li></ul><h3>Output Signals:</h3><ul><li><strong>sig</strong>:  sig</li></ul></div>
+<h3>Parameters:</h3><ul><li><strong>name</strong> (<em>assist::core::BaseNode::NodeNameParam</em>): Name of the component</li><li><strong>printLog</strong> (<em>bool</em>): Print the log of the component on terminal</li></ul><h3>Input Links:</h3><ul></ul><h3>Output Links:</h3><ul></ul><h3>InOutput Links:</h3><ul><li><strong>inout</strong>: InOut boolean value</li></ul><h2>Data List Input:</h2><ul></ul><h3>Output Signals:</h3><ul><li><strong>sig</strong>:  sig</li></ul></div>
 </details>
 <hr/>
 <details open>
@@ -172,8 +171,7 @@
 <details open>
 <summary><strong>Tasks</strong></summary>
 <div style='margin-left: 1em'>
-<ul><li> <strong>inputTask</strong>: Task which run the internal task<ul><li><strong>Input:</strong><ul><li><em>TaskInput_OnAnySignal</em>: {<strong>Input signal executing on OnAnySignal</strong>}</li></ul></li></ul></li><li> <strong>internalTask</strong>: Task running internaly<ul><li><strong>Input:</strong><ul><li><em>TaskInput_OnInternalSignal</em>: {<strong> 0x59301bee8f38 INPUT=1 REQUIREMENT=0
-</strong>}</li></ul></li></ul></li></ul></div>
+<ul><li> <strong>inputTask</strong>: Task which run the internal task<ul><li><strong>Input:</strong><ul><li><em>TaskInput_OnAnySignal</em>: {<strong>Input signal executing on OnAnySignal</strong>}</li></ul></li></ul></li><li> <strong>internalTask</strong>: Task running internaly<ul><li><strong>Input:</strong><ul><li><em>TaskInput_OnSignal</em>: {<strong>Input signal executing on bool</strong>}</li><li><em>TaskInput_OnSignal</em>: {<strong>Input signal executing on int</strong>}</li></ul></li></ul></li></ul></div>
 </details>
 <hr/>
 <details open>
@@ -207,13 +205,13 @@
 <details open>
 <summary><strong><h3>Parameters & Links</h3></strong></summary>
 <div style='margin-left: 1em'>
-<h3>Parameters:</h3><ul><li><strong>name</strong> (<em>assist::core::BaseNode::NodeNameParam</em>): Name of the component</li><li><strong>printLog</strong> (<em>bool</em>): Print the log of the component on terminal</li></ul><h3>Input Links:</h3><ul><li><strong>input</strong>: Boolean input value</li></ul><h3>Output Links:</h3><ul><li><strong>output</strong>: Inverted boolean output</li></ul></div>
+<h3>Parameters:</h3><ul><li><strong>name</strong> (<em>assist::core::BaseNode::NodeNameParam</em>): Name of the component</li><li><strong>printLog</strong> (<em>bool</em>): Print the log of the component on terminal</li></ul><h3>Input Links:</h3><ul><li><strong>input</strong>: Boolean input value</li></ul><h3>Output Links:</h3><ul><li><strong>output</strong>: Inverted boolean output</li></ul><h3>InOutput Links:</h3><ul></ul><h2>Data List Input:</h2><ul></ul></div>
 </details>
 <hr/>
 <details open>
 <summary><strong>Tasks</strong></summary>
 <div style='margin-left: 1em'>
-<ul><li> <strong></strong>: NotEngine: Inverts a boolean input and outputs the result.<ul><li><strong>Requirements:</strong><ul><li><em>TaskRequirement_Connected</em>: {<strong>[input output ]</strong>}</li></ul></li></ul><ul><li><strong>Input:</strong><ul><li><em>TaskInput_OnModification</em>: {<strong>[]</strong>}</li><li><em>TaskInput_OnTaskValidation</em>: {<strong>TaskInput_OnTaskValidation</strong>}</li></ul></li></ul></li><li> <strong>storeLambda</strong>: Stores lambda<ul><li><strong>Requirements:</strong><ul><li><em>TaskRequirement_Connected</em>: {<strong>[input ]</strong>}</li></ul></li></ul><ul><li><strong>Input:</strong><ul><li><em>TaskInput_OnModification</em>: {<strong>[]</strong>}</li></ul></li></ul></li></ul></div>
+<ul><li> <strong></strong>: NotEngine: Inverts a boolean input and outputs the result.<ul><li><strong>Requirements:</strong><ul><li><em>TaskRequirement_Connected</em>: {<strong>[input output ]</strong>}</li></ul></li></ul><ul><li><strong>Input:</strong><ul><li><em>TaskInput_OnModification</em>: {<strong>[]</strong>}</li><li><em>TaskInput_OnTaskValidation</em>: {<strong>TaskInput_OnTaskValidation</strong>}</li></ul></li></ul></li></ul></div>
 </details>
 <hr/>
 <details open>
@@ -222,7 +220,6 @@
 <ul>
 <li><b>input</b> : Boolean input value</li>
 <li><b>output</b> : Inverted boolean output</li>
-<li><b>test</b> : test bool</li>
 <li><b>name</b> : Name of the component</li>
 <li><b>printLog</b> : Print the log of the component on terminal</li>
 </ul>
@@ -250,7 +247,7 @@
 <details open>
 <summary><strong><h3>Parameters & Links</h3></strong></summary>
 <div style='margin-left: 1em'>
-<h3>Parameters:</h3><ul><li><strong>name</strong> (<em>assist::core::BaseNode::NodeNameParam</em>): Name of the component</li><li><strong>printLog</strong> (<em>bool</em>): Print the log of the component on terminal</li></ul><h3>Input Links:</h3><ul><li><strong>rigid</strong>: Input rigid body to extract position and orientation</li></ul><h3>Output Links:</h3><ul><li><strong>position</strong>: Output position extracted from rigid body</li><li><strong>quat</strong>: Output orientation as quaternion from rigid body</li></ul></div>
+<h3>Parameters:</h3><ul><li><strong>name</strong> (<em>assist::core::BaseNode::NodeNameParam</em>): Name of the component</li><li><strong>printLog</strong> (<em>bool</em>): Print the log of the component on terminal</li></ul><h3>Input Links:</h3><ul><li><strong>rigid</strong>: Input rigid body to extract position and orientation</li></ul><h3>Output Links:</h3><ul><li><strong>position</strong>: Output position extracted from rigid body</li><li><strong>quat</strong>: Output orientation as quaternion from rigid body</li></ul><h3>InOutput Links:</h3><ul></ul><h2>Data List Input:</h2><ul></ul></div>
 </details>
 <hr/>
 <details open>
@@ -263,9 +260,9 @@
 <summary><strong>Python Binding</strong></summary>
 <p><strong>Attributes</strong></p>
 <ul>
-<li><b>rigid</b> : Input rigid body to extract position and orientation</li>
 <li><b>position</b> : Output position extracted from rigid body</li>
 <li><b>quat</b> : Output orientation as quaternion from rigid body</li>
+<li><b>rigid</b> : Input rigid body to extract position and orientation</li>
 <li><b>name</b> : Name of the component</li>
 <li><b>printLog</b> : Print the log of the component on terminal</li>
 </ul>
@@ -333,7 +330,7 @@
 <details open>
 <summary><strong><h3>Parameters & Links</h3></strong></summary>
 <div style='margin-left: 1em'>
-<h3>Parameters:</h3><ul><li><strong>name</strong> (<em>assist::core::BaseNode::NodeNameParam</em>): Name of the component</li><li><strong>printLog</strong> (<em>bool</em>): Print the log of the component on terminal</li></ul><h3>Input Links:</h3><ul><li><strong>euler</strong>: Input Euler angles in degrees</li></ul><h3>Output Links:</h3><ul><li><strong>quat</strong>: Output quaternion converted from Euler angles</li></ul></div>
+<h3>Parameters:</h3><ul><li><strong>name</strong> (<em>assist::core::BaseNode::NodeNameParam</em>): Name of the component</li><li><strong>printLog</strong> (<em>bool</em>): Print the log of the component on terminal</li></ul><h3>Input Links:</h3><ul><li><strong>euler</strong>: Input Euler angles in degrees</li></ul><h3>Output Links:</h3><ul><li><strong>quat</strong>: Output quaternion converted from Euler angles</li></ul><h3>InOutput Links:</h3><ul></ul><h2>Data List Input:</h2><ul></ul></div>
 </details>
 <hr/>
 <details open>
@@ -375,7 +372,7 @@
 <details open>
 <summary><strong><h3>Parameters & Links</h3></strong></summary>
 <div style='margin-left: 1em'>
-<h3>Parameters:</h3><ul><li><strong>name</strong> (<em>assist::core::BaseNode::NodeNameParam</em>): Name of the component</li><li><strong>printLog</strong> (<em>bool</em>): Print the log of the component on terminal</li></ul><h3>Input Links:</h3><ul><li><strong>in_A</strong>: First input quaternion</li><li><strong>in_B</strong>: Second input quaternion</li></ul><h3>Output Links:</h3><ul><li><strong>quat_out</strong>: Output quaternion product</li></ul></div>
+<h3>Parameters:</h3><ul><li><strong>name</strong> (<em>assist::core::BaseNode::NodeNameParam</em>): Name of the component</li><li><strong>printLog</strong> (<em>bool</em>): Print the log of the component on terminal</li></ul><h3>Input Links:</h3><ul><li><strong>in_A</strong>: First input quaternion</li><li><strong>in_B</strong>: Second input quaternion</li></ul><h3>Output Links:</h3><ul><li><strong>quat_out</strong>: Output quaternion product</li></ul><h3>InOutput Links:</h3><ul></ul><h2>Data List Input:</h2><ul></ul></div>
 </details>
 <hr/>
 <details open>
@@ -427,7 +424,7 @@ Computes the positional and angular difference between two rigid body transforma
 <details open>
 <summary><strong><h3>Parameters & Links</h3></strong></summary>
 <div style='margin-left: 1em'>
-<h3>Parameters:</h3><ul><li><strong>name</strong> (<em>assist::core::BaseNode::NodeNameParam</em>): Name of the component</li><li><strong>printLog</strong> (<em>bool</em>): Print the log of the component on terminal</li></ul><h3>Input Links:</h3><ul><li><strong>in_A</strong>: Input rigid transform A</li><li><strong>in_B</strong>: Input rigid transform B</li></ul><h3>Output Links:</h3><ul><li><strong>pos_diff</strong>: Position difference magnitude</li><li><strong>angle_diff</strong>: Angular difference in radians</li></ul></div>
+<h3>Parameters:</h3><ul><li><strong>name</strong> (<em>assist::core::BaseNode::NodeNameParam</em>): Name of the component</li><li><strong>printLog</strong> (<em>bool</em>): Print the log of the component on terminal</li></ul><h3>Input Links:</h3><ul><li><strong>in_A</strong>: Input rigid transform A</li><li><strong>in_B</strong>: Input rigid transform B</li></ul><h3>Output Links:</h3><ul><li><strong>pos_diff</strong>: Position difference magnitude</li><li><strong>angle_diff</strong>: Angular difference in radians</li></ul><h3>InOutput Links:</h3><ul></ul><h2>Data List Input:</h2><ul></ul></div>
 </details>
 <hr/>
 <details open>
@@ -480,7 +477,7 @@ Computes the positional and angular difference between two rigid body transforma
 <details open>
 <summary><strong><h3>Parameters & Links</h3></strong></summary>
 <div style='margin-left: 1em'>
-<h3>Parameters:</h3><ul><li><strong>name</strong> (<em>assist::core::BaseNode::NodeNameParam</em>): Name of the component</li><li><strong>printLog</strong> (<em>bool</em>): Print the log of the component on terminal</li><li><strong>inverseA</strong> (<em>bool</em>): Invert the first rigid body before multiplication</li><li><strong>inverseB</strong> (<em>bool</em>): Invert the second rigid body before multiplication</li></ul><h3>Input Links:</h3><ul><li><strong>in_A</strong>: First input rigid body</li><li><strong>in_B</strong>: Second input rigid body</li></ul><h3>Output Links:</h3><ul><li><strong>rigid_out</strong>: Output rigid body after multiplication</li></ul></div>
+<h3>Parameters:</h3><ul><li><strong>name</strong> (<em>assist::core::BaseNode::NodeNameParam</em>): Name of the component</li><li><strong>printLog</strong> (<em>bool</em>): Print the log of the component on terminal</li><li><strong>inverseA</strong> (<em>bool</em>): Invert the first rigid body before multiplication</li><li><strong>inverseB</strong> (<em>bool</em>): Invert the second rigid body before multiplication</li></ul><h3>Input Links:</h3><ul><li><strong>in_A</strong>: First input rigid body</li><li><strong>in_B</strong>: Second input rigid body</li></ul><h3>Output Links:</h3><ul><li><strong>rigid_out</strong>: Output rigid body after multiplication</li></ul><h3>InOutput Links:</h3><ul></ul><h2>Data List Input:</h2><ul></ul></div>
 </details>
 <hr/>
 <details open>
@@ -525,7 +522,7 @@ Computes the positional and angular difference between two rigid body transforma
 <details open>
 <summary><strong><h3>Parameters & Links</h3></strong></summary>
 <div style='margin-left: 1em'>
-<h3>Parameters:</h3><ul><li><strong>name</strong> (<em>assist::core::BaseNode::NodeNameParam</em>): Name of the component</li><li><strong>printLog</strong> (<em>bool</em>): Print the log of the component on terminal</li></ul><h3>Input Links:</h3><ul><li><strong>rigid1</strong>: First input rigid body</li><li><strong>rigid2</strong>: Second input rigid body</li></ul><h3>Output Links:</h3><ul><li><strong>rigidOut</strong>: Output rigid body representing the transform from rigid1 to rigid2</li></ul></div>
+<h3>Parameters:</h3><ul><li><strong>name</strong> (<em>assist::core::BaseNode::NodeNameParam</em>): Name of the component</li><li><strong>printLog</strong> (<em>bool</em>): Print the log of the component on terminal</li></ul><h3>Input Links:</h3><ul><li><strong>rigid1</strong>: First input rigid body</li><li><strong>rigid2</strong>: Second input rigid body</li></ul><h3>Output Links:</h3><ul><li><strong>rigidOut</strong>: Output rigid body representing the transform from rigid1 to rigid2</li></ul><h3>InOutput Links:</h3><ul></ul><h2>Data List Input:</h2><ul></ul></div>
 </details>
 <hr/>
 <details open>
@@ -568,7 +565,7 @@ Computes the positional and angular difference between two rigid body transforma
 <details open>
 <summary><strong><h3>Parameters & Links</h3></strong></summary>
 <div style='margin-left: 1em'>
-<h3>Parameters:</h3><ul><li><strong>name</strong> (<em>assist::core::BaseNode::NodeNameParam</em>): Name of the component</li><li><strong>printLog</strong> (<em>bool</em>): Print the log of the component on terminal</li></ul><h3>Input Links:</h3><ul><li><strong>texfile</strong>: Input text file to convert to string</li></ul></div>
+<h3>Parameters:</h3><ul><li><strong>name</strong> (<em>assist::core::BaseNode::NodeNameParam</em>): Name of the component</li><li><strong>printLog</strong> (<em>bool</em>): Print the log of the component on terminal</li></ul><h3>Input Links:</h3><ul><li><strong>texfile</strong>: Input text file to convert to string</li></ul><h3>Output Links:</h3><ul></ul><h3>InOutput Links:</h3><ul></ul><h2>Data List Input:</h2><ul></ul></div>
 </details>
 <hr/>
 <details open>
@@ -610,7 +607,7 @@ Computes the positional and angular difference between two rigid body transforma
 <details open>
 <summary><strong><h3>Parameters & Links</h3></strong></summary>
 <div style='margin-left: 1em'>
-<h3>Parameters:</h3><ul><li><strong>name</strong> (<em>assist::core::BaseNode::NodeNameParam</em>): Name of the component</li><li><strong>printLog</strong> (<em>bool</em>): Print the log of the component on terminal</li></ul><h3>Input Links:</h3><ul><li><strong>script</strong>: Input numeric value to convert to text</li></ul><h3>Output Links:</h3><ul><li><strong>textfile</strong>: Output TextFile to store string data</li></ul></div>
+<h3>Parameters:</h3><ul><li><strong>name</strong> (<em>assist::core::BaseNode::NodeNameParam</em>): Name of the component</li><li><strong>printLog</strong> (<em>bool</em>): Print the log of the component on terminal</li></ul><h3>Input Links:</h3><ul><li><strong>script</strong>: Input numeric value to convert to text</li></ul><h3>Output Links:</h3><ul><li><strong>textfile</strong>: Output TextFile to store string data</li></ul><h3>InOutput Links:</h3><ul></ul><h2>Data List Input:</h2><ul></ul></div>
 </details>
 <hr/>
 <details open>
@@ -623,51 +620,8 @@ Computes the positional and angular difference between two rigid body transforma
 <summary><strong>Python Binding</strong></summary>
 <p><strong>Attributes</strong></p>
 <ul>
-<li><b>script</b> : Input numeric value to convert to text</li>
 <li><b>textfile</b> : Output TextFile to store string data</li>
-<li><b>name</b> : Name of the component</li>
-<li><b>printLog</b> : Print the log of the component on terminal</li>
-</ul>
-<p><strong>Methods</strong></p>
-<ul>
-<li><b>get_inoutput(ARGS...) </b> : from <i>assist_pylib_core</i><br>
- Get a pointer to an inoutput link</li>
-<li><b>get_input(ARGS...) </b> : from <i>assist_pylib_core</i><br>
- Get a pointer to an input link</li>
-<li><b>get_output(ARGS...) </b> : from <i>assist_pylib_core</i><br>
- Get a pointer to an output link</li>
-<li><b>get_param(ARGS...) </b> : from <i>assist_pylib_core</i><br>
- Get  a pointer to a parameter of the task</li>
-<li><b>print_tasks(ARGS...) </b> : from <i>assist_pylib_core</i><br>
- Get a pointer to an output link</li>
-</ul>
-</details>
-
-
-\defgroup ComponentassistutilsTransformationMatrixMultiplication TransformationMatrixMultiplication
-\ingroup Componentassistutils
-<h2>Description:</h2>
-<p>TransformationMatrixMultiplication: multiplies two 4x4 matrices and outputs the resulting matrix.</p>
-<hr/>
-<details open>
-<summary><strong><h3>Parameters & Links</h3></strong></summary>
-<div style='margin-left: 1em'>
-<h3>Parameters:</h3><ul><li><strong>name</strong> (<em>assist::core::BaseNode::NodeNameParam</em>): Name of the component</li><li><strong>printLog</strong> (<em>bool</em>): Print the log of the component on terminal</li></ul><h3>Input Links:</h3><ul><li><strong>transformationMatrix1</strong>: First input transformation matrix</li><li><strong>transformationMatrix2</strong>: Second input transformation matrix</li></ul><h3>Output Links:</h3><ul><li><strong>transformationMatrixOut</strong>: Resulting transformation matrix after multiplication</li></ul></div>
-</details>
-<hr/>
-<details open>
-<summary><strong>Tasks</strong></summary>
-<div style='margin-left: 1em'>
-<ul><li> <strong></strong>: TransformationMatrixMultiplication: multiplies two 4x4 matrices and outputs the resulting matrix.<ul><li><strong>Requirements:</strong><ul><li><em>TaskRequirement_Connected</em>: {<strong>[transformationMatrix1 transformationMatrix2 transformationMatrixOut ]</strong>}</li></ul></li></ul><ul><li><strong>Input:</strong><ul><li><em>TaskInput_OnModification</em>: {<strong>[]</strong>}</li><li><em>TaskInput_OnTaskValidation</em>: {<strong>TaskInput_OnTaskValidation</strong>}</li></ul></li></ul></li></ul></div>
-</details>
-<hr/>
-<details open>
-<summary><strong>Python Binding</strong></summary>
-<p><strong>Attributes</strong></p>
-<ul>
-<li><b>transformationMatrix1</b> : First input transformation matrix</li>
-<li><b>transformationMatrix2</b> : Second input transformation matrix</li>
-<li><b>transformationMatrixOut</b> : Resulting transformation matrix after multiplication</li>
+<li><b>script</b> : Input numeric value to convert to text</li>
 <li><b>name</b> : Name of the component</li>
 <li><b>printLog</b> : Print the log of the component on terminal</li>
 </ul>
@@ -699,7 +653,7 @@ Computes the positional and angular difference between two rigid body transforma
 <details open>
 <summary><strong><h3>Parameters & Links</h3></strong></summary>
 <div style='margin-left: 1em'>
-<h3>Parameters:</h3><ul><li><strong>name</strong> (<em>assist::core::BaseNode::NodeNameParam</em>): Name of the component</li><li><strong>printLog</strong> (<em>bool</em>): Print the log of the component on terminal</li><li><strong>elemId</strong> (<em>unsigned int</em>): Index of element to select</li></ul><h3>Input Links:</h3><ul><li><strong>inVec</strong>: Input vector of elements</li></ul><h3>Output Links:</h3><ul><li><strong>outElem</strong>: Selected element from vector</li><li><strong>outElemVec</strong>: Vector containing selected element</li></ul></div>
+<h3>Parameters:</h3><ul><li><strong>name</strong> (<em>assist::core::BaseNode::NodeNameParam</em>): Name of the component</li><li><strong>printLog</strong> (<em>bool</em>): Print the log of the component on terminal</li><li><strong>elemId</strong> (<em>unsigned int</em>): Index of element to select</li></ul><h3>Input Links:</h3><ul><li><strong>inVec</strong>: Input vector of elements</li></ul><h3>Output Links:</h3><ul><li><strong>outElem</strong>: Selected element from vector</li><li><strong>outElemVec</strong>: Vector containing selected element</li></ul><h3>InOutput Links:</h3><ul></ul><h2>Data List Input:</h2><ul></ul></div>
 </details>
 <hr/>
 <details open>
@@ -743,7 +697,7 @@ Computes the positional and angular difference between two rigid body transforma
 <details open>
 <summary><strong><h3>Parameters & Links</h3></strong></summary>
 <div style='margin-left: 1em'>
-<h3>Parameters:</h3><ul><li><strong>name</strong> (<em>assist::core::BaseNode::NodeNameParam</em>): Name of the component</li><li><strong>printLog</strong> (<em>bool</em>): Print the log of the component on terminal</li><li><strong>elemId</strong> (<em>unsigned int</em>): Index of element to select</li></ul><h3>Input Links:</h3><ul><li><strong>inVec</strong>: Input vector of elements</li></ul><h3>Output Links:</h3><ul><li><strong>outElem</strong>: Selected element from vector</li><li><strong>outElemVec</strong>: Vector containing selected element</li></ul></div>
+<h3>Parameters:</h3><ul><li><strong>name</strong> (<em>assist::core::BaseNode::NodeNameParam</em>): Name of the component</li><li><strong>printLog</strong> (<em>bool</em>): Print the log of the component on terminal</li><li><strong>elemId</strong> (<em>unsigned int</em>): Index of element to select</li></ul><h3>Input Links:</h3><ul><li><strong>inVec</strong>: Input vector of elements</li></ul><h3>Output Links:</h3><ul><li><strong>outElem</strong>: Selected element from vector</li><li><strong>outElemVec</strong>: Vector containing selected element</li></ul><h3>InOutput Links:</h3><ul></ul><h2>Data List Input:</h2><ul></ul></div>
 </details>
 <hr/>
 <details open>
@@ -787,7 +741,7 @@ Computes the positional and angular difference between two rigid body transforma
 <details open>
 <summary><strong><h3>Parameters & Links</h3></strong></summary>
 <div style='margin-left: 1em'>
-<h3>Parameters:</h3><ul><li><strong>name</strong> (<em>assist::core::BaseNode::NodeNameParam</em>): Name of the component</li><li><strong>printLog</strong> (<em>bool</em>): Print the log of the component on terminal</li><li><strong>elemId</strong> (<em>unsigned int</em>): Index of element to select</li></ul><h3>Input Links:</h3><ul><li><strong>inVec</strong>: Input vector of elements</li></ul><h3>Output Links:</h3><ul><li><strong>outElem</strong>: Selected element from vector</li><li><strong>outElemVec</strong>: Vector containing selected element</li></ul></div>
+<h3>Parameters:</h3><ul><li><strong>name</strong> (<em>assist::core::BaseNode::NodeNameParam</em>): Name of the component</li><li><strong>printLog</strong> (<em>bool</em>): Print the log of the component on terminal</li><li><strong>elemId</strong> (<em>unsigned int</em>): Index of element to select</li></ul><h3>Input Links:</h3><ul><li><strong>inVec</strong>: Input vector of elements</li></ul><h3>Output Links:</h3><ul><li><strong>outElem</strong>: Selected element from vector</li><li><strong>outElemVec</strong>: Vector containing selected element</li></ul><h3>InOutput Links:</h3><ul></ul><h2>Data List Input:</h2><ul></ul></div>
 </details>
 <hr/>
 <details open>

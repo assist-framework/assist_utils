@@ -1,0 +1,12 @@
+{
+    "/home/hadrien/travail/Assist-dev/assist/lib/assist_utils/assist_utils_gl/src/assist/utils/PointCloudDebug.cpp": {
+        "file_timestamp": 1765265908,
+        "include_path": "assist/utils/PointCloudDebug.cpp",
+        "module": "assist_utils_gl"
+    },
+    "/home/hadrien/travail/Assist-dev/assist/lib/assist_utils/assist_utils_gl/src/assist/utils/PointCloudDebug.h": {
+        "file_timestamp": 1769693588,
+        "include_path": "assist/utils/PointCloudDebug.h",
+        "module": "assist_utils_gl"
+    }
+}
