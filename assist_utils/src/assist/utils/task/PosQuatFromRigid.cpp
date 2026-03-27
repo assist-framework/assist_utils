@@ -3,8 +3,8 @@
 
 namespace assist::utils {
 
-int PosQuatFromRigidClass = core::RegisterObject()
-.add_task<PosQuatFromRigid>("PosQuatFromRigid task node: extracts the position and quaternion from a Rigid3d input.");
+int PosQuatFromRigidClass = core::ObjectFactory::RegisterObject()
+.add<PosQuatFromRigid>("PosQuatFromRigid task node: extracts the position and quaternion from a Rigid3d input.");
 
 }
 

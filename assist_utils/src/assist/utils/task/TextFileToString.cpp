@@ -3,7 +3,7 @@
 
 namespace assist::utils {
 
-int TextFileToStringClass = assist::core::RegisterObject()
-.add_task<TextFileToString>("TextFileToString task node: converts a TextFile input into a std::string output.");
+int TextFileToStringClass = assist::core::ObjectFactory::RegisterObject()
+.add<TextFileToString>("TextFileToString task node: converts a TextFile input into a std::string output.");
 
 }

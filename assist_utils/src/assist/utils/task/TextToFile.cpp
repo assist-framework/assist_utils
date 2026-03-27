@@ -3,7 +3,7 @@
 
 namespace assist::utils {
 
-int TextToFileClass = assist::core::RegisterObject()
-.add_task<TextToFile>("TextToFile task node: converts a double input into a TextFile output when triggered by any signal.");
+int TextToFileClass = assist::core::ObjectFactory::RegisterObject()
+.add<TextToFile>("TextToFile task node: converts a double input into a TextFile output when triggered by any signal.");
 
 }

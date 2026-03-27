@@ -3,12 +3,12 @@
 
 namespace assist::utils {
 
-int NotEngineClass = core::RegisterObject()
-.add_task<NotEngine>("NotEngine: Inverts a boolean input and outputs the result.")
-.add_task<PrintSignal>("PrintSignal: prints a message when any signal is received.")
-.add_task<InOutEngine>("InOutEngine: Propagates a boolean InOut value.")
-.add_task<BlockEngine>("BlockEngine: Block example (containing several nodes")
-.add_task<InternalTester>("InternalTester : Tests that internal signal works")
-.add_task<ConnectionTester>("ConnectionTester: Meant to test all connections");
+int NotEngineClass = core::ObjectFactory::RegisterObject()
+.add<NotEngine>("NotEngine: Inverts a boolean input and outputs the result.")
+.add<PrintSignal>("PrintSignal: prints a message when any signal is received.")
+.add<InOutEngine>("InOutEngine: Propagates a boolean InOut value.")
+.add<BlockEngine>("BlockEngine: Block example (containing several nodes")
+.add<InternalTester>("InternalTester : Tests that internal signal works")
+.add<ConnectionTester>("ConnectionTester: Meant to test all connections");
 
 }

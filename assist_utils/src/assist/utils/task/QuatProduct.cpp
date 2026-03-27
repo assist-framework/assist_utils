@@ -3,8 +3,8 @@
 
 namespace assist::utils {
 
-int QuatProductClass = core::RegisterObject()
-.add_task<QuatProduct>("QuatProduct task node: multiplies two quaternions to produce an output quaternion.");
+int QuatProductClass = core::ObjectFactory::RegisterObject()
+.add<QuatProduct>("QuatProduct task node: multiplies two quaternions to produce an output quaternion.");
 
 }
 

@@ -12,6 +12,9 @@ class VectorItemSelection
     : public core::SimpleTaskNode
     , public core::TaskRequirement_Connected,public core::TaskInput_OnModification,public core::TaskInput_OnTaskValidation {
 public:
+    static const char* getDescription() {
+        return "VectorItemSelection: selects a single element or a single-element vector from an input vector based on the specified index.";
+    }
 
     Params<unsigned> p_id;
     core::DataLinkIn<std::vector<T>> d_inVec;

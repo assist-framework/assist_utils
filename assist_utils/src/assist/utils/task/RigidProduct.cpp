@@ -3,8 +3,8 @@
 
 namespace assist::utils {
 
-int RigidProductClass = core::RegisterObject()
-.add_task<RigidProduct>("RigidProduct task node: multiplies two Rigid3d inputs to produce an output, with optional inversion of each input.");
+int RigidProductClass = core::ObjectFactory::RegisterObject()
+.add<RigidProduct>("RigidProduct task node: multiplies two Rigid3d inputs to produce an output, with optional inversion of each input.");
 
 }
 

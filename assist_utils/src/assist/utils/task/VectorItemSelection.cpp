@@ -5,10 +5,10 @@
 
 namespace assist::utils {
 
-int VectorItemSelectionClass = core::RegisterTemplateObject("VectorItemSelection: selects a single element or a single-element vector from an input vector based on the specified index.")
-.add_task<VectorItemSelection<Vec3d>>()
-.add_task<VectorItemSelection<std::vector<Vec3d>>>()
-.add_task<VectorItemSelection<Rigid3d>>()
+int VectorItemSelectionClass = core::ObjectFactory::RegisterObject()
+.add<VectorItemSelection<Vec3d>>()
+.add<VectorItemSelection<std::vector<Vec3d>>>()
+.add<VectorItemSelection<Rigid3d>>()
 ;
 
 }

@@ -3,8 +3,8 @@
 
 namespace assist::utils {
 
-int RigidDiffClass = core::RegisterObject()
-.add_task<RigidDiff>(R"md(
+int RigidDiffClass = core::ObjectFactory::RegisterObject()
+.add<RigidDiff>(R"md(
 Computes the positional and angular difference between two rigid body transformations.
 
 **Inputs**
