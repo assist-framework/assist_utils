@@ -2,11 +2,11 @@
     "dependencies": "assist_core;implot;assist_gl;assist_utils",
     "module": "assist_utils_gl",
     "sources": {
-        "/home/hadrien/travail/Assist-dev/assist/lib/assist_utils/assist_utils_gl/src/assist/utils/PointCloudDebug.cpp": {
+        "src/assist/utils/PointCloudDebug.cpp": {
             "file_timestamp": 1765265908,
             "include_path": "assist/utils/PointCloudDebug.cpp"
         },
-        "/home/hadrien/travail/Assist-dev/assist/lib/assist_utils/assist_utils_gl/src/assist/utils/PointCloudDebug.h": {
+        "src/assist/utils/PointCloudDebug.h": {
             "file_timestamp": 1769693588,
             "include_path": "assist/utils/PointCloudDebug.h"
         }

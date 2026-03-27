@@ -2,7 +2,7 @@
     "dependencies": "assist_core;implot;assist_imgui;assist_utils",
     "module": "assist_utils_widget",
     "sources": {
-        "/home/hadrien/travail/Assist-dev/assist/lib/assist_utils/assist_utils_widget/src/assist/utils/UtilsWidget.cpp": {
+        "src/assist/utils/UtilsWidget.cpp": {
             "factory": {
                 "add_widget": {
                     "ButtonWidget": {
@@ -13,7 +13,7 @@
             "file_timestamp": 1765265908,
             "include_path": "assist/utils/UtilsWidget.cpp"
         },
-        "/home/hadrien/travail/Assist-dev/assist/lib/assist_utils/assist_utils_widget/src/assist/utils/UtilsWidget.h": {
+        "src/assist/utils/UtilsWidget.h": {
             "classes": {
                 "ButtonWidget": {
                     "bases": [

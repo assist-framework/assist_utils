@@ -2,7 +2,7 @@
     "dependencies": "assist_core;assist_utils;assist_node-editor",
     "module": "assist_utils_node-editor",
     "sources": {
-        "/home/hadrien/travail/Assist-dev/assist/lib/assist_utils/assist_utils_node-editor/src/assist/utils/NotEngine.cpp": {
+        "src/assist/utils/NotEngine.cpp": {
             "file_timestamp": 1770104855,
             "include_path": "assist/utils/NotEngine.cpp"
         }

@@ -2,7 +2,7 @@
     "dependencies": "assist_core",
     "module": "assist_utils",
     "sources": {
-        "/home/hadrien/travail/Assist-dev/assist/lib/assist_utils/assist_utils/src/assist/utils/data/Button.cpp": {
+        "src/assist/utils/data/Button.cpp": {
             "factory": {
                 "add_data": {
                     "Button": {
@@ -15,7 +15,7 @@
             "file_timestamp": 1765265908,
             "include_path": "assist/utils/data/Button.cpp"
         },
-        "/home/hadrien/travail/Assist-dev/assist/lib/assist_utils/assist_utils/src/assist/utils/data/Button.h": {
+        "src/assist/utils/data/Button.h": {
             "classes": {
                 "Button": {
                     "members": {
@@ -35,7 +35,7 @@
             "file_timestamp": 1750403873,
             "include_path": "assist/utils/data/Button.h"
         },
-        "/home/hadrien/travail/Assist-dev/assist/lib/assist_utils/assist_utils/src/assist/utils/task/NotEngine.cpp": {
+        "src/assist/utils/task/NotEngine.cpp": {
             "factory": {
                 "add_task": {
                     "BlockEngine": {
@@ -73,7 +73,7 @@
             "file_timestamp": 1770883211,
             "include_path": "assist/utils/task/NotEngine.cpp"
         },
-        "/home/hadrien/travail/Assist-dev/assist/lib/assist_utils/assist_utils/src/assist/utils/task/NotEngine.h": {
+        "src/assist/utils/task/NotEngine.h": {
             "classes": {
                 "BlockEngine": {
                     "bases": [
@@ -346,7 +346,7 @@
             "file_timestamp": 1773908409,
             "include_path": "assist/utils/task/NotEngine.h"
         },
-        "/home/hadrien/travail/Assist-dev/assist/lib/assist_utils/assist_utils/src/assist/utils/task/PosQuatFromRigid.cpp": {
+        "src/assist/utils/task/PosQuatFromRigid.cpp": {
             "factory": {
                 "add_task": {
                     "PosQuatFromRigid": {
@@ -359,7 +359,7 @@
             "file_timestamp": 1765265908,
             "include_path": "assist/utils/task/PosQuatFromRigid.cpp"
         },
-        "/home/hadrien/travail/Assist-dev/assist/lib/assist_utils/assist_utils/src/assist/utils/task/PosQuatFromRigid.h": {
+        "src/assist/utils/task/PosQuatFromRigid.h": {
             "classes": {
                 "PosQuatFromRigid": {
                     "bases": [
@@ -394,7 +394,7 @@
             "file_timestamp": 1769415241,
             "include_path": "assist/utils/task/PosQuatFromRigid.h"
         },
-        "/home/hadrien/travail/Assist-dev/assist/lib/assist_utils/assist_utils/src/assist/utils/task/QuatFromEuler.cpp": {
+        "src/assist/utils/task/QuatFromEuler.cpp": {
             "factory": {
                 "add_task": {
                     "QuatFromEuler": {
@@ -407,7 +407,7 @@
             "file_timestamp": 1765265908,
             "include_path": "assist/utils/task/QuatFromEuler.cpp"
         },
-        "/home/hadrien/travail/Assist-dev/assist/lib/assist_utils/assist_utils/src/assist/utils/task/QuatFromEuler.h": {
+        "src/assist/utils/task/QuatFromEuler.h": {
             "classes": {
                 "QuatFromEuler": {
                     "bases": [
@@ -440,7 +440,7 @@
             "file_timestamp": 1769415241,
             "include_path": "assist/utils/task/QuatFromEuler.h"
         },
-        "/home/hadrien/travail/Assist-dev/assist/lib/assist_utils/assist_utils/src/assist/utils/task/QuatProduct.cpp": {
+        "src/assist/utils/task/QuatProduct.cpp": {
             "factory": {
                 "add_task": {
                     "QuatProduct": {
@@ -453,7 +453,7 @@
             "file_timestamp": 1765265908,
             "include_path": "assist/utils/task/QuatProduct.cpp"
         },
-        "/home/hadrien/travail/Assist-dev/assist/lib/assist_utils/assist_utils/src/assist/utils/task/QuatProduct.h": {
+        "src/assist/utils/task/QuatProduct.h": {
             "classes": {
                 "QuatProduct": {
                     "bases": [
@@ -488,7 +488,7 @@
             "file_timestamp": 1769415241,
             "include_path": "assist/utils/task/QuatProduct.h"
         },
-        "/home/hadrien/travail/Assist-dev/assist/lib/assist_utils/assist_utils/src/assist/utils/task/RigidDiff.cpp": {
+        "src/assist/utils/task/RigidDiff.cpp": {
             "factory": {
                 "add_task": {
                     "RigidDiff": {
@@ -501,7 +501,7 @@
             "file_timestamp": 1765265908,
             "include_path": "assist/utils/task/RigidDiff.cpp"
         },
-        "/home/hadrien/travail/Assist-dev/assist/lib/assist_utils/assist_utils/src/assist/utils/task/RigidDiff.h": {
+        "src/assist/utils/task/RigidDiff.h": {
             "classes": {
                 "RigidDiff": {
                     "bases": [
@@ -538,7 +538,7 @@
             "file_timestamp": 1769415241,
             "include_path": "assist/utils/task/RigidDiff.h"
         },
-        "/home/hadrien/travail/Assist-dev/assist/lib/assist_utils/assist_utils/src/assist/utils/task/RigidProduct.cpp": {
+        "src/assist/utils/task/RigidProduct.cpp": {
             "factory": {
                 "add_task": {
                     "RigidProduct": {
@@ -551,7 +551,7 @@
             "file_timestamp": 1765265908,
             "include_path": "assist/utils/task/RigidProduct.cpp"
         },
-        "/home/hadrien/travail/Assist-dev/assist/lib/assist_utils/assist_utils/src/assist/utils/task/RigidProduct.h": {
+        "src/assist/utils/task/RigidProduct.h": {
             "classes": {
                 "RigidProduct": {
                     "bases": [
@@ -590,7 +590,7 @@
             "file_timestamp": 1769693588,
             "include_path": "assist/utils/task/RigidProduct.h"
         },
-        "/home/hadrien/travail/Assist-dev/assist/lib/assist_utils/assist_utils/src/assist/utils/task/RigidTransformCalculate.cpp": {
+        "src/assist/utils/task/RigidTransformCalculate.cpp": {
             "factory": {
                 "add_task": {
                     "RigidTransformCalculate": {
@@ -603,7 +603,7 @@
             "file_timestamp": 1765265908,
             "include_path": "assist/utils/task/RigidTransformCalculate.cpp"
         },
-        "/home/hadrien/travail/Assist-dev/assist/lib/assist_utils/assist_utils/src/assist/utils/task/RigidTransformCalculate.h": {
+        "src/assist/utils/task/RigidTransformCalculate.h": {
             "classes": {
                 "RigidTransformCalculate": {
                     "bases": [
@@ -638,7 +638,7 @@
             "file_timestamp": 1769693588,
             "include_path": "assist/utils/task/RigidTransformCalculate.h"
         },
-        "/home/hadrien/travail/Assist-dev/assist/lib/assist_utils/assist_utils/src/assist/utils/task/TextFileToString.cpp": {
+        "src/assist/utils/task/TextFileToString.cpp": {
             "factory": {
                 "add_task": {
                     "TextFileToString": {
@@ -651,7 +651,7 @@
             "file_timestamp": 1765265908,
             "include_path": "assist/utils/task/TextFileToString.cpp"
         },
-        "/home/hadrien/travail/Assist-dev/assist/lib/assist_utils/assist_utils/src/assist/utils/task/TextFileToString.h": {
+        "src/assist/utils/task/TextFileToString.h": {
             "classes": {
                 "TextFileToString": {
                     "bases": [
@@ -684,7 +684,7 @@
             "file_timestamp": 1769415241,
             "include_path": "assist/utils/task/TextFileToString.h"
         },
-        "/home/hadrien/travail/Assist-dev/assist/lib/assist_utils/assist_utils/src/assist/utils/task/TextToFile.cpp": {
+        "src/assist/utils/task/TextToFile.cpp": {
             "factory": {
                 "add_task": {
                     "TextToFile": {
@@ -697,7 +697,7 @@
             "file_timestamp": 1765265908,
             "include_path": "assist/utils/task/TextToFile.cpp"
         },
-        "/home/hadrien/travail/Assist-dev/assist/lib/assist_utils/assist_utils/src/assist/utils/task/TextToFile.h": {
+        "src/assist/utils/task/TextToFile.h": {
             "classes": {
                 "TextToFile": {
                     "bases": [
@@ -731,7 +731,7 @@
             "file_timestamp": 1770309309,
             "include_path": "assist/utils/task/TextToFile.h"
         },
-        "/home/hadrien/travail/Assist-dev/assist/lib/assist_utils/assist_utils/src/assist/utils/task/TransformationMatrixMultiplication.cpp": {
+        "src/assist/utils/task/TransformationMatrixMultiplication.cpp": {
             "factory": {
                 "add_task": {
                     "TransformationMatrixMultiplication": {
@@ -744,7 +744,7 @@
             "file_timestamp": 1765265908,
             "include_path": "assist/utils/task/TransformationMatrixMultiplication.cpp"
         },
-        "/home/hadrien/travail/Assist-dev/assist/lib/assist_utils/assist_utils/src/assist/utils/task/TransformationMatrixMultiplication.h": {
+        "src/assist/utils/task/TransformationMatrixMultiplication.h": {
             "classes": {
                 "TransformationMatrixMultiplication": {
                     "bases": [
@@ -779,7 +779,7 @@
             "file_timestamp": 1769693588,
             "include_path": "assist/utils/task/TransformationMatrixMultiplication.h"
         },
-        "/home/hadrien/travail/Assist-dev/assist/lib/assist_utils/assist_utils/src/assist/utils/task/VectorItemSelection.cpp": {
+        "src/assist/utils/task/VectorItemSelection.cpp": {
             "factory": {
                 "add_task": {
                     "VectorItemSelection<Rigid3d>": {
@@ -793,10 +793,10 @@
                     }
                 }
             },
-            "file_timestamp": 1765265908,
+            "file_timestamp": 1774619642,
             "include_path": "assist/utils/task/VectorItemSelection.cpp"
         },
-        "/home/hadrien/travail/Assist-dev/assist/lib/assist_utils/assist_utils/src/assist/utils/task/VectorItemSelection.h": {
+        "src/assist/utils/task/VectorItemSelection.h": {
             "classes": {
                 "VectorItemSelection": {
                     "bases": [
