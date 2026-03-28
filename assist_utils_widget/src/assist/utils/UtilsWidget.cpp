@@ -4,7 +4,7 @@
 
 namespace assist::utils {
 
-int invsimyCLASS = assist::visual::WidgetFactory::RegisterObject()
+int invsimyCLASS = assist::visual::WidgetFactory::RegisterWidget()
 .add<ButtonWidget>()
 // .add<PointSelectorWidget>()
 // .add<AngleSelectorWidget>()

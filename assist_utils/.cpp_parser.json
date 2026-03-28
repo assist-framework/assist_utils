@@ -3,16 +3,19 @@
     "module": "assist_utils",
     "sources": {
         "src/assist/utils/data/Button.cpp": {
-            "factory": {
-                "add_data": {
-                    "Button": {
-                        "docs": [
-                            "(* The `Button` class provides a simple utility object identified by a\n                 * customizable name. It offers basic setters and getters for the button’s\n                 * label, and defines minimal stream operators for integration within the\n                 * framework’s data handling system."
-                        ]
-                    }
+            "factories": {
+                "core::ObjectFactory": {
+                    "RegisterData": [
+                        {
+                            "class": "Button",
+                            "params": [
+                                "R\"(* The `Button` class provides a simple utility object identified by a                * customizable name. It offers basic setters and getters for the button’s                * label, and defines minimal stream operators for integration within the                * framework’s data handling system.)\""
+                            ]
+                        }
+                    ]
                 }
             },
-            "file_timestamp": 1765265908,
+            "file_timestamp": 1774639438,
             "include_path": "assist/utils/data/Button.cpp"
         },
         "src/assist/utils/data/Button.h": {
@@ -32,45 +35,47 @@
                     "namespace": "assist::utils"
                 }
             },
-            "file_timestamp": 1750403873,
+            "file_timestamp": 1774364900,
             "include_path": "assist/utils/data/Button.h"
         },
         "src/assist/utils/task/NotEngine.cpp": {
-            "factory": {
-                "add_task": {
-                    "BlockEngine": {
-                        "docs": [
-                            "BlockEngine: Block example (containing several nodes"
-                        ]
-                    },
-                    "ConnectionTester": {
-                        "docs": [
-                            "ConnectionTester: Meant to test all connections"
-                        ]
-                    },
-                    "InOutEngine": {
-                        "docs": [
-                            "InOutEngine: Propagates a boolean InOut value."
-                        ]
-                    },
-                    "InternalTester": {
-                        "docs": [
-                            "InternalTester : Tests that internal signal works"
-                        ]
-                    },
-                    "NotEngine": {
-                        "docs": [
-                            "NotEngine: Inverts a boolean input and outputs the result."
-                        ]
-                    },
-                    "PrintSignal": {
-                        "docs": [
-                            "PrintSignal: prints a message when any signal is received."
-                        ]
-                    }
+            "factories": {
+                "core::ObjectFactory": {
+                    "RegisterObject": [
+                        {
+                            "class": "NotEngine",
+                            "params": [
+                                "\"NotEngine: Inverts a boolean input and outputs the result.\""
+                            ]
+                        },
+                        {
+                            "class": "PrintSignal",
+                            "params": [
+                                "\"PrintSignal: prints a message when any signal is received.\""
+                            ]
+                        },
+                        {
+                            "class": "InOutEngine",
+                            "params": [
+                                "\"InOutEngine: Propagates a boolean InOut value.\""
+                            ]
+                        },
+                        {
+                            "class": "InternalTester",
+                            "params": [
+                                "\"InternalTester : Tests that internal signal works\""
+                            ]
+                        },
+                        {
+                            "class": "ConnectionTester",
+                            "params": [
+                                "\"ConnectionTester: Meant to test all connections\""
+                            ]
+                        }
+                    ]
                 }
             },
-            "file_timestamp": 1770883211,
+            "file_timestamp": 1774639512,
             "include_path": "assist/utils/task/NotEngine.cpp"
         },
         "src/assist/utils/task/NotEngine.h": {
@@ -343,20 +348,23 @@
                     "namespace": "assist::utils"
                 }
             },
-            "file_timestamp": 1773908409,
+            "file_timestamp": 1774364900,
             "include_path": "assist/utils/task/NotEngine.h"
         },
         "src/assist/utils/task/PosQuatFromRigid.cpp": {
-            "factory": {
-                "add_task": {
-                    "PosQuatFromRigid": {
-                        "docs": [
-                            "PosQuatFromRigid task node: extracts the position and quaternion from a Rigid3d input."
-                        ]
-                    }
+            "factories": {
+                "core::ObjectFactory": {
+                    "RegisterObject": [
+                        {
+                            "class": "PosQuatFromRigid",
+                            "params": [
+                                "\"PosQuatFromRigid task node: extracts the position and quaternion from a Rigid3d input.\""
+                            ]
+                        }
+                    ]
                 }
             },
-            "file_timestamp": 1765265908,
+            "file_timestamp": 1774639498,
             "include_path": "assist/utils/task/PosQuatFromRigid.cpp"
         },
         "src/assist/utils/task/PosQuatFromRigid.h": {
@@ -391,20 +399,23 @@
                     "namespace": "assist::utils"
                 }
             },
-            "file_timestamp": 1769415241,
+            "file_timestamp": 1774364900,
             "include_path": "assist/utils/task/PosQuatFromRigid.h"
         },
         "src/assist/utils/task/QuatFromEuler.cpp": {
-            "factory": {
-                "add_task": {
-                    "QuatFromEuler": {
-                        "docs": [
-                            "QuatFromEuler task node: converts a Vec3d of Euler angles (degrees) into a quaternion output."
-                        ]
-                    }
+            "factories": {
+                "core::ObjectFactory": {
+                    "RegisterObject": [
+                        {
+                            "class": "QuatFromEuler",
+                            "params": [
+                                "\"QuatFromEuler task node: converts a Vec3d of Euler angles (degrees) into a quaternion output.\""
+                            ]
+                        }
+                    ]
                 }
             },
-            "file_timestamp": 1765265908,
+            "file_timestamp": 1774639534,
             "include_path": "assist/utils/task/QuatFromEuler.cpp"
         },
         "src/assist/utils/task/QuatFromEuler.h": {
@@ -437,20 +448,23 @@
                     "namespace": "assist::utils"
                 }
             },
-            "file_timestamp": 1769415241,
+            "file_timestamp": 1774364900,
             "include_path": "assist/utils/task/QuatFromEuler.h"
         },
         "src/assist/utils/task/QuatProduct.cpp": {
-            "factory": {
-                "add_task": {
-                    "QuatProduct": {
-                        "docs": [
-                            "QuatProduct task node: multiplies two quaternions to produce an output quaternion."
-                        ]
-                    }
+            "factories": {
+                "core::ObjectFactory": {
+                    "RegisterObject": [
+                        {
+                            "class": "QuatProduct",
+                            "params": [
+                                "\"QuatProduct task node: multiplies two quaternions to produce an output quaternion.\""
+                            ]
+                        }
+                    ]
                 }
             },
-            "file_timestamp": 1765265908,
+            "file_timestamp": 1774639631,
             "include_path": "assist/utils/task/QuatProduct.cpp"
         },
         "src/assist/utils/task/QuatProduct.h": {
@@ -485,20 +499,23 @@
                     "namespace": "assist::utils"
                 }
             },
-            "file_timestamp": 1769415241,
+            "file_timestamp": 1774364900,
             "include_path": "assist/utils/task/QuatProduct.h"
         },
         "src/assist/utils/task/RigidDiff.cpp": {
-            "factory": {
-                "add_task": {
-                    "RigidDiff": {
-                        "docs": [
-                            "md(\nComputes the positional and angular difference between two rigid body transformations.\n\n**Inputs**\n- `in_A`, `in_B`: The two rigid transformations to compare.\n\n**Outputs**\n- `pos_diff`: Euclidean distance between the centers.\n- `angle_diff`: Angular difference (in radians) between the orientations.\n)m"
-                        ]
-                    }
+            "factories": {
+                "core::ObjectFactory": {
+                    "RegisterObject": [
+                        {
+                            "class": "RigidDiff",
+                            "params": [
+                                "R\"md(Computes the positional and angular difference between two rigid body transformations.**Inputs**- `in_A`, `in_B`: The two rigid transformations to compare.**Outputs**- `pos_diff`: Euclidean distance between the centers.- `angle_diff`: Angular difference (in radians) between the orientations.)md\""
+                            ]
+                        }
+                    ]
                 }
             },
-            "file_timestamp": 1765265908,
+            "file_timestamp": 1774639697,
             "include_path": "assist/utils/task/RigidDiff.cpp"
         },
         "src/assist/utils/task/RigidDiff.h": {
@@ -535,20 +552,23 @@
                     "namespace": "assist::utils"
                 }
             },
-            "file_timestamp": 1769415241,
+            "file_timestamp": 1774364900,
             "include_path": "assist/utils/task/RigidDiff.h"
         },
         "src/assist/utils/task/RigidProduct.cpp": {
-            "factory": {
-                "add_task": {
-                    "RigidProduct": {
-                        "docs": [
-                            "RigidProduct task node: multiplies two Rigid3d inputs to produce an output, with optional inversion of each input."
-                        ]
-                    }
+            "factories": {
+                "core::ObjectFactory": {
+                    "RegisterObject": [
+                        {
+                            "class": "RigidProduct",
+                            "params": [
+                                "\"RigidProduct task node: multiplies two Rigid3d inputs to produce an output, with optional inversion of each input.\""
+                            ]
+                        }
+                    ]
                 }
             },
-            "file_timestamp": 1765265908,
+            "file_timestamp": 1774639649,
             "include_path": "assist/utils/task/RigidProduct.cpp"
         },
         "src/assist/utils/task/RigidProduct.h": {
@@ -587,20 +607,23 @@
                     "namespace": "assist::utils"
                 }
             },
-            "file_timestamp": 1769693588,
+            "file_timestamp": 1774364900,
             "include_path": "assist/utils/task/RigidProduct.h"
         },
         "src/assist/utils/task/RigidTransformCalculate.cpp": {
-            "factory": {
-                "add_task": {
-                    "RigidTransformCalculate": {
-                        "docs": [
-                            "RigidTransformCalculate task node: calculates the relative position and orientation between two Rigid3d inputs."
-                        ]
-                    }
+            "factories": {
+                "core::ObjectFactory": {
+                    "RegisterObject": [
+                        {
+                            "class": "RigidTransformCalculate",
+                            "params": [
+                                "\"RigidTransformCalculate task node: calculates the relative position and orientation between two Rigid3d inputs.\""
+                            ]
+                        }
+                    ]
                 }
             },
-            "file_timestamp": 1765265908,
+            "file_timestamp": 1774639834,
             "include_path": "assist/utils/task/RigidTransformCalculate.cpp"
         },
         "src/assist/utils/task/RigidTransformCalculate.h": {
@@ -635,20 +658,23 @@
                     "namespace": "assist::utils"
                 }
             },
-            "file_timestamp": 1769693588,
+            "file_timestamp": 1774364900,
             "include_path": "assist/utils/task/RigidTransformCalculate.h"
         },
         "src/assist/utils/task/TextFileToString.cpp": {
-            "factory": {
-                "add_task": {
-                    "TextFileToString": {
-                        "docs": [
-                            "TextFileToString task node: converts a TextFile input into a std::string output."
-                        ]
-                    }
+            "factories": {
+                "assist::core::ObjectFactory": {
+                    "RegisterObject": [
+                        {
+                            "class": "TextFileToString",
+                            "params": [
+                                "\"TextFileToString task node: converts a TextFile input into a std::string output.\""
+                            ]
+                        }
+                    ]
                 }
             },
-            "file_timestamp": 1765265908,
+            "file_timestamp": 1774639702,
             "include_path": "assist/utils/task/TextFileToString.cpp"
         },
         "src/assist/utils/task/TextFileToString.h": {
@@ -681,20 +707,23 @@
                     "namespace": "assist::utils"
                 }
             },
-            "file_timestamp": 1769415241,
+            "file_timestamp": 1774364900,
             "include_path": "assist/utils/task/TextFileToString.h"
         },
         "src/assist/utils/task/TextToFile.cpp": {
-            "factory": {
-                "add_task": {
-                    "TextToFile": {
-                        "docs": [
-                            "TextToFile task node: converts a double input into a TextFile output when triggered by any signal."
-                        ]
-                    }
+            "factories": {
+                "assist::core::ObjectFactory": {
+                    "RegisterObject": [
+                        {
+                            "class": "TextToFile",
+                            "params": [
+                                "\"TextToFile task node: converts a double input into a TextFile output when triggered by any signal.\""
+                            ]
+                        }
+                    ]
                 }
             },
-            "file_timestamp": 1765265908,
+            "file_timestamp": 1774639657,
             "include_path": "assist/utils/task/TextToFile.cpp"
         },
         "src/assist/utils/task/TextToFile.h": {
@@ -728,20 +757,23 @@
                     "namespace": "assist::utils"
                 }
             },
-            "file_timestamp": 1770309309,
+            "file_timestamp": 1774364900,
             "include_path": "assist/utils/task/TextToFile.h"
         },
         "src/assist/utils/task/TransformationMatrixMultiplication.cpp": {
-            "factory": {
-                "add_task": {
-                    "TransformationMatrixMultiplication": {
-                        "docs": [
-                            "TransformationMatrixMultiplication: multiplies two 4x4 matrices and outputs the resulting matrix."
-                        ]
-                    }
+            "factories": {
+                "core::ObjectFactory": {
+                    "RegisterObject": [
+                        {
+                            "class": "TransformationMatrixMultiplication",
+                            "params": [
+                                "\"TransformationMatrixMultiplication: multiplies two 4x4 matrices and outputs the resulting matrix.\""
+                            ]
+                        }
+                    ]
                 }
             },
-            "file_timestamp": 1765265908,
+            "file_timestamp": 1774640004,
             "include_path": "assist/utils/task/TransformationMatrixMultiplication.cpp"
         },
         "src/assist/utils/task/TransformationMatrixMultiplication.h": {
@@ -776,24 +808,31 @@
                     "namespace": "assist::utils"
                 }
             },
-            "file_timestamp": 1769693588,
+            "file_timestamp": 1769705152,
             "include_path": "assist/utils/task/TransformationMatrixMultiplication.h"
         },
         "src/assist/utils/task/VectorItemSelection.cpp": {
-            "factory": {
-                "add_task": {
-                    "VectorItemSelection<Rigid3d>": {
-                        "docs": []
-                    },
-                    "VectorItemSelection<Vec3d>": {
-                        "docs": []
-                    },
-                    "VectorItemSelection<std::vector<Vec3d>>": {
-                        "docs": []
-                    }
+            "factories": {
+                "()": {
+                    "": [
+                        {
+                            "class": "VectorItemSelection",
+                            "params": [],
+                            "template": "Rigid3d"
+                        }
+                    ]
+                },
+                "core::ObjectFactory": {
+                    "RegisterObject": [
+                        {
+                            "class": "VectorItemSelection",
+                            "params": [],
+                            "template": "Vec3d"
+                        }
+                    ]
                 }
             },
-            "file_timestamp": 1774620673,
+            "file_timestamp": 1774639762,
             "include_path": "assist/utils/task/VectorItemSelection.cpp"
         },
         "src/assist/utils/task/VectorItemSelection.h": {
@@ -816,6 +855,7 @@
                             ]
                         }
                     ],
+                    "description": "VectorItemSelection: selects a single element or a single-element vector from an input vector based on the specified index.",
                     "members": {
                         "d_inVec": "core::DataLinkIn<std::vector<T>>",
                         "d_outElem": "core::DataLinkOut<T>",
@@ -823,6 +863,7 @@
                         "p_id": "Params<unsigned>"
                     },
                     "methods": [
+                        "char * getDescription()",
                         "VectorItemSelection()",
                         "void on_modification(core::TaskEvent_Modification*) override",
                         "void on_validation(core::TaskEvent_TaskValidation*) override"
@@ -830,7 +871,7 @@
                     "namespace": "assist::utils"
                 }
             },
-            "file_timestamp": 1769693588,
+            "file_timestamp": 1774639969,
             "include_path": "assist/utils/task/VectorItemSelection.h"
         }
     }

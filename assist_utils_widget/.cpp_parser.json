@@ -3,14 +3,17 @@
     "module": "assist_utils_widget",
     "sources": {
         "src/assist/utils/UtilsWidget.cpp": {
-            "factory": {
-                "add_widget": {
-                    "ButtonWidget": {
-                        "docs": []
-                    }
+            "factories": {
+                "assist::visual::WidgetFactory": {
+                    "RegisterWidget": [
+                        {
+                            "class": "ButtonWidget",
+                            "params": []
+                        }
+                    ]
                 }
             },
-            "file_timestamp": 1765265908,
+            "file_timestamp": 1774702198,
             "include_path": "assist/utils/UtilsWidget.cpp"
         },
         "src/assist/utils/UtilsWidget.h": {
@@ -35,7 +38,7 @@
                     "namespace": "assist::utils"
                 }
             },
-            "file_timestamp": 1765265908,
+            "file_timestamp": 1765220114,
             "include_path": "assist/utils/UtilsWidget.h"
         }
     }
