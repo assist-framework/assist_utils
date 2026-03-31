@@ -13,7 +13,7 @@
                     ]
                 }
             },
-            "file_timestamp": 1774702198,
+            "file_hash": "c8465bf0dddd9952",
             "include_path": "assist/utils/UtilsWidget.cpp"
         },
         "src/assist/utils/UtilsWidget.h": {
@@ -38,7 +38,7 @@
                     "namespace": "assist::utils"
                 }
             },
-            "file_timestamp": 1765220114,
+            "file_hash": "f62e890b2b6776a9",
             "include_path": "assist/utils/UtilsWidget.h"
         }
     }
