@@ -219,7 +219,7 @@ public:
         expose_output(&m_data);
         // expose_output(m_engine.getOutputSignal("output"));
 
-        create_multiplex_InputLink<bool>("in",
+        create_multiplex_InputLink<bool>("in_mux",
                                          {&m_engine1.d_input,&m_engine2.d_input,&m_engine3.d_input});
     }
 
