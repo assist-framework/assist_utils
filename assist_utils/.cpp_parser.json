@@ -38,6 +38,268 @@
             "file_hash": "58ff9e6acb653a77",
             "include_path": "assist/utils/data/Button.h"
         },
+        "src/assist/utils/synchronisation/TripleBufferLink.cpp": {
+            "file_hash": "15c57ef7508b64cb",
+            "include_path": "assist/utils/synchronisation/TripleBufferLink.cpp"
+        },
+        "src/assist/utils/synchronisation/TripleBufferLink.h": {
+            "classes": {
+                "BufferTester": {
+                    "bases": [
+                        "core::SimpleTaskNode",
+                        "core::TaskInput_OnAnySignal",
+                        "core::LocalTask"
+                    ],
+                    "constructors": [
+                        {
+                            "base_calls": [],
+                            "initializers": [
+                                "core::TaskInput_OnAnySignal(\"swap\", \"swap\")",
+                                "buf(*b)"
+                            ]
+                        },
+                        {
+                            "base_calls": [],
+                            "initializers": [
+                                "core::TaskInput_OnAnySignal(\"increment\",\"increment\")",
+                                "m_buffer(_init(\"buffer\", \"buffer\"))"
+                            ]
+                        }
+                    ],
+                    "members": {
+                        "m_buffer": "TripleBufferLink<int>",
+                        "m_cur": "int"
+                    },
+                    "methods": [
+                        "Swapper(BufferTester * b)",
+                        "void on_any_signal() override",
+                        "BufferTester()"
+                    ],
+                    "namespace": "assist"
+                },
+                "Swapper": {
+                    "bases": [
+                        "core::LocalTask",
+                        "core::TaskInput_OnAnySignal"
+                    ],
+                    "constructors": [
+                        {
+                            "base_calls": [],
+                            "initializers": [
+                                "core::TaskInput_OnAnySignal(\"swap\", \"swap\")",
+                                "buf(*b)"
+                            ]
+                        }
+                    ],
+                    "internal-class": "BufferTester",
+                    "methods": [
+                        "Swapper(BufferTester * b)",
+                        "void on_any_signal() override"
+                    ],
+                    "namespace": "assist"
+                },
+                "TripleBuffer": {
+                    "constructors": [
+                        {
+                            "base_calls": [],
+                            "initializers": [
+                                "m_datas({val, val, val})"
+                            ]
+                        }
+                    ],
+                    "members": {
+                        "m_info": "uint8_t",
+                        "m_swap_mutex": "std::mutex"
+                    },
+                    "methods": [
+                        "TripleBuffer()",
+                        "TripleBuffer(T && val)",
+                        "T & read() const",
+                        "T & beginEdit()",
+                        "void endEdit()",
+                        "void swap()",
+                        "uint8_t read_index()  const",
+                        "uint8_t idle_index()  const",
+                        "uint8_t write_index() const",
+                        "uint8_t data_flag()   const",
+                        "void new_data_read() const",
+                        "void new_data_written() const"
+                    ],
+                    "namespace": "assist"
+                },
+                "TripleBufferLink": {
+                    "bases": [
+                        "core::BaseDataLinkInOut",
+                        "core::ConnectableData<T, TripleBuffer<T>>"
+                    ],
+                    "constructors": [
+                        {
+                            "base_calls": [],
+                            "initializers": [
+                                "core::BaseLink(init)",
+                                "core::BaseDataLinkInOut(init)",
+                                "m_internalData(this)"
+                            ]
+                        },
+                        {
+                            "base_calls": [
+                                "BaseDataLinkInOut(init)"
+                            ],
+                            "initializers": [
+                                "core::ConnectableData<T>(std::move(init.m_value))",
+                                "m_internalData(this)"
+                            ]
+                        }
+                    ],
+                    "members": {
+                        "m_deallocator": "core::Allocator",
+                        "m_internalData": "core::InternalDataContainer"
+                    },
+                    "methods": [
+                        "TripleBufferLink(core::InitLinkDefault<T> const& init)",
+                        "TripleBufferLink(core::InitLinkValue<T> && init)",
+                        "void swap()",
+                        "char * getName() const override",
+                        "char * getHelp() const override",
+                        "core::InternalDataContainer & internalData() override",
+                        "core::Allocator * allocator() override",
+                        "bool isConnected(BaseDataSignal * l) const override"
+                    ],
+                    "namespace": "assist"
+                }
+            },
+            "file_hash": "c9395c5ece870d63",
+            "include_path": "assist/utils/synchronisation/TripleBufferLink.h"
+        },
+        "src/assist/utils/synchronisation/old/BufferDataNode.h": {
+            "classes": {
+                "BufferedDataNode": {
+                    "bases": [
+                        "core::SimpleTaskNode",
+                        "core::TaskPolicy<>"
+                    ],
+                    "constructors": [
+                        {
+                            "base_calls": [],
+                            "initializers": [
+                                "m_internalData(this)",
+                                "m_read(_init(\"read\", \"Read from the buffer\"), m_data)",
+                                "m_write(_init(\"write\", \"Write to the buffer\"), m_data)"
+                            ]
+                        }
+                    ],
+                    "members": {
+                        "m_data": "DoubleBuffer::StaticHandle<T>",
+                        "m_deallocator": "core::Allocator",
+                        "m_internalData": "core::InternalDataContainer",
+                        "m_read": "BufferedDataOut<T>",
+                        "m_write": "BufferedDataOut<T>"
+                    },
+                    "methods": [
+                        "BufferedDataNode()",
+                        "void set_data(DoubleBuffer::StaticHandle<T> && data)"
+                    ],
+                    "namespace": "assist::asyncneedle"
+                },
+                "BufferedDataOut": {
+                    "bases": [
+                        "core::BaseDataOut"
+                    ],
+                    "constructors": [
+                        {
+                            "base_calls": [],
+                            "initializers": [
+                                "core::BaseDataOut(init)",
+                                "m_data(data)",
+                                "m_internalData(this)"
+                            ]
+                        }
+                    ],
+                    "members": {
+                        "m_deallocator": "core::Allocator",
+                        "m_internalData": "core::InternalDataContainer"
+                    },
+                    "methods": [
+                        "BufferedDataOut(core::InitDataOutDefault<T> const& init, DoubleBuffer::StaticHandle<T> & data)",
+                        "bool canConnect(core::BaseDataSignal *) const override",
+                        "void connect(core::BaseDataSignal *) override",
+                        "core::BaseDataSignal * getLinked() const override",
+                        "void disconnect(core::BaseDataSignal *) override",
+                        "bool isLocalValid() const override",
+                        "bool isConnected(core::BaseDataSignal *) const override",
+                        "core::InternalDataContainer & internalData() override",
+                        "std::type_info & getTypeInfo() const override",
+                        "std::string getOwnerPath() const override",
+                        "void * getValueVoid() const override",
+                        "void * beginEditVoid() override",
+                        "T & beginEdit()",
+                        "void endEdit() override",
+                        "long getNbModification() const override",
+                        "void copyVoidValueFromData(BaseData * ) override",
+                        "void copyVoidValueToData(BaseData * ) const override",
+                        "std::string getValueString() const override",
+                        "void setValueString(const char * v) override",
+                        "std::string getDefaultValueString() const override",
+                        "core::Allocator * allocator() override",
+                        "bool updateDataValid() override"
+                    ],
+                    "namespace": "assist::asyncneedle"
+                }
+            },
+            "file_hash": "f25448387c931e48",
+            "include_path": "assist/utils/synchronisation/old/BufferDataNode.h"
+        },
+        "src/assist/utils/synchronisation/old/DoubleBufferNode.cpp": {
+            "file_hash": "90967cf6a028fd18",
+            "include_path": "assist/utils/synchronisation/old/DoubleBufferNode.cpp"
+        },
+        "src/assist/utils/synchronisation/old/DoubleBufferNode.h": {
+            "classes": {
+                "Swapper": {
+                    "bases": [
+                        "core::SimpleTaskNode",
+                        "core::TaskPolicy<core::TaskInput_OnSignal<SwapBufferEvent>>"
+                    ],
+                    "constructors": [
+                        {
+                            "base_calls": [],
+                            "initializers": [
+                                "core::TaskInput_OnSignal<SwapBufferEvent>(\"swap\", \"Swap buffer\")"
+                            ]
+                        }
+                    ],
+                    "methods": [
+                        "Swapper()",
+                        "void set_buffer(DoubleBuffer& buffer)",
+                        "void on_signal(SwapBufferEvent*)"
+                    ],
+                    "namespace": "assist::asyncneedle"
+                },
+                "Synchronizer": {
+                    "bases": [
+                        "core::BlockNode"
+                    ],
+                    "constructors": [
+                        {
+                            "base_calls": [],
+                            "initializers": [
+                                "m_swapper(add_node<Swapper>(\"swapper\"))",
+                                "m_force(add_node<BufferedDataNode<int>>(\"force\"))"
+                            ]
+                        }
+                    ],
+                    "members": {
+                        "m_buffer": "DoubleBuffer"
+                    },
+                    "methods": [
+                        "Synchronizer()"
+                    ],
+                    "namespace": "assist::asyncneedle"
+                }
+            },
+            "file_hash": "eeabdd734aad2d3f",
+            "include_path": "assist/utils/synchronisation/old/DoubleBufferNode.h"
+        },
         "src/assist/utils/task/NotEngine.cpp": {
             "factories": {
                 "core::ObjectFactory": {
@@ -348,7 +610,7 @@
                     "namespace": "assist::utils"
                 }
             },
-            "file_hash": "3faf5e46cebe1fe0",
+            "file_hash": "1861186fe4eb22b4",
             "include_path": "assist/utils/task/NotEngine.h"
         },
         "src/assist/utils/task/PosQuatFromRigid.cpp": {
