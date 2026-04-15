@@ -197,10 +197,10 @@ public:
     // BlockInput m_input;
 
     BlockEngine()
-    : m_engine1(add_node("engine1"))
-    , m_engine2(add_node("engine2"))
-    , m_engine3(add_node("engine3"))
-    , m_data(add_node("data"))
+    : m_engine1(init_node("engine1"))
+    , m_engine2(init_node("engine2"))
+    , m_engine3(init_node("engine3"))
+    , m_data(init_node("data"))
     // , m_input(m_engine.d_input,this)
     {
         // add_node("engine",m_engine);
