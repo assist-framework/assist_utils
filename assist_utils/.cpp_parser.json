@@ -350,10 +350,10 @@
                         {
                             "base_calls": [],
                             "initializers": [
-                                "m_engine1(add_node(\"engine1\"))",
-                                "m_engine2(add_node(\"engine2\"))",
-                                "m_engine3(add_node(\"engine3\"))",
-                                "m_data(add_node(\"data\"))"
+                                "m_engine1(init_node(\"engine1\"))",
+                                "m_engine2(init_node(\"engine2\"))",
+                                "m_engine3(init_node(\"engine3\"))",
+                                "m_data(init_node(\"data\"))"
                             ]
                         }
                     ],
@@ -610,7 +610,7 @@
                     "namespace": "assist::utils"
                 }
             },
-            "file_hash": "1861186fe4eb22b4",
+            "file_hash": "c6172060e24405c3",
             "include_path": "assist/utils/task/NotEngine.h"
         },
         "src/assist/utils/task/PosQuatFromRigid.cpp": {

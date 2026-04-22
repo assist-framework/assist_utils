@@ -31,14 +31,14 @@
                         }
                     ],
                     "methods": [
-                        "ButtonWidget(core::ConnectableData<Button> * d)",
+                        "ButtonWidget(core::Base * d)",
                         "unsigned getMinimumHeight()",
                         "void draw(float , float )"
                     ],
                     "namespace": "assist::utils"
                 }
             },
-            "file_hash": "f62e890b2b6776a9",
+            "file_hash": "e1fed82065098282",
             "include_path": "assist/utils/UtilsWidget.h"
         }
     }
