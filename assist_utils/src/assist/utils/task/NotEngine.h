@@ -62,13 +62,13 @@ public:
 
 class InternalTester : public core::TaskNode {
 public:    
-    core::Signal<bool> d_internal;
+    core::InternalSignal<bool> d_internal;
 
     class TaskWakeUp : public core::LocalTask
                      , public core::TaskInput_OnAnySignal {
     public:
         bool & m_val;
-        core::Signal<bool> & d_internal;
+        core::InternalSignal<bool> & d_internal;
 
         TaskWakeUp(core::InitTask<InternalTester> const& init)
         : LocalTask(init)
