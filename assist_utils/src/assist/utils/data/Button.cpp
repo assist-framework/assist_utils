@@ -12,8 +12,7 @@
 namespace assist::utils {
 
 int ButtonClass = core::ObjectFactory::RegisterData()
-.add<Button>(R"(* The `Button` class provides a simple utility object identified by a
-                * customizable name. It offers basic setters and getters for the button’s
-                * label, and defines minimal stream operators for integration within the
-                * framework’s data handling system.)");
+.add<BaseButton>()
+.add<Button>();
+
 }
