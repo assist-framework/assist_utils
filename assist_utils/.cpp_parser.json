@@ -7,35 +7,49 @@
                 "core::ObjectFactory": {
                     "RegisterData": [
                         {
+                            "class": "BaseButton",
+                            "params": []
+                        },
+                        {
                             "class": "Button",
-                            "params": [
-                                "R\"(* The `Button` class provides a simple utility object identified by a                * customizable name. It offers basic setters and getters for the button’s                * label, and defines minimal stream operators for integration within the                * framework’s data handling system.)\""
-                            ]
+                            "params": []
                         }
                     ]
                 }
             },
-            "file_hash": "671973d0113e322b",
+            "file_hash": "ffc28f98e04e7d13",
             "include_path": "assist/utils/data/Button.cpp"
         },
         "src/assist/utils/data/Button.h": {
             "classes": {
+                "BaseButton": {
+                    "description": "BaseButton to test cast inheritance",
+                    "methods": [
+                        "char * getDescription()",
+                        "std::string getName() const",
+                        "std::istream & operator >> ( std::istream& in, BaseButton & )",
+                        "std::ostream & operator << (std::ostream& out, const BaseButton & )"
+                    ],
+                    "namespace": "assist::utils"
+                },
                 "Button": {
+                    "bases": [
+                        "BaseButton"
+                    ],
+                    "description": "* The `Button` class provides a simple utility object identified by a\n                        * customizable name. It offers basic setters and getters for the button’s\n                        * label, and defines minimal stream operators for integration within the\n                        * framework’s data handling system.",
                     "members": {
                         "m_name": "std::string"
                     },
                     "methods": [
+                        "char * getDescription()",
                         "Button()",
-                        "Button(std::string name)",
                         "void setName(std::string new_name)",
-                        "std::string getName() const",
-                        "std::istream & operator >> ( std::istream& in, Button & )",
-                        "std::ostream & operator << (std::ostream& out, const Button & )"
+                        "std::string getName() const override"
                     ],
                     "namespace": "assist::utils"
                 }
             },
-            "file_hash": "58ff9e6acb653a77",
+            "file_hash": "aa5587f5597f79a1",
             "include_path": "assist/utils/data/Button.h"
         },
         "src/assist/utils/synchronisation/TripleBufferLink.cpp": {
@@ -462,7 +476,7 @@
                         }
                     ],
                     "members": {
-                        "d_internal": "core::Signal<bool>",
+                        "d_internal": "core::InternalSignal<bool>",
                         "d_sig_out": "core::SignalOut<int>",
                         "m_val": "bool",
                         "task_foo": "InternalTester::TaskFoo",
@@ -610,7 +624,7 @@
                     "namespace": "assist::utils"
                 }
             },
-            "file_hash": "c6172060e24405c3",
+            "file_hash": "d0869e4b497a9a88",
             "include_path": "assist/utils/task/NotEngine.h"
         },
         "src/assist/utils/task/PosQuatFromRigid.cpp": {
