@@ -1,6 +1,5 @@
 #include <assist/utils/UtilsWidget.h>
 #include <assist/visual/widget/WidgetFactory.h>
-#include <assist/core/components/RTScheduler.h>
 
 namespace assist::utils {
 

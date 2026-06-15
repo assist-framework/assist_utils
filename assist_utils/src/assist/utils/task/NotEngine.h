@@ -1,9 +1,10 @@
 #pragma once
-#include "assist/core/components/RTScheduler.h"
-#include "assist/core/model/links/DataLinks.h"
-#include "assist/core/model/links/Signals.h"
-#include "assist/core/model/tasks/TaskEvent.h"
-#include "assist/core/model/tasks/TaskInputs.h"
+
+#include <assist/core/components/RTScheduler.h>
+#include <assist/core/model/links/DataLinks.h>
+#include <assist/core/model/links/Signals.h>
+#include <assist/core/model/tasks/TaskEvent.h>
+#include <assist/core/model/tasks/TaskInputs.h>
 #include <assist/core/model/Base.h>
 #include <assist/core/model/nodes/SimpleTaskNode.h>
 #include <assist/core/model/nodes/BlockNode.h>

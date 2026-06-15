@@ -385,20 +385,24 @@
                             "base_calls": [],
                             "initializers": [
                                 "list_in(_init(\"list_in\", \"For testing purposes\"))",
+                                "list_out(_init(\"list_out\", \"For testing purposes\"))",
                                 "link_in(_init(\"link_in\", \"For testing purposes\"))",
                                 "link_inout(_init(false, \"link_inout\", \"For testing purposes\"))",
                                 "link_out(_init(\"link_out\", \"For testing purposes\"))",
+                                "data_in(_init(\"data_in\", \"For testing purposes\"))",
                                 "data_out(_init(\"data_out\", \"For testing purposes\"))",
                                 "signal_out(_init(\"signl_out\", \"For testing purposes\"))"
                             ]
                         }
                     ],
                     "members": {
+                        "data_in": "core::DataIn<bool>",
                         "data_out": "core::DataOut<bool>",
                         "link_in": "core::DataLinkIn<bool>",
                         "link_inout": "core::DataLinkInOut<bool>",
                         "link_out": "core::DataLinkOut<bool>",
                         "list_in": "core::DataListInput<bool>",
+                        "list_out": "core::DataListOutput<int>",
                         "signal_out": "core::SignalOut<bool>"
                     },
                     "methods": [
@@ -624,7 +628,7 @@
                     "namespace": "assist::utils"
                 }
             },
-            "file_hash": "d0869e4b497a9a88",
+            "file_hash": "2bfda128b9b1cfbf",
             "include_path": "assist/utils/task/NotEngine.h"
         },
         "src/assist/utils/task/PosQuatFromRigid.cpp": {
@@ -983,7 +987,7 @@
                     "namespace": "assist::utils"
                 }
             },
-            "file_hash": "fbb6b8742928721e",
+            "file_hash": "533607dcae074a0e",
             "include_path": "assist/utils/task/TextFileToString.h"
         },
         "src/assist/utils/task/TextToFile.cpp": {
@@ -1033,7 +1037,7 @@
                     "namespace": "assist::utils"
                 }
             },
-            "file_hash": "fc187be61d7ee577",
+            "file_hash": "2996f47aeb273741",
             "include_path": "assist/utils/task/TextToFile.h"
         },
         "src/assist/utils/task/TransformationMatrixMultiplication.cpp": {
