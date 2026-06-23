@@ -12,7 +12,7 @@ class PosQuatFromRigid : public core::SimpleTaskNode
                        , public core::TaskRequirement_Connected,public core::TaskInput_OnModification,public core::TaskInput_OnTaskValidation {
 public:
 
-    core::DataLinkOut<Vector3> d_position;
+    core::DataLinkOut<Vec3d> d_position;
     core::DataLinkOut<Quat>    d_quat;
     core::DataLinkIn<Rigid3dTypes> d_rigid;
 

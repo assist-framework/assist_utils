@@ -667,7 +667,7 @@
                         }
                     ],
                     "members": {
-                        "d_position": "core::DataLinkOut<Vector3>",
+                        "d_position": "core::DataLinkOut<Vec3d>",
                         "d_quat": "core::DataLinkOut<Quat>",
                         "d_rigid": "core::DataLinkIn<Rigid3dTypes>"
                     },
@@ -679,7 +679,7 @@
                     "namespace": "assist::utils"
                 }
             },
-            "file_hash": "54acb7474a90b5d0",
+            "file_hash": "5d945a194dd8b06f",
             "include_path": "assist/utils/task/PosQuatFromRigid.h"
         },
         "src/assist/utils/task/QuatFromEuler.cpp": {
@@ -887,7 +887,7 @@
                     "namespace": "assist::utils"
                 }
             },
-            "file_hash": "a9d26a38fb04fce9",
+            "file_hash": "ee38c67144ee3bf1",
             "include_path": "assist/utils/task/RigidProduct.h"
         },
         "src/assist/utils/task/RigidTransformCalculate.cpp": {
