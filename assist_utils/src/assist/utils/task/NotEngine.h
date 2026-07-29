@@ -23,7 +23,7 @@ public:
 
 
 class RealImpl : public core::SimpleTaskNode,
-                 public core::ExposeInterface<DoThatInterface> {
+                 public core::ExposeInterface<RealImpl, DoThatInterface> {
 public:
 
     RealImpl() {
