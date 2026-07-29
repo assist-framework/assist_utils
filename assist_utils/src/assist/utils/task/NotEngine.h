@@ -23,13 +23,8 @@ public:
 
 
 class RealImpl : public core::SimpleTaskNode,
-                 public core::ExposeInterface<RealImpl, DoThatInterface> {
+                 public core::ExposeInterface<DoThatInterface> {
 public:
-
-    RealImpl() {
-        std::cout << "REAL IMPL " << this << std::endl;
-    }
-
 
     //Api exposed (using the derived implementation)
     void doThat() const override {
@@ -61,11 +56,8 @@ public:
 
     //Api exposed (using the derived implementation)
     void on_any_signal() override {
-        std::cout << &m_link.getValue() << std::endl;
-        m_link.getValuePtr()->doThat();
+        m_link.getValue().doThat();
     }
-
-//    void doSomething() {}
 
 };
 
