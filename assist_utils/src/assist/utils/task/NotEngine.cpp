@@ -4,6 +4,8 @@
 namespace assist::utils {
 
 int NotEngineClass = core::ObjectFactory::RegisterObject()
+.add<RealImpl>("NotEngine: Inverts a boolean input and outputs the result.")
+.add<AccessorRealImpl>("NotEngine: Inverts a boolean input and outputs the result.")
 .add<NotEngine>("NotEngine: Inverts a boolean input and outputs the result.")
 .add<PrintSignal>("PrintSignal: prints a message when any signal is received.")
 .add<InOutEngine>("InOutEngine: Propagates a boolean InOut value.")

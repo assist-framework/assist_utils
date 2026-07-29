@@ -11,9 +11,65 @@
 #include <assist/core/model/nodes/DataNode.h>
 #include <assist/core/model/tasks/TaskRequirements.h>
 #include <assist/core/helper/Scheduler.h>
+#include <assist/core/model/links/Interface.h>
 #include <iostream>
 
 namespace assist::utils {
+
+class DoThatInterface {
+public:
+    virtual void doThat() const = 0;
+};
+
+
+class RealImpl : public core::SimpleTaskNode,
+                 public core::ExposeInterface<DoThatInterface> {
+public:
+
+    RealImpl() {
+        std::cout << "REAL IMPL " << this << std::endl;
+    }
+
+
+    //Api exposed (using the derived implementation)
+    void doThat() const override {
+        std::cout << "I DO THAT" << std::endl;
+    }
+
+
+};
+
+class OtherInterface {
+public:
+    virtual ~OtherInterface() {}
+};
+
+class AccessorRealImpl : public core::SimpleTaskNode,
+                         public core::TaskInput_OnAnySignal,
+                         public core::TaskRequirement_Connected {
+public:
+
+    DataLinkIn<DoThatInterface> m_link;
+
+
+    AccessorRealImpl()
+    : core::TaskInput_OnAnySignal("any","trigger the task")
+    , core::TaskRequirement_Connected(&m_link)
+    , m_link(_init("interface","accessor to interface"))
+    {}
+
+
+    //Api exposed (using the derived implementation)
+    void on_any_signal() override {
+        std::cout << &m_link.getValue() << std::endl;
+        m_link.getValuePtr()->doThat();
+    }
+
+//    void doSomething() {}
+
+};
+
+
 
 //--------------------
 // NotEngine: inverts a boolean value

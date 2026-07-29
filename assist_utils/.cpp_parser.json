@@ -319,6 +319,18 @@
                 "core::ObjectFactory": {
                     "RegisterObject": [
                         {
+                            "class": "RealImpl",
+                            "params": [
+                                "\"NotEngine: Inverts a boolean input and outputs the result.\""
+                            ]
+                        },
+                        {
+                            "class": "AccessorRealImpl",
+                            "params": [
+                                "\"NotEngine: Inverts a boolean input and outputs the result.\""
+                            ]
+                        },
+                        {
                             "class": "NotEngine",
                             "params": [
                                 "\"NotEngine: Inverts a boolean input and outputs the result.\""
@@ -351,11 +363,36 @@
                     ]
                 }
             },
-            "file_hash": "a5e76f33b8b1980a",
+            "file_hash": "e7d07bc7c3f48fbf",
             "include_path": "assist/utils/task/NotEngine.cpp"
         },
         "src/assist/utils/task/NotEngine.h": {
             "classes": {
+                "AccessorRealImpl": {
+                    "bases": [
+                        "core::SimpleTaskNode",
+                        "core::TaskInput_OnAnySignal",
+                        "core::TaskRequirement_Connected"
+                    ],
+                    "constructors": [
+                        {
+                            "base_calls": [],
+                            "initializers": [
+                                "core::TaskInput_OnAnySignal(\"any\",\"trigger the task\")",
+                                "core::TaskRequirement_Connected(&m_link)",
+                                "m_link(_init(\"interface\",\"accessor to interface\"))"
+                            ]
+                        }
+                    ],
+                    "members": {
+                        "m_link": "DataLinkIn<DoThatInterface>"
+                    },
+                    "methods": [
+                        "AccessorRealImpl()",
+                        "void on_any_signal() override"
+                    ],
+                    "namespace": "assist::utils"
+                },
                 "BlockEngine": {
                     "bases": [
                         "core::BlockNode"
@@ -411,6 +448,9 @@
                         "void on_any_signal() override",
                         "void on_signal(bool*) override"
                     ],
+                    "namespace": "assist::utils"
+                },
+                "DoThatInterface": {
                     "namespace": "assist::utils"
                 },
                 "InOutEngine": {
@@ -525,6 +565,12 @@
                     ],
                     "namespace": "assist::utils"
                 },
+                "OtherInterface": {
+                    "methods": [
+                        "~OtherInterface()"
+                    ],
+                    "namespace": "assist::utils"
+                },
                 "ParentInternalTester": {
                     "bases": [
                         "core::SimpleTaskNode",
@@ -571,6 +617,17 @@
                         "void on_any_signal() override",
                         "void on_signal(core::RTEvent*) override",
                         "void on_signal(core::TaskEvent_Modification*) override"
+                    ],
+                    "namespace": "assist::utils"
+                },
+                "RealImpl": {
+                    "bases": [
+                        "core::SimpleTaskNode",
+                        "core::ExposeInterface<DoThatInterface>"
+                    ],
+                    "methods": [
+                        "RealImpl()",
+                        "void doThat() const override"
                     ],
                     "namespace": "assist::utils"
                 },
@@ -628,7 +685,7 @@
                     "namespace": "assist::utils"
                 }
             },
-            "file_hash": "2bfda128b9b1cfbf",
+            "file_hash": "afd86683c9887b22",
             "include_path": "assist/utils/task/NotEngine.h"
         },
         "src/assist/utils/task/PosQuatFromRigid.cpp": {
