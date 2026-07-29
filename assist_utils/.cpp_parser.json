@@ -623,10 +623,9 @@
                 "RealImpl": {
                     "bases": [
                         "core::SimpleTaskNode",
-                        "core::ExposeInterface<RealImpl, DoThatInterface>"
+                        "core::ExposeInterface<DoThatInterface>"
                     ],
                     "methods": [
-                        "RealImpl()",
                         "void doThat() const override"
                     ],
                     "namespace": "assist::utils"
@@ -685,7 +684,7 @@
                     "namespace": "assist::utils"
                 }
             },
-            "file_hash": "e908a55ee359acd3",
+            "file_hash": "f0e387035948ea7d",
             "include_path": "assist/utils/task/NotEngine.h"
         },
         "src/assist/utils/task/PosQuatFromRigid.cpp": {
