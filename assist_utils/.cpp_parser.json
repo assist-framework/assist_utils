@@ -444,7 +444,7 @@
                     },
                     "methods": [
                         "ConnectionTester()",
-                        "~ConnectionTester()",
+                        "~ConnectionTester() override",
                         "void on_any_signal() override",
                         "void on_signal(bool*) override"
                     ],
@@ -684,7 +684,7 @@
                     "namespace": "assist::utils"
                 }
             },
-            "file_hash": "f0e387035948ea7d",
+            "file_hash": "835d3a94e6225545",
             "include_path": "assist/utils/task/NotEngine.h"
         },
         "src/assist/utils/task/PosQuatFromRigid.cpp": {

@@ -32,13 +32,13 @@
                     ],
                     "methods": [
                         "ButtonWidget(core::Base * d)",
-                        "unsigned getMinimumHeight()",
-                        "void draw(float , float )"
+                        "unsigned getMinimumHeight() override",
+                        "void draw(float , float ) override"
                     ],
                     "namespace": "assist::utils"
                 }
             },
-            "file_hash": "e1fed82065098282",
+            "file_hash": "400dc58a0db2fdb7",
             "include_path": "assist/utils/UtilsWidget.h"
         }
     }

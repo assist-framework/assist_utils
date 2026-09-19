@@ -12,9 +12,9 @@ public:
     ButtonWidget(core::Base * d)
     : TBaseWidgetData<Button>(d) {}
 
-    unsigned getMinimumHeight() { return 5; }
+    unsigned getMinimumHeight() override { return 5; }
 
-    void draw(float /*width*/, float /*height*/) {
+    void draw(float /*width*/, float /*height*/) override {
         const Button * data = getValue();
         if (!data) return;
 

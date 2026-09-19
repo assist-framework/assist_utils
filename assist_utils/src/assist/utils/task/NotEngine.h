@@ -315,7 +315,7 @@ public:
     , signal_out(_init("signl_out", "For testing purposes"))
     {}
 
-    virtual ~ConnectionTester() {
+    ~ConnectionTester() override {
         std::cerr << "DELETE ConnectionTester()" << std::endl;
     }
 
