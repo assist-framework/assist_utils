@@ -21,8 +21,10 @@ find_package(assist_utils REQUIRED)
 add_library(${PROJECT_NAME} SHARED ${SOURCE_FILES} ${HEADER_FILES})
 target_link_libraries(${PROJECT_NAME} assist_core implot assist_gl assist_utils)
 
-assist_create_autoload(${PROJECT_NAME}
-    assist_utils
-    assist_gl
-)
+assist_create_plugin(${PROJECT_NAME}
+    persistence [[silent]]
+    auto-load [[
+assist_utils
+assist_gl
+]])
             
