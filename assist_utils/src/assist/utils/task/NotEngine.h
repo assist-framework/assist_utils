@@ -67,7 +67,9 @@ public:
 // NotEngine: inverts a boolean value
 //--------------------
 class NotEngine : public core::SimpleTaskNode
-                , public core::TaskRequirement_Connected,public core::TaskInput_OnModification,public core::TaskInput_OnTaskValidation {
+                , public core::TaskRequirement_Connected
+                , public core::TaskInput_OnModification
+                , public core::TaskInput_OnTaskValidation {
 public:
     core::DataLinkIn<bool>  d_input;
     core::DataLinkOut<bool> d_output;
@@ -300,7 +302,7 @@ public:
     core::DataLinkOut<bool> link_out;
 
     core::DataIn<bool> data_in;
-    core::DataOut<bool> data_out;
+    core::DataOut<int> data_out;
 
     core::SignalOut<bool> signal_out;
 
@@ -311,19 +313,22 @@ public:
     , link_inout(_init(false, "link_inout", "For testing purposes"))
     , link_out(_init("link_out", "For testing purposes"))
     , data_in(_init("data_in", "For testing purposes"))
-    , data_out(_init("data_out", "For testing purposes"))
+    , data_out(_init(0, "data_out", "For testing purposes"))
     , signal_out(_init("signl_out", "For testing purposes"))
-    {}
+    {
+        m_int = 0;
+    }
 
     ~ConnectionTester() override {
         std::cerr << "DELETE ConnectionTester()" << std::endl;
     }
 
     void on_any_signal() override {
-        for (unsigned i=0;i<list_out.size();i++) {
-            list_out.beginEdit(i) = i;
-            list_out.endEdit(i);
-        }
+//        for (unsigned i=0;i<list_out.size();i++) {
+//            list_out.beginEdit(i) = i;
+//            list_out.endEdit(i);
+            data_out.setValue(m_int++);
+//        }
     }
 
     void on_signal(bool*) override {}
@@ -334,6 +339,9 @@ public:
         //     std::cout << " - " << c->getName() << std::endl;
         // }
     // }
+private:
+    unsigned m_int;
+
 };
 
 } // namespace assist::utils
