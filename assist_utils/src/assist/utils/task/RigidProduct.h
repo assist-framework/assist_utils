@@ -28,6 +28,12 @@ public:
         addInputModification({&d_rigid_in_A, &d_rigid_in_B});
     }
 
+    ~RigidProduct() override {
+        auto& policy = get_modification_policy();
+        policy.delInput(&d_rigid_in_A);
+        policy.delInput(&d_rigid_in_B);
+    }
+
     void on_modification(core::TaskEvent_Modification*) override {
         Rigid3d & q = d_rigid_out.beginEdit();
 
