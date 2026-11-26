@@ -1,11 +1,12 @@
 # Assist Utilities
 
-Assist Utilities collects small, reusable components shared by scientific workflows. It keeps common conversions, timing helpers and UI adapters out of domain-specific plugins.
+Assist Utilities collects small, reusable operations that do not belong to a scientific domain plugin.
 
-The package is split into a core utility module plus optional OpenGL, widget and node-editor integrations. Projects can therefore depend on the non-visual utilities without pulling in a graphical stack, and add the visual modules only when needed.
+## Modules
 
-Use these components as building blocks around acquisition, processing, simulation and visualisation plugins rather than reimplementing general graph operations in each project.
+- **`assist_utils`** provides common conversions, timing and graph helpers.
+- **`assist_utils_gl`** adds OpenGL-oriented utilities.
+- **`assist_utils_widget`** provides interactive controls for utility components.
+- **`assist_utils_node-editor`** supplies their node-editor representation.
 
-## License
-
-This public ASSIST module is distributed under the MIT License.
+The split keeps non-visual workflows independent from the graphical stack.
